@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محلات لينا للهدايا | Lena Stores</title>
+<meta name="description" content="محلات لينا: ساعات، برفانات، بوكسات هدايا، شنط، نضارات، إكسسوارات وأكتر.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 90% 700px at 50% 200px,#4a2a24,#231f20) #231f20;color:#fff;font-family:Tajawal,sans-serif;line-height:1.6}
+h1,h2{font-family:Lalezar,sans-serif;font-weight:400;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:20px}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:28px Lalezar,sans-serif;background:none;border:0;color:#fff;cursor:pointer}
+.brand svg{width:110px}
+.en{font:46px 'Great Vibes',cursive;color:#ff3b42}
+button{font-family:inherit}
+.pill{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #d9b45f;background:none;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 20px;max-width:1160px;margin:0 auto}
+nav .pill{flex:none;border-color:#5a4a4d}
+nav .pill[aria-current=page]{background:#c4121a;border-color:#c4121a}
+.awning{display:flex;direction:ltr;height:30px}
+.awning i{flex:1;border-radius:0 0 50% 50%/0 0 60% 60%;background:#c4121a}
+.awning i:nth-child(even){background:#f3e9da}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.hero>div{flex:1 1 360px;text-align:center}
+.hero h1 svg{width:100%;max-width:460px}
+.hero p{font-size:22px}
+.hero img{flex:1 1 320px;width:100%;max-height:600px;object-fit:cover;border-radius:220px 220px 16px 16px;border:2px solid #d9b45f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{position:relative;overflow:hidden;padding:0;border:1px solid #c9a45c;border-radius:16px;background:#161213;color:#fff;cursor:pointer;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s,box-shadow .3s}
+.card:hover{box-shadow:0 18px 36px rgba(201,164,92,.35)}
+.card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1.2s}
+.card:hover img{transform:scale(1.06)}
+.card strong{display:block;padding:14px 8px;font-size:19px}
+.card::after{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:90px;height:90px;margin:-45px;border-radius:50%;border:2px solid #f3d38a;box-shadow:0 0 28px rgba(243,211,138,.7),inset 0 0 28px rgba(243,211,138,.5);opacity:0;pointer-events:none}
+.card:hover::after{animation:ripple 1.6s ease-out infinite}
+@keyframes ripple{from{transform:scale(.2);opacity:.9}to{transform:scale(3);opacity:0}}
+.open{animation:open 2.6s cubic-bezier(.45,.05,.25,1)}
+@keyframes open{from{clip-path:circle(0 at var(--mx,50%) var(--my,200px))}85%{clip-path:circle(1800px at var(--mx,50%) var(--my,200px))}to{clip-path:circle(4000px at var(--mx,50%) var(--my,200px))}}
+.wave{position:fixed;width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid #f3d38a;box-shadow:0 0 30px rgba(243,211,138,.8),inset 0 0 30px rgba(243,211,138,.5);pointer-events:none;z-index:5;opacity:0;animation:wave 3s cubic-bezier(.33,.1,.25,1) backwards}
+@keyframes wave{from{transform:scale(.1);opacity:1}to{transform:scale(18);opacity:0}}
+footer{text-align:center;padding:48px 20px}
+footer svg{width:150px}
+dialog{padding:0;border:1px solid #d9b45f;border-radius:12px;background:#000;max-width:94vw}
+dialog img{display:block;max-width:94vw;max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap" style="padding-bottom:8px">
+<button class="brand" id="brand"></button>
+<button class="pill" id="lang"></button>
+</header>
+<nav id="nav"></nav>
+<div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main id="main"></main>
+<footer><svg viewBox="-2 -2 639 288" role="img" aria-label="لينا"><path d="M504.5 258.7 L502.7 263.7 L502.7 267.5 L504.5 273.5 L509.3 279.8 L516.3 282.8 L528.7 283.7 L533.8 282.5 L540.2 279.7 L544.5 273.7 L545.7 270.7 L546.3 263.2 L544.7 258.8 L539.5 252.5 L532.5 249.0 L523.2 248.3 L516.2 249.0 L509.5 252.7ZM460.5 252.3 L454.7 261.0 L454.0 266.7 L455.5 272.7 L461.0 280.2 L470.5 283.5 L482.8 283.2 L491.2 279.7 L495.8 274.3 L498.0 268.0 L498.0 263.2 L495.7 257.8 L490.5 252.3 L484.7 249.3 L477.0 248.3 L469.7 248.8ZM93.3 97.8 L85.7 104.8 L83.8 111.2 L83.8 114.5 L85.3 120.5 L86.3 122.3 L93.7 128.5 L100.2 130.5 L109.7 131.0 L118.3 127.8 L123.8 123.8 L124.8 121.0 L126.8 118.7 L127.3 111.7 L126.0 106.0 L123.0 102.0 L118.7 98.5 L109.5 95.2 L102.2 95.0ZM635.2 134.7 L634.8 116.2 L632.3 101.7 L622.2 73.2 L607.0 41.2 L605.2 39.3 L603.7 35.0 L593.7 18.0 L584.7 5.3 L579.7 0.5 L576.8 0.0 L575.3 1.5 L574.7 5.2 L574.5 25.3 L576.7 105.3 L577.7 115.8 L578.3 117.5 L579.3 117.5 L582.2 112.2 L586.2 93.2 L588.2 78.2 L588.5 69.3 L589.2 67.5 L590.3 67.0 L594.0 72.0 L601.7 89.2 L606.7 103.8 L611.2 121.7 L612.3 140.0 L610.5 150.3 L608.3 156.0 L604.5 162.7 L599.2 167.8 L587.8 174.3 L576.3 177.3 L570.3 177.2 L565.3 174.3 L561.0 167.3 L560.3 161.7 L560.5 150.0 L561.7 139.3 L561.5 129.2 L559.5 125.8 L555.2 123.8 L548.2 127.2 L527.3 143.5 L522.0 146.5 L519.2 149.3 L510.8 155.2 L506.3 157.3 L503.7 160.0 L492.0 167.8 L489.5 168.7 L464.8 183.8 L461.7 184.8 L453.2 190.2 L435.2 199.5 L395.5 216.3 L367.0 225.8 L359.3 227.2 L353.7 229.3 L321.5 235.7 L290.3 238.5 L253.3 238.2 L230.7 235.0 L201.8 228.2 L170.5 215.8 L157.3 208.3 L142.2 197.8 L134.8 191.5 L129.2 185.0 L124.7 178.0 L123.7 168.5 L121.2 160.2 L119.0 156.2 L117.0 155.0 L114.7 155.0 L113.0 156.5 L110.7 161.2 L107.8 171.8 L101.5 186.5 L97.3 193.8 L91.7 200.5 L83.3 204.0 L76.5 204.0 L73.5 203.2 L68.3 200.2 L61.2 193.0 L57.0 183.3 L54.7 172.2 L51.5 105.5 L46.8 67.5 L40.5 34.2 L38.3 29.0 L36.3 19.7 L31.5 9.3 L30.3 8.5 L26.7 8.2 L23.8 9.5 L20.7 13.8 L15.2 24.7 L6.5 52.5 L2.8 67.8 L0.0 86.8 L0.0 92.3 L1.0 95.5 L2.8 96.0 L6.2 94.3 L11.5 87.0 L16.3 74.7 L22.5 52.7 L24.0 51.2 L25.0 51.5 L28.7 63.7 L31.0 77.5 L33.0 83.8 L36.0 106.2 L38.7 136.8 L39.8 183.2 L42.5 199.5 L44.5 208.2 L47.8 217.7 L51.3 224.3 L58.0 233.8 L65.7 240.3 L74.3 245.2 L77.5 245.8 L85.2 246.2 L90.2 245.5 L94.7 243.3 L101.0 237.8 L106.7 230.7 L110.7 222.8 L114.8 211.0 L117.2 209.8 L128.5 221.2 L140.8 232.0 L162.8 246.3 L173.2 251.5 L177.8 252.8 L184.7 256.3 L201.2 261.5 L217.0 265.2 L233.8 267.8 L267.5 268.8 L287.3 267.8 L304.2 265.8 L331.3 261.2 L379.3 248.0 L428.0 229.7 L442.5 222.5 L459.2 215.5 L495.2 197.0 L509.2 188.5 L512.3 187.3 L515.2 185.0 L519.7 183.2 L547.5 165.8 L548.8 165.8 L550.0 167.0 L550.8 187.0 L554.0 199.5 L556.8 206.5 L560.3 211.2 L565.2 215.3 L572.3 218.0 L579.2 218.0 L587.7 216.3 L594.8 212.5 L603.8 206.0 L613.0 195.8 L619.5 186.8 L626.7 171.7 L632.2 155.2Z" fill="#ed1c24" fill-rule="evenodd"/></svg><div id="foot"></div></footer>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const S=[{"id": "watches", "ar": "الساعات", "en": "Watches", "img": ["img/p13.jpg", "img/p23.jpg", "img/p34.jpg", "img/p12.jpg", "img/p20.jpg", "img/p21.jpg"]}, {"id": "gifts", "ar": "بوكسات الهدايا", "en": "Gift boxes", "img": ["img/p33.jpg", "img/p24.jpg", "img/p28.jpg", "img/p29.jpg", "img/p30.jpg", "img/p31.jpg", "img/p27.jpg", "img/p01.jpg", "img/p35.jpg", "img/p19.jpg"]}, {"id": "ramadan", "ar": "رمضان والفوانيس", "en": "Ramadan & lanterns", "img": ["img/p00.jpg", "img/p03.jpg", "img/p26.jpg"]}, {"id": "perfumes", "ar": "البرفانات", "en": "Perfumes", "img": ["img/p15.jpg", "img/p10.jpg"]}, {"id": "makeup", "ar": "الميك أب", "en": "Make-up", "img": ["img/p09.jpg"]}, {"id": "bags", "ar": "الشنط الحريمي", "en": "Women's bags", "img": ["img/p16.jpg", "img/p10.jpg"]}, {"id": "leather", "ar": "الجلود والمحافظ والأحزمة", "en": "Leather, wallets & belts", "img": ["img/p08.jpg", "img/p02.jpg"]}, {"id": "glasses", "ar": "النضارات", "en": "Eyewear", "img": ["img/p06.jpg", "img/p32.jpg", "img/p05.jpg"]}, {"id": "accessories", "ar": "الإكسسوارات", "en": "Accessories", "img": ["img/p07.jpg", "img/p21.jpg", "img/p20.jpg", "img/p12.jpg", "img/p18.jpg"]}, {"id": "antiques", "ar": "الأنتيكات والديكور", "en": "Antiques & decor", "img": ["img/p17.jpg", "img/p04.jpg"]}];
+const MARK="<svg viewBox=\"-2 -2 639 288\" role=\"img\" aria-label=\"لينا\"><path d=\"M504.5 258.7 L502.7 263.7 L502.7 267.5 L504.5 273.5 L509.3 279.8 L516.3 282.8 L528.7 283.7 L533.8 282.5 L540.2 279.7 L544.5 273.7 L545.7 270.7 L546.3 263.2 L544.7 258.8 L539.5 252.5 L532.5 249.0 L523.2 248.3 L516.2 249.0 L509.5 252.7ZM460.5 252.3 L454.7 261.0 L454.0 266.7 L455.5 272.7 L461.0 280.2 L470.5 283.5 L482.8 283.2 L491.2 279.7 L495.8 274.3 L498.0 268.0 L498.0 263.2 L495.7 257.8 L490.5 252.3 L484.7 249.3 L477.0 248.3 L469.7 248.8ZM93.3 97.8 L85.7 104.8 L83.8 111.2 L83.8 114.5 L85.3 120.5 L86.3 122.3 L93.7 128.5 L100.2 130.5 L109.7 131.0 L118.3 127.8 L123.8 123.8 L124.8 121.0 L126.8 118.7 L127.3 111.7 L126.0 106.0 L123.0 102.0 L118.7 98.5 L109.5 95.2 L102.2 95.0ZM635.2 134.7 L634.8 116.2 L632.3 101.7 L622.2 73.2 L607.0 41.2 L605.2 39.3 L603.7 35.0 L593.7 18.0 L584.7 5.3 L579.7 0.5 L576.8 0.0 L575.3 1.5 L574.7 5.2 L574.5 25.3 L576.7 105.3 L577.7 115.8 L578.3 117.5 L579.3 117.5 L582.2 112.2 L586.2 93.2 L588.2 78.2 L588.5 69.3 L589.2 67.5 L590.3 67.0 L594.0 72.0 L601.7 89.2 L606.7 103.8 L611.2 121.7 L612.3 140.0 L610.5 150.3 L608.3 156.0 L604.5 162.7 L599.2 167.8 L587.8 174.3 L576.3 177.3 L570.3 177.2 L565.3 174.3 L561.0 167.3 L560.3 161.7 L560.5 150.0 L561.7 139.3 L561.5 129.2 L559.5 125.8 L555.2 123.8 L548.2 127.2 L527.3 143.5 L522.0 146.5 L519.2 149.3 L510.8 155.2 L506.3 157.3 L503.7 160.0 L492.0 167.8 L489.5 168.7 L464.8 183.8 L461.7 184.8 L453.2 190.2 L435.2 199.5 L395.5 216.3 L367.0 225.8 L359.3 227.2 L353.7 229.3 L321.5 235.7 L290.3 238.5 L253.3 238.2 L230.7 235.0 L201.8 228.2 L170.5 215.8 L157.3 208.3 L142.2 197.8 L134.8 191.5 L129.2 185.0 L124.7 178.0 L123.7 168.5 L121.2 160.2 L119.0 156.2 L117.0 155.0 L114.7 155.0 L113.0 156.5 L110.7 161.2 L107.8 171.8 L101.5 186.5 L97.3 193.8 L91.7 200.5 L83.3 204.0 L76.5 204.0 L73.5 203.2 L68.3 200.2 L61.2 193.0 L57.0 183.3 L54.7 172.2 L51.5 105.5 L46.8 67.5 L40.5 34.2 L38.3 29.0 L36.3 19.7 L31.5 9.3 L30.3 8.5 L26.7 8.2 L23.8 9.5 L20.7 13.8 L15.2 24.7 L6.5 52.5 L2.8 67.8 L0.0 86.8 L0.0 92.3 L1.0 95.5 L2.8 96.0 L6.2 94.3 L11.5 87.0 L16.3 74.7 L22.5 52.7 L24.0 51.2 L25.0 51.5 L28.7 63.7 L31.0 77.5 L33.0 83.8 L36.0 106.2 L38.7 136.8 L39.8 183.2 L42.5 199.5 L44.5 208.2 L47.8 217.7 L51.3 224.3 L58.0 233.8 L65.7 240.3 L74.3 245.2 L77.5 245.8 L85.2 246.2 L90.2 245.5 L94.7 243.3 L101.0 237.8 L106.7 230.7 L110.7 222.8 L114.8 211.0 L117.2 209.8 L128.5 221.2 L140.8 232.0 L162.8 246.3 L173.2 251.5 L177.8 252.8 L184.7 256.3 L201.2 261.5 L217.0 265.2 L233.8 267.8 L267.5 268.8 L287.3 267.8 L304.2 265.8 L331.3 261.2 L379.3 248.0 L428.0 229.7 L442.5 222.5 L459.2 215.5 L495.2 197.0 L509.2 188.5 L512.3 187.3 L515.2 185.0 L519.7 183.2 L547.5 165.8 L548.8 165.8 L550.0 167.0 L550.8 187.0 L554.0 199.5 L556.8 206.5 L560.3 211.2 L565.2 215.3 L572.3 218.0 L579.2 218.0 L587.7 216.3 L594.8 212.5 L603.8 206.0 L613.0 195.8 L619.5 186.8 L626.7 171.7 L632.2 155.2Z\" fill=\"#ed1c24\" fill-rule=\"evenodd\"/></svg>";
+const T={ar:{home:'المدخل',hello:'اتفضل ادخل، ولفّ في المحل براحتك.',dept:'أقسام السوق المتنوعة',tour:'جوه محلاتنا',back:'رجوع لمدخل المحل',foot:'محلات لينا للهدايا',other:'English'},
+en:{home:'Entrance',hello:'Come in and browse the store at your own pace.',dept:'Our departments',tour:'Inside our stores',back:'Back to the entrance',foot:'Lena Gift Stores',other:'عربي'}};
+let lang='ar';
+const $=id=>document.getElementById(id);
+const route=()=>S.find(s=>s.id===location.hash.slice(1));
+const photo=(src,alt)=>`<button class="card" data-zoom="${src}"><img src="${src}" alt="${alt}" loading="lazy"></button>`;
+function render(){
+const t=T[lang],s=route();
+document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+$('brand').innerHTML=lang==='ar'?'<span>محلات</span>'+MARK:'<span class="en">Lena</span><span>Stores</span>';
+$('lang').textContent=t.other;$('foot').textContent=t.foot;
+$('nav').innerHTML=[{id:'',ar:T.ar.home,en:T.en.home},...S].map(x=>`<button class="pill" data-go="${x.id}" ${x.id===(s?s.id:'')?'aria-current="page"':''}>${x[lang]}</button>`).join('');
+$('main').innerHTML=s?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><h1 style="font-size:clamp(36px,6vw,54px);margin:20px 0">${s[lang]}</h1><div class="grid">${s.img.map(i=>photo(i,s[lang])).join('')}</div></section>`
+:`<section class="wrap hero"><div><h1>${MARK}</h1><p>${t.hello}</p></div><img src="img/p22.jpg" alt="${t.tour}"></section>
+<section class="wrap"><h2>${t.dept}</h2><div class="grid">${S.map(x=>`<button class="card" data-go="${x.id}"><img src="${x.img[0]}" alt="" loading="lazy"><strong>${x[lang]}</strong></button>`).join('')}</div></section>
+<section class="wrap"><h2>${t.tour}</h2><div class="grid">${[11,5,4].map(i=>photo('img/p'+String(i).padStart(2,'0')+'.jpg',t.tour)).join('')}</div></section>`;
+}
+function go(id,x,y){
+if(location.hash.slice(1)===id)return;
+history.pushState(null,'',id?'#'+id:location.pathname);
+render();window.scrollTo(0,0);
+const m=$('main'),top=m.getBoundingClientRect().top;
+m.style.setProperty('--mx',x+'px');m.style.setProperty('--my',(y-top)+'px');
+m.classList.remove('open');void m.offsetWidth;m.classList.add('open');
+[0,.4,.8].forEach(d=>{const w=document.createElement('span');w.className='wave';w.style.cssText=`left:${x}px;top:${y}px;animation-delay:${d}s`;document.body.appendChild(w);setTimeout(()=>w.remove(),4000);});
+}
+document.addEventListener('click',e=>{
+const g=e.target.closest('[data-go]'),z=e.target.closest('[data-zoom]');
+if(g)go(g.dataset.go,e.clientX||innerWidth/2,e.clientY||innerHeight/2);
+else if(z){$('zoom').querySelector('img').src=z.dataset.zoom;$('zoom').showModal();}
+else if(e.target.closest('#zoom'))$('zoom').close();
+else if(e.target.closest('#brand'))go('',e.clientX,e.clientY);
+else if(e.target.closest('#lang')){lang=lang==='ar'?'en':'ar';render();}
+});
+document.addEventListener('mousemove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');c.style.setProperty('--rx',(.5-y)*7+'deg');c.style.setProperty('--ry',(x-.5)*7+'deg');});
+document.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry');}});
+addEventListener('popstate',render);
+render();
+</script>
+</body>
+</html>
