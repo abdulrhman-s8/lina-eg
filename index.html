@@ -131,6 +131,14 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 :root[data-theme=light] #scene::after{background:radial-gradient(ellipse at 50% 35%,rgba(248,244,238,.84),rgba(248,244,238,.95))}
 #lights{position:absolute;inset:0;z-index:1}
 @keyframes drift{from{transform:scale(1) translate(-1.5%,-1%)}to{transform:scale(1.1) translate(1.5%,1.5%)}}
+/* النهار والليل: النور بينزل على الصفحة من فوق لتحت بحافة ناعمة */
+html.theming *{view-transition-name:none!important;transition:none!important}
+html.theming::view-transition-old(root){animation:dim 1.4s ease both;mix-blend-mode:normal}
+html.theming::view-transition-new(root){animation:daynight 1.4s cubic-bezier(.45,0,.25,1) both;mix-blend-mode:normal;-webkit-mask-image:linear-gradient(to bottom,#000 33.3%,transparent 66.6%);mask-image:linear-gradient(to bottom,#000 33.3%,transparent 66.6%);-webkit-mask-size:100% 300%;mask-size:100% 300%}
+@keyframes daynight{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes dim{to{opacity:1}}
+#theme.turn{animation:turn .8s var(--ease)}
+@keyframes turn{from{rotate:-180deg;scale:.6}}
 </style>
 </head>
 <body>
@@ -275,6 +283,15 @@ if(location.hash.slice(1)===id)return;
 history.pushState(null,'',id?'#'+id:location.pathname);
 turn(()=>{render();if(!document.startViewTransition||calm)window.scrollTo({top:0,behavior:'instant'});},from);
 }
+let theming=false;
+function switchTheme(){
+const r=document.documentElement;
+if(theming)return;
+const flip=()=>{const light=r.dataset.theme!=='light';if(light)r.dataset.theme='light';else delete r.dataset.theme;try{localStorage.setItem('lina-theme',light?'light':'dark');}catch(x){}themeDraw();};
+if(!document.startViewTransition||calm){flip();return;}
+theming=true;r.classList.add('theming');
+document.startViewTransition(flip).finished.finally(()=>{r.classList.remove('theming');theming=false;$('theme').classList.add('turn');setTimeout(()=>$('theme').classList.remove('turn'),800);});
+}
 function themeDraw(){const light=document.documentElement.dataset.theme==='light',b=$('theme');b.textContent=light?'☾':'☀';b.setAttribute('aria-label',light?(lang==='ar'?'الوضع الغامق':'Dark mode'):(lang==='ar'?'الوضع الفاتح':'Light mode'));}
 function ownerDraw(){
 themeDraw();
@@ -307,7 +324,7 @@ if(o){const p=all[o.dataset.off];o.disabled=true;
 return false;
 }
 document.addEventListener('click',e=>{
-if(e.target.closest('#theme')){const r=document.documentElement,light=r.dataset.theme!=='light';if(light)r.dataset.theme='light';else delete r.dataset.theme;try{localStorage.setItem('lina-theme',light?'light':'dark');}catch(x){}themeDraw();return;}
+if(e.target.closest('#theme')){switchTheme();return;}
 if(ownerClick(e))return;
 const add=e.target.closest('[data-add]'),q=e.target.closest('[data-q]');
 if(add){const i=add.dataset.add;cart[i]=(cart[i]||0)+1;cartDraw();add.textContent=T[lang].added;setTimeout(()=>add.textContent=T[lang].add,1400);return;}
