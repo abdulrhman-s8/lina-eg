@@ -22,7 +22,7 @@ return `<div class="show" data-show="${n}" style="--c:${tintOf(p)}" tabindex="0"
 <div class="words">${many?`<div class="steps"><button class="prev" data-step="-1" aria-label="${ar?'المنتج اللي قبله':'Previous product'}">${ar?'→':'←'}</button><button class="next" data-step="1">${nextIn(items[1],ar)}</button></div>`:''}<div class="info" aria-live="polite">${info(p)}</div><p class="say">${(showText[sid]||['',''])[ar?0:1]}</p><button class="get" data-add="${p.id||p.img}">${T[lang].add}</button></div>
 <div class="spot">${art(p)}${many?`<span class="hint" aria-hidden="true"><i>👆</i>${ar?'اسحب علشان تقلّب':'Swipe to browse'}</span>`:''}</div>
 <div class="foot"><button data-soc aria-label="${ar?'صفحاتنا':'Our pages'}"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></button><button data-soc aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7.5c0-.6.4-1 1-1h2z"/></svg></button><button data-soc aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></button>${many?`<span class="count">${ar?`1 من ${items.length}`:`1 of ${items.length}`}</span>`:''}</div>
-</div></div>${many?`<button class="pill showall" data-all aria-expanded="false">${ar?'شوف كل المنتجات':'See all products'}</button>`:''}`;
+</div></div>`;
 }
 function showStep(el,d){
 const s=SHOWS[el.dataset.show];if(!s||s.items.length<2)return;
@@ -52,6 +52,5 @@ const el=e.target.closest('.show');
 if(swiped&&el){swiped=false;e.stopPropagation();return;}
 const st=e.target.closest('[data-step]');if(st){el.classList.add('used');showStep(el,+st.dataset.step);return;}
 if(e.target.closest('[data-soc]')){document.getElementById('social').scrollIntoView({behavior:'smooth',block:'center'});return;}
-const a=e.target.closest('[data-all]');if(a){const g=a.nextElementSibling,open=g.classList.toggle('shut')===false;a.setAttribute('aria-expanded',open);a.textContent=open?(lang==='ar'?'اخفي المنتجات':'Hide products'):(lang==='ar'?'شوف كل المنتجات':'See all products');}
 },true);
 document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.show');if(!el||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();el.classList.add('used');showStep(el,(e.key==='ArrowRight'?1:-1)*(document.documentElement.dir==='rtl'?-1:1));});

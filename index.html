@@ -57,7 +57,6 @@ main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
 .add:hover,.send:hover{background:var(--wine);border-color:var(--wine);color:#fff}
 @property --c{syntax:'<color>';inherits:true;initial-value:#a32b33}
 .sub{margin:48px 0 22px}
-.grid.shut{display:none}
 .show{background:#121013;border-radius:28px;padding:clamp(8px,1.4vw,18px);box-shadow:0 30px 60px var(--shadow);transition:--c .9s var(--ease);outline-offset:4px;touch-action:pan-y}
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:10px;min-height:clamp(440px,48vw,580px);padding:86px clamp(18px,3.4vw,44px) 74px;border-radius:18px;overflow:hidden;color:#fff;background:radial-gradient(60% 75% at 66% 45%,color-mix(in srgb,var(--c),#fff 24%),var(--c) 55%,color-mix(in srgb,var(--c),#000 34%));user-select:none}
 [dir=rtl] .stage{background:radial-gradient(60% 75% at 34% 45%,color-mix(in srgb,var(--c),#fff 24%),var(--c) 55%,color-mix(in srgb,var(--c),#000 34%))}
@@ -107,8 +106,7 @@ main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
 .stage .foot svg *{fill:none}
 .stage .foot svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .count{margin-inline-start:auto;font-size:14px;opacity:.9}
-.showall{display:block;margin:20px auto 0}
-.showall+.grid{margin-top:22px}
+.show+.grid{margin-top:26px}
 @media(max-width:760px){.next small{font-size:11px}.next b{max-width:40vw}.next img{width:42px;height:42px}.stage{grid-template-columns:minmax(0,1fr);padding-top:76px}.spot{order:-1;min-height:280px}.words{align-items:center;text-align:center}.steps{order:-1}.show{border-radius:20px}}
 .gift{background:var(--soft);text-align:center}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:34px}
@@ -320,7 +318,7 @@ footer a{color:var(--accent)}
 <script src="arc.js?v=3"></script>
 <script src="data.js?v=3"></script>
 <script src="cuts.js?v=3"></script>
-<script src="show.js?v=3"></script>
+<script src="show.js?v=4"></script>
 <script src="owner.js?v=3"></script>
 <script>document.write('<script src="store.js?'+Date.now()+'"><\/script>')</script>
 <script>
@@ -399,7 +397,7 @@ const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.
 }
 const $=id=>document.getElementById(id);
 const route=()=>location.hash==='#branches'?{id:'branches'}:S.find(s=>s.id===location.hash.slice(1));
-const grid=(x,name,sub=0,sid='')=>(!owner&&x.items&&x.items.length?showcase(x.items,name,sid):'')+(x.items||owner?`<div class="grid${!owner&&x.items&&x.items.length?' shut':''}">${owner?`<button class="card addcard" data-new="${sub}">＋ أضف منتج</button>`:''}${(x.items||[]).map(product).join('')}</div>`:'')+(x.img&&x.img.length?`<div class="grid shelf">${x.img.map(i=>photo(i,name)).join('')}</div>`:'');
+const grid=(x,name,sub=0,sid='')=>(!owner&&x.items&&x.items.length?showcase(x.items,name,sid):'')+(x.items||owner?`<div class="grid">${owner?`<button class="card addcard" data-new="${sub}">＋ أضف منتج</button>`:''}${(x.items||[]).map(product).join('')}</div>`:'')+(x.img&&x.img.length?`<div class="grid shelf">${x.img.map(i=>photo(i,name)).join('')}</div>`:'');
 const body=s=>(s.sub?s.sub.map((u,n)=>`<h2 class="sub">${u[lang]}</h2>${grid(u,u[lang],n,s.id)}`).join(''):'')+(s.sub?'':grid({items:s.items},s[lang],0,s.id))+(s.img.length?`<h2 class="sub">${T[lang].shelf}</h2><div class="grid">${s.img.map(i=>photo(i,s[lang])).join('')}</div>`:'');
 const money=n=>lang==='ar'?n+' ج.م':'EGP '+n;
 const product=p=>`<div class="card product${p.off?' off':''}"><button class="shot" data-zoom="${pic(p.img)}"><img src="${pic(p.img)}" alt="${esc(p[lang])}" loading="lazy"></button><strong>${esc(p[lang])}</strong><span class="price">${money(p.price)} ${p.real?'':`<small>${T[lang].sample}</small>`}</span>${owner?`<div class="tools"><button class="pill" data-swap="${p.img}">تغيير الصورة</button><button class="pill" data-price="${p.id||p.img}">تعديل السعر</button><button class="pill" data-off="${p.id||p.img}">${p.off?'اظهر':p.added&&!p.real?'امسح':'اخفي'}</button></div>`:`<button class="pill add" data-add="${p.id||p.img}">${T[lang].add}</button>`}</div>`;
@@ -428,7 +426,7 @@ $('lang').textContent=t.other;cartDraw();ownerDraw();$('foot').textContent=t.foo
 drawNav(s?s.id:'');
 SHOWS.length=0;
 $('main').innerHTML=s&&s.id==='branches'?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><h1 style="font-size:clamp(36px,6vw,54px);margin:20px 0">${t.br}</h1>${branches()}</section>`
-:s?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><div class="banner"><img src="${cover(s)}" alt="" data-banner></div>${owner?`<button class="pill swapcover" data-swap="cover:${s.id}">تغيير صورة القسم</button>`:''}<h1 class="title">${s[lang]}</h1>${body(s)}</section>`
+:s?`<section class="wrap"><button class="pill" data-go="">${t.back}</button>${!owner&&[s,...(s.sub||[])].some(x=>x.items&&x.items.length)?'':`<div class="banner"><img src="${cover(s)}" alt="" data-banner></div>`}${owner?`<button class="pill swapcover" data-swap="cover:${s.id}">تغيير صورة القسم</button>`:''}<h1 class="title">${s[lang]}</h1>${body(s)}</section>`
 :`<section class="wrap hero"><div><h1>${MARK}</h1><p>${t.hello}</p></div></section>
 <section class="market"><h2 class="two">${lang==='ar'?'أقسام السوق <em>المتنوعة</em>':'Our <em>departments</em>'}</h2><b class="spark s1">✦</b><b class="spark s2">✦</b><b class="spark s3">✦</b>
 <div id="arc" class="deps">${S.map(x=>`<button class="card arccard" data-go="${x.id}"><img src="${cover(x)}" alt="" draggable="false"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div>
@@ -449,14 +447,14 @@ function morph(draw,from){
 const next=location.hash.slice(1),prev=shown;shown=next;clearTimeout(timer);
 if(!prev)homeY=scrollY;
 const name=el=>{if(el)el.style.viewTransitionName='hero';return el;};
-const old=$('main').querySelector('.banner img');name(old);
+const old=$('main').querySelector('.banner img,.show .item img');name(old);
 if(from&&!old)name(from.querySelector('img'));
 const v=document.startViewTransition(()=>{
 draw();let y=0,card;
 if(!next){y=homeY;card=$('main').querySelector(`.card[data-go="${prev}"]`);}
 window.scrollTo({top:y,behavior:'instant'});
 if(card){card.classList.remove('reveal');name(card.querySelector('img'));}
-const b=name($('main').querySelector('.banner img'));
+const b=name($('main').querySelector('.banner img,.show .item img'));
 drawNav(route()?route().id:'');
 return b&&b.decode().catch(()=>{});
 });
