@@ -216,6 +216,37 @@ footer a{color:var(--accent)}
 .soc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:104px;min-height:56px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;text-decoration:none;transition:border-color .6s,transform .6s var(--ease)}
 .soc:hover{border-color:var(--gold);transform:translateY(-4px)}
 .soc small{color:var(--mute);font-size:11px}
+/* قوس الأقسام */
+.hero{min-height:0;padding-top:24px;padding-bottom:0}
+.hero h1 svg{max-width:330px}
+.hero p{margin:6px 0}
+.market{position:relative;padding:26px 0 40px;overflow:clip;text-align:center;background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(194,59,67,.2),transparent 70%)}
+.two em{font-style:normal;color:#ed1c24}
+#arc{--w:clamp(170px,19vw,240px);position:relative;height:calc(var(--w) * 1.34 + 115px);perspective:1400px;touch-action:pan-y;user-select:none;cursor:grab}
+#arc:active{cursor:grabbing}
+#arc.deps .card{position:absolute;top:28px;left:calc(50% - var(--w) / 2);width:var(--w);animation:none;transition:filter .7s,box-shadow .7s;box-shadow:0 24px 50px var(--shadow);cursor:pointer;will-change:transform}
+#arc.deps .card:hover{box-shadow:0 30px 60px rgba(194,59,67,.4)}
+#arc .card img{aspect-ratio:3/4;pointer-events:none}
+#arc .card.front::after{border-color:#f0d18f;box-shadow:0 0 22px rgba(240,209,143,.35) inset}
+#arc .card.front strong{background:linear-gradient(transparent,rgba(140,18,26,.62) 45%,rgba(90,8,14,.95))}
+.arcnav{display:flex;align-items:center;justify-content:center;gap:18px}
+.arcnav .pill{width:48px;height:48px;padding:0;font-size:24px;border-color:rgba(184,151,90,.6);color:var(--gold)}
+.arcnav .pill:hover{background:var(--wine);color:#fff}
+.arcbar{position:relative;width:min(220px,40vw);height:2px;background:var(--line)}
+.arcbar i{position:absolute;top:-1px;width:calc(100% / 12);height:4px;border-radius:2px;background:var(--wine)}
+.spark{position:absolute;color:var(--gold);pointer-events:none;animation:twinkle 4s ease-in-out infinite}
+.s1{top:40px;inset-inline-start:12%;font-size:30px}.s2{top:96px;inset-inline-start:18%;font-size:16px;animation-delay:-1.3s}.s3{top:56px;inset-inline-end:14%;font-size:24px;animation-delay:-2.6s}
+@keyframes twinkle{50%{opacity:.25;scale:.7;rotate:45deg}}
+/* شرايط الهدايا */
+.ribbons{position:relative;height:150px;overflow:clip}
+.ribbon{position:absolute;top:48px;left:-5%;width:110%;overflow:hidden;white-space:nowrap;border-block:1px solid #e8c57a;box-shadow:0 10px 26px var(--shadow)}
+.ribbon div{display:flex;align-items:center;gap:26px;width:max-content;padding:10px 13px;font:400 16px Alexandria,sans-serif;animation:run 60s linear infinite}
+.r0{rotate:-2.6deg;background:var(--card);color:var(--gold);opacity:.85}
+.r1{rotate:2.6deg;background:linear-gradient(90deg,#b3222a,#d9383f,#b3222a);color:#fff}
+.r1 b{color:#ffe3ad}
+.r0 div{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(max-width:560px){#arc{--w:52vw;height:calc(var(--w) * 1.34 + 70px)}.ribbons{height:120px}.ribbon{top:38px}.ribbon div{font-size:14px;gap:18px}.s1,.s2,.s3{display:none}}
 </style>
 </head>
 <body>
@@ -232,6 +263,7 @@ footer a{color:var(--accent)}
 <dialog id="edit"></dialog>
 <dialog id="zoom"><img alt=""></dialog>
 <script src="bg.js"></script>
+<script src="arc.js"></script>
 <script src="data.js"></script>
 <script src="owner.js"></script>
 <script>document.write('<script src="store.js?'+Date.now()+'"><\/script>')</script>
@@ -341,15 +373,18 @@ drawNav(s?s.id:'');
 $('main').innerHTML=s&&s.id==='branches'?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><h1 style="font-size:clamp(36px,6vw,54px);margin:20px 0">${t.br}</h1>${branches()}</section>`
 :s?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><div class="banner"><img src="${cover(s)}" alt="" data-banner></div>${owner?`<button class="pill swapcover" data-swap="cover:${s.id}">تغيير صورة القسم</button>`:''}<h1 class="title">${s[lang]}</h1>${body(s)}</section>`
 :`<section class="wrap hero"><div><h1>${MARK}</h1><p>${t.hello}</p></div></section>
-<section class="wrap"><h2>${t.dept}</h2><div class="grid deps">${S.map(x=>`<button class="card" data-go="${x.id}"><img src="${cover(x)}" alt="" loading="lazy"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div></section>
+<section class="market"><h2 class="two">${lang==='ar'?'أقسام السوق <em>المتنوعة</em>':'Our <em>departments</em>'}</h2><b class="spark s1">✦</b><b class="spark s2">✦</b><b class="spark s3">✦</b>
+<div id="arc" class="deps">${S.map(x=>`<button class="card arccard" data-go="${x.id}"><img src="${cover(x)}" alt="" draggable="false"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div>
+<div class="arcnav"><button class="pill" data-arc="-1" aria-label="${lang==='ar'?'السابق':'Previous'}">${lang==='ar'?'›':'‹'}</button><span class="arcbar"><i></i></span><button class="pill" data-arc="1" aria-label="${lang==='ar'?'التالي':'Next'}">${lang==='ar'?'‹':'›'}</button></div></section>
+<div class="ribbons" aria-hidden="true">${[0,1].map(r=>`<div class="ribbon r${r}" dir="ltr"><div>${Array(2).fill(S.map(x=>`<span dir="auto">${x[lang]}</span><b>✦</b>`).join('')).join('')}</div></div>`).join('')}</div>
 <section class="gift"><div class="wrap" id="gift">${giftHTML()}</div></section>
 <section class="wrap"><h2>${t.tour}</h2><div class="grid">${['store-interior','store-ceiling-decor','store-corner-sunglasses-leather'].map(n=>photo('img/s/'+n+'.jpg',t.tour)).join('')}</div></section>
 <section class="wrap"><h2>${t.br}</h2>${branches()}</section>`;
-reveal();chipGlide();
+reveal();chipGlide();arcDraw();
 }
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target);}}),{threshold:.08});
-function reveal(){$('main').querySelectorAll('.card,h2,.branch').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%5)*.04+'s';seen.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='',{once:true});});}
+function reveal(){$('main').querySelectorAll('.card:not(.arccard),h2,.branch').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%5)*.04+'s';seen.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='',{once:true});});}
 let timer,shown=location.hash.slice(1);
 const order=id=>['',...S.map(s=>s.id),'branches'].indexOf(id);
 let homeY=0;
