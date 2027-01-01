@@ -29,9 +29,9 @@ svg path{fill:var(--logo)}
 nav{position:relative;scrollbar-width:none;display:flex;gap:4px;overflow-x:auto;padding:10px 20px 14px;max-width:1160px;margin:0 auto;view-transition-name:nav}
 nav .pill{flex:none;position:relative;z-index:1;border-color:transparent;color:var(--mute)}
 nav .pill[aria-current=page]{color:#fff}
-.ind{position:absolute;top:24px;left:0;width:0;height:44px;border-radius:7px;background:var(--wine);box-shadow:0 8px 20px rgba(194,59,67,.32);will-change:transform;transition:transform .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1)}
-main{border-top:1px solid var(--line);transform-origin:50% 300px;transition:opacity .8s var(--ease),filter .8s var(--ease),transform .9s var(--ease)}
-main.leave{opacity:0;filter:blur(10px);transform:scale(.985);transition-duration:.36s}
+.ind{position:absolute;top:24px;left:0;width:0;height:44px;border-radius:7px;background:var(--wine);box-shadow:0 8px 20px rgba(194,59,67,.32);will-change:transform;transition:transform .42s cubic-bezier(.65,0,.35,1),width .42s cubic-bezier(.65,0,.35,1)}
+main{border-top:1px solid var(--line);transform-origin:50% 300px;transition:opacity .4s var(--ease),filter .4s var(--ease),transform .45s var(--ease)}
+main.leave{opacity:0;filter:blur(10px);transform:scale(.985);transition-duration:.18s}
 main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .hero>div{flex:1 1 360px;text-align:center}
@@ -96,8 +96,8 @@ main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
 .item{grid-area:1/1;padding:0;border:0;background:none;cursor:zoom-in;width:100%;height:100%;position:relative;min-height:300px}
 .item img{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 24px #0006);animation:float 6s ease-in-out infinite}
 .item.framed img{width:auto;height:auto;max-width:82%;max-height:92%;border:8px solid #fff;border-radius:18px;filter:none;box-shadow:0 26px 40px #0006}
-.item.in{animation:come .8s var(--ease) both}
-.item.out{animation:leave .6s var(--ease) both;pointer-events:none}
+.item.in{animation:come .55s var(--ease) both}
+.item.out{animation:leave .4s var(--ease) both;pointer-events:none}
 @keyframes come{from{opacity:0;translate:calc(var(--dir,1)*45%) 0;scale:.7;rotate:calc(var(--dir,1)*10deg)}}
 @keyframes leave{to{opacity:0;translate:calc(var(--dir,1)*-45%) 0;scale:.7;rotate:calc(var(--dir,1)*-10deg)}}
 @keyframes float{50%{translate:0 -12px;rotate:1.2deg}}
@@ -117,7 +117,7 @@ main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
 .chip[aria-pressed=true]::before{background:#fff}
 .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
 .ideas .card{animation:rise .8s var(--ease) backwards}
-.ideas .card{transition:opacity .45s ease,filter .45s ease,scale .45s var(--ease),transform .9s var(--ease),box-shadow .9s}
+.ideas .card{transition:opacity .25s ease,filter .25s ease,scale .25s var(--ease),transform .9s var(--ease),box-shadow .9s}
 .ideas.leaving .card{opacity:0!important;filter:blur(12px);scale:.94}
 .ideas.leaving .card:nth-child(2){transition-delay:.07s}.ideas.leaving .card:nth-child(3){transition-delay:.14s}
 .ideas .card img{aspect-ratio:4/3}
@@ -130,17 +130,17 @@ main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
 .branch span{display:block;font-size:13px;color:var(--ink)}
 .reveal{opacity:0;translate:0 30px}
 .reveal.in{opacity:1;translate:0 0}
-.card.reveal{transition:opacity .6s ease,translate .7s var(--ease),transform .9s var(--ease),box-shadow .9s}
-h2.reveal{transition:opacity .6s ease,translate .7s var(--ease)}
+.card.reveal{transition:opacity .35s ease,translate .4s var(--ease),transform .9s var(--ease),box-shadow .9s}
+h2.reveal{transition:opacity .35s ease,translate .4s var(--ease)}
 .mag{transition:translate 1s cubic-bezier(.34,1.3,.64,1),background .6s,color .6s,border-color .6s,transform .6s}
 .banner{height:clamp(180px,34vw,340px);margin-top:22px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .banner img{width:100%;height:100%;object-fit:cover}
-.title{font-size:clamp(28px,4.4vw,42px);margin:22px 0;text-align:center;animation:title .6s .2s var(--ease) backwards}
+.title{font-size:clamp(28px,4.4vw,42px);margin:22px 0;text-align:center;animation:title .35s .05s var(--ease) backwards}
 @keyframes title{from{opacity:0;translate:0 30px}}
-::view-transition-group(hero){animation-duration:.65s;animation-timing-function:cubic-bezier(.6,0,.15,1);border-radius:10px;overflow:hidden;box-shadow:0 30px 70px var(--shadow);z-index:2}
-::view-transition-old(hero),::view-transition-new(hero){width:100%;height:100%;object-fit:cover;animation-duration:.65s}
-::view-transition-old(root){animation:out .3s ease both}
-::view-transition-new(root){animation:in .6s .1s var(--ease) both}
+::view-transition-group(hero){animation-duration:.42s;animation-timing-function:cubic-bezier(.6,0,.15,1);border-radius:10px;overflow:hidden;box-shadow:0 30px 70px var(--shadow);z-index:2}
+::view-transition-old(hero),::view-transition-new(hero){width:100%;height:100%;object-fit:cover;animation-duration:.42s}
+::view-transition-old(root){animation:out .18s ease both}
+::view-transition-new(root){animation:in .35s .05s var(--ease) both}
 @keyframes out{to{opacity:0;filter:blur(8px);scale:.985}}
 @keyframes in{from{opacity:0;filter:blur(12px);scale:1.018}}
 ::view-transition-old(nav){display:none}
@@ -215,7 +215,7 @@ nav .pill[aria-current=page] .ic>*{animation:stroke 1.1s var(--ease) both}
 .ic path,.ic circle{fill:none}
 .deps{gap:28px}
 .deps .card{border:0;border-radius:18px;background:#000;animation:bob 7s ease-in-out infinite;transition:transform .9s var(--ease),box-shadow .9s,filter .7s}
-.deps .card.reveal{transition:opacity .6s ease,translate .7s var(--ease),transform .9s var(--ease),box-shadow .9s,filter .7s}
+.deps .card.reveal{transition:opacity .35s ease,translate .4s var(--ease),transform .9s var(--ease),box-shadow .9s,filter .7s}
 .deps .card:nth-child(4n+2){animation-delay:-1.7s}.deps .card:nth-child(4n+3){animation-delay:-3.4s}.deps .card:nth-child(4n+4){animation-delay:-5.1s}
 @keyframes bob{50%{top:-9px}}
 @media(hover:hover){.deps:hover .card{filter:brightness(.82) saturate(.9)}}
@@ -261,7 +261,31 @@ footer a{color:var(--accent)}
 .chip{z-index:1}
 .chip[aria-pressed=true]{background:transparent;border-color:transparent;box-shadow:none;color:#fff;transition:color .35s .45s,background .3s,border-color .3s}
 .chip[aria-pressed=true]::after{border-color:transparent}
-.chipind{position:absolute;left:0;top:0;border-radius:6px;background:var(--wine);box-shadow:0 12px 26px rgba(194,59,67,.34),inset 0 0 0 4px var(--wine),inset 0 0 0 5px rgba(240,209,143,.75);transition:transform .75s cubic-bezier(.65,0,.35,1),width .75s cubic-bezier(.65,0,.35,1),height .75s}
+.chipind{position:absolute;left:0;top:0;border-radius:6px;background:var(--wine);box-shadow:0 12px 26px rgba(194,59,67,.34),inset 0 0 0 4px var(--wine),inset 0 0 0 5px rgba(240,209,143,.75);transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1),height .45s}
+.gift{border:0}
+.royal{background:#121013;border-radius:28px;padding:clamp(8px,1.4vw,18px);box-shadow:0 30px 60px var(--shadow);transition:--c .5s var(--ease)}
+.hall{position:relative;overflow:hidden;border-radius:18px;padding:46px clamp(20px,4vw,56px) 48px;color:#fff;background:radial-gradient(70% 55% at 50% 22%,color-mix(in srgb,var(--c),#fff 14%),var(--c) 42%,color-mix(in srgb,var(--c),#000 58%))}
+.hall::before{content:"";position:absolute;inset:12px;border:1px solid #e8c57a8c;border-radius:10px;pointer-events:none}
+.hall::after{content:"";position:absolute;top:-20%;bottom:-20%;width:18%;left:-30%;rotate:14deg;background:linear-gradient(90deg,transparent,#fff1c924,transparent);animation:sheen 7s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,45%{left:-30%}100%{left:130%}}
+.crest svg{display:block;width:84px;height:auto;margin:0 auto 6px}
+.crest svg *{fill:#f0d18f}
+.royal h2{margin:0;color:#fff;font-weight:400}
+.royal h2::after,.royal h2::before{display:none}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0;font-style:normal;color:#f0d18f}
+.orn::before,.orn::after{content:"";width:min(90px,22vw);height:1px;background:linear-gradient(90deg,transparent,#e8c57a)}
+.orn::after{scale:-1 1}
+.wish{margin:0 0 26px;font-size:17px;color:#fbeed2}
+.wish.swap{animation:rise .4s var(--ease)}
+.royal .chip{border-radius:99px;color:#fff;border-color:#e8c57a80;background:#ffffff0f}
+.royal .chip::before{background:#f0d18f}
+.royal .chip[aria-pressed=true]{background:transparent;border-color:transparent;color:#1d1410}
+.royal .chip[aria-pressed=true]::before{background:#a3742a}
+.royal .chipind{border-radius:99px;background:linear-gradient(120deg,#fff6dc,#eccb84);box-shadow:0 10px 24px #0006}
+.royal .ideas{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.royal .ideas .card{outline:1px solid #e8c57a66;outline-offset:3px}
+@media(max-width:560px){.hall{padding:34px 20px 30px}.wish{font-size:14px;margin-bottom:18px}.royal .ideas .card strong{font-size:11px;padding:28px 2px 12px}.royal .ideas .card::after{inset:4px}.royal .chip{font-size:13px;padding:0 14px;min-height:44px}
+nav{gap:2px;padding:6px 10px 8px}nav .pill{min-width:60px;height:56px;padding:0 8px;gap:3px;font-size:11.5px;border-radius:11px}nav .ic{width:21px;height:21px}.ind{top:6px;height:56px;border-radius:11px}}
 .swapwrap{display:flex;flex-direction:column;gap:8px}
 .swapcover{display:block;margin:12px auto 0}
 #social{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}
@@ -315,7 +339,7 @@ footer a{color:var(--accent)}
 <dialog id="edit"></dialog>
 <dialog id="zoom"><img alt=""></dialog>
 <script src="bg.js?v=3"></script>
-<script src="arc.js?v=3"></script>
+<script src="arc.js?v=5"></script>
 <script src="data.js?v=3"></script>
 <script src="cuts.js?v=3"></script>
 <script src="show.js?v=4"></script>
@@ -338,20 +362,20 @@ const T={ar:{home:'الصفحة الرئيسية',hello:'لينا.. سوقك ا�
 en:{home:'Home',hello:'Lena, your open market for every gift.',who:'Who is the gift for?',dept:'Our departments',tour:'Inside our stores',back:'Back to home',br:'Our branches',cart:'Cart',add:'Add to cart',added:'Added ✓',total:'Total',close:'Close',empty:'Your cart is empty.',send:'Send order on WhatsApp',sample:'sample price',note:'Prices shown are samples only.',shelf:'On our shelves',bn:'Branch',soon:'Address coming soon',foot:'Lena Gift Stores',other:'عربي'}};
 let lang='ar';
 const G=[
-['لشخص تحبه','For someone you love (her)','#a4586b',['perfumes','accessories','bags']],
-['لشخص تحبينه','For someone you love (him)','#4d6584',['watches','leather','perfumes']],
-['لصديق','For a friend (him)','#53766b',['glasses','leather','watches']],
-['لصديقة','For a friend (her)','#7a5f82',['makeup','accessories','gifts']],
-['خطوبة أو زواج','Engagement or wedding','#a4773f',['gifts','antiques','watches']],
-['نجاح أو تخرج','Success or graduation','#6a7a55',['watches','gifts','perfumes']]];
+['لشخص تحبه','For someone you love (her)','#a4586b',['perfumes','accessories','bags'],['لأغلى قلب… هدية تقول اللي الكلام ما يقولوش.','For the dearest heart, a gift that says it all.']],
+['لشخص تحبينه','For someone you love (him)','#4d6584',['watches','leather','perfumes'],['ليه هو… ذوق راقي يفضل معاه كل يوم.','For him, a touch of class he keeps every day.']],
+['لصديق','For a friend (him)','#53766b',['glasses','leather','watches'],['لصاحب العمر… حاجة شيك يفتكرك بيها.','For a lifelong friend, something to remember you by.']],
+['لصديقة','For a friend (her)','#7a5f82',['makeup','accessories','gifts'],['لصاحبتك… لمسة حلوة تفرّح قلبها.','For her, a lovely touch that makes her day.']],
+['خطوبة أو زواج','Engagement or wedding','#a4773f',['gifts','antiques','watches'],['لبداية جديدة… هدية تليق بالفرحة.','For a new beginning, a gift worthy of the joy.']],
+['نجاح أو تخرج','Success or graduation','#6a7a55',['watches','gifts','perfumes'],['تعبه يستاهل… احتفلوا بيه على أصوله.','All that effort deserves a proper celebration.']]];
 let picked=0;
 /* بيانات الفروع: {name, address, phone} */
 const B=Array.from({length:25},()=>({}));
 const branches=()=>`<div class="branches">${B.map((b,i)=>`<div class="branch"><strong>${b.name||T[lang].bn+' '+(i+1)}</strong><span>${b.address||T[lang].soon}</span>${b.phone?`<span dir="ltr">${b.phone}</span>`:''}</div>`).join('')}</div>`;
 function giftHTML(){
 const i=lang==='ar'?0:1,c=G[picked][2];
-return `<h2>${T[lang].who}</h2><div class="chips">${G.map((g,n)=>`<button class="chip" style="--c:${g[2]}" data-pick="${n}" aria-pressed="${n===picked}">${g[i]}</button>`).join('')}</div>
-<div class="ideas deps">${G[picked][3].map(id=>S.find(x=>x.id===id)).map(x=>`<button class="card" style="--c:${c}" data-go="${x.id}"><img src="${cover(x)}" alt="" loading="lazy"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div>`;
+return `<div class="royal" style="--c:${c}"><div class="hall"><span class="crest">${MARK}</span><h2>${T[lang].who}</h2><i class="orn" aria-hidden="true">✦</i><p class="wish">${G[picked][4][i]}</p><div class="chips">${G.map((g,n)=>`<button class="chip" style="--c:${g[2]}" data-pick="${n}" aria-pressed="${n===picked}">${g[i]}</button>`).join('')}</div>
+<div class="ideas deps">${G[picked][3].map(id=>S.find(x=>x.id===id)).map(x=>`<button class="card" style="--c:${c}" data-go="${x.id}"><img src="${cover(x)}" alt="" loading="lazy"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div></div></div>`;
 }
 let swap=0;
 function choose(n){
@@ -359,13 +383,14 @@ if(n===picked)return;picked=n;
 const box=$('gift'),ideas=box.querySelector('.ideas');
 box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.pick===n));
 chipGlide();
+box.querySelector('.royal').style.setProperty('--c',G[n][2]);const l=box.querySelector('.wish');l.textContent=G[n][4][lang==='ar'?0:1];l.classList.remove('swap');void l.offsetWidth;l.classList.add('swap');
 ideas.style.minHeight=ideas.offsetHeight+'px';ideas.classList.add('leaving');
 clearTimeout(swap);swap=setTimeout(async()=>{
 const t=document.createElement('div');t.innerHTML=giftHTML();const next=t.querySelector('.ideas');
 await Promise.all([...next.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));
 if(picked!==n||!ideas.isConnected)return;
 ideas.replaceWith(next);
-},620);
+},300);
 }
 function chipGlide(){
 const row=document.querySelector('.chips');if(!row)return;
@@ -384,7 +409,7 @@ cancelAnimationFrame(gliding);
 const from=n.scrollLeft,max=n.scrollWidth-n.clientWidth,rtl=getComputedStyle(n).direction==='rtl';
 by=Math.max(rtl?-max:0,Math.min(rtl?0:max,from+by))-from;let t0;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){n.scrollLeft=from+by;return;}
-const step=t=>{t0??=t;const p=Math.min((t-t0)/800,1);n.scrollLeft=from+by*ease(p);if(p<1)gliding=requestAnimationFrame(step);};
+const step=t=>{t0??=t;const p=Math.min((t-t0)/420,1);n.scrollLeft=from+by*ease(p);if(p<1)gliding=requestAnimationFrame(step);};
 gliding=requestAnimationFrame(step);
 }
 function drawNav(id){
@@ -439,7 +464,7 @@ reveal();chipGlide();arcDraw();
 }
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target);}}),{threshold:.08});
-function reveal(){$('main').querySelectorAll('.card:not(.arccard),h2,.branch').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%5)*.04+'s';seen.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='',{once:true});});}
+function reveal(){$('main').querySelectorAll('.card:not(.arccard),h2,.branch').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%5)*.025+'s';seen.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='',{once:true});});}
 let timer,shown=location.hash.slice(1);
 const order=id=>['',...S.map(s=>s.id),'branches'].indexOf(id);
 let homeY=0;
@@ -466,7 +491,7 @@ const next=location.hash.slice(1),m=$('main'),d=(order(next)>=order(shown)?1:-1)
 shown=next;drawNav(route()?route().id:'');
 m.style.setProperty('--to',d+'px');m.style.setProperty('--from',-d+'px');
 m.classList.add('leave');clearTimeout(timer);
-timer=setTimeout(()=>{m.classList.add('enter');m.classList.remove('leave');draw();void m.offsetWidth;m.classList.remove('enter');},calm?0:380);
+timer=setTimeout(()=>{m.classList.add('enter');m.classList.remove('leave');draw();void m.offsetWidth;m.classList.remove('enter');},calm?0:190);
 }
 function go(id,from){
 if(location.hash.slice(1)===id)return;

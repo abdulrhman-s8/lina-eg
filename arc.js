@@ -18,8 +18,8 @@ const stage=document.getElementById('arc');
 if(stage){
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* من غير ماوس بتمشي لوحدها بالراحة */
-if(!still&&!arcDrag&&t>arcIdle&&!stage.matches(':hover'))arcTo+=.0022;
-arcPos+=(arcTo-arcPos)*(still?1:.075);arcDraw();}
+if(!still&&!arcDrag&&t>arcIdle&&!stage.matches(':hover'))arcTo+=.0038;
+arcPos+=(arcTo-arcPos)*(still?1:.17);arcDraw();}
 requestAnimationFrame(loop);
 })(0);
 const arcStep=()=>{const c=arcCards()[0];return c?c.offsetWidth*.92:200;};
@@ -27,13 +27,14 @@ const arcRtl=()=>document.documentElement.dir==='rtl'?-1:1;
 const arcHold=()=>arcIdle=performance.now()+3500;
 addEventListener('pointermove',e=>{
 if(!e.target.closest||!document.getElementById('arc'))return;
-if(arcDrag){const dx=e.clientX-arcDrag.x;arcDrag.x=e.clientX;arcMoved+=Math.abs(dx);arcTo-=dx*arcRtl()/arcStep();arcHold();return;}
+if(arcDrag){const dx=e.clientX-arcDrag.x;arcDrag.x=e.clientX;arcMoved+=Math.abs(dx);arcTo-=dx*(e.pointerType==='mouse'?1:1.5)*arcRtl()/arcStep();arcHold();return;}
 if(e.pointerType!=='mouse'||!e.target.closest('#arc')){arcLast=null;return;}
 if(arcLast!==null){arcTo+=(e.clientX-arcLast)*arcRtl()*.6/arcStep();arcHold();}
 arcLast=e.clientX;
 });
-addEventListener('pointerdown',e=>{if(e.target.closest('#arc')){arcDrag={x:e.clientX};arcMoved=0;}});
-addEventListener('pointerup',()=>{if(arcDrag&&arcMoved>8)arcTo=Math.round(arcTo);arcDrag=null;});
+addEventListener('pointerdown',e=>{if(e.target.closest('#arc')){arcDrag={x:e.clientX,from:e.clientX,pos:Math.round(arcPos)};arcMoved=0;}});
+addEventListener('pointerup',()=>{if(arcDrag&&arcMoved>8){/* أي سحبة بتنقل قسم على الأقل */
+const dx=e.clientX-arcDrag.from;arcTo=Math.round(arcTo);if(Math.abs(dx)>24&&arcTo===arcDrag.pos)arcTo+=dx*arcRtl()<0?1:-1;}arcDrag=null;});
 addEventListener('pointercancel',()=>{arcDrag=null;});
 addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('#arc'))e.preventDefault();});
 addEventListener('click',e=>{
