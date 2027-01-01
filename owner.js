@@ -29,3 +29,13 @@ const path='img/u/'+p.id+'.jpg';
 await gh(path,{method:'PUT',body:JSON.stringify({message:'Add product photo',branch:BRANCH,content:p.img.split(',')[1]})});
 fresh[path]=p.img;
 await save(s=>{(s.added=s.added||[]).unshift({...p,img:path});});}
+/* تغيير صورة موجودة: المفتاح هو المسار الأصلي، والقيمة الصورة الجديدة */
+const swaps=()=>({...((window.STORE||{}).imgs),...(key?{}:get('lina-test',{}).imgs)});
+function pic(orig){const s=swaps(),p=s[orig]||orig;return fresh[p]||p;}
+const cover=s=>swaps()['cover:'+s.id]?pic('cover:'+s.id):pic(s.cover);
+async function swapImage(orig,data){
+if(!key){const t=get('lina-test',{});(t.imgs=t.imgs||{})[orig]=data;if(!put('lina-test',t))throw new Error('full');return;}
+const path='img/u/s'+Date.now()+'.jpg';
+await gh(path,{method:'PUT',body:JSON.stringify({message:'Replace photo',branch:BRANCH,content:data.split(',')[1]})});
+fresh[path]=data;
+await save(s=>{(s.imgs=s.imgs||{})[orig]=path;});}
