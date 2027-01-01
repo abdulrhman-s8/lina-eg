@@ -79,11 +79,10 @@ main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
 .next em{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:20px;animation:nudge 1.8s ease-in-out infinite}
 [dir=ltr] .next em{--nx:5px}
 @keyframes nudge{50%{translate:var(--nx,-5px) 0}}
-.hint{position:absolute;z-index:3;bottom:0;left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 14px;border-radius:99px;background:#0007;font-size:13px;pointer-events:none;transition:opacity .5s}
-.hint i{font-style:normal;animation:swipe 1.8s ease-in-out infinite}
-@keyframes swipe{50%{translate:-16px 0}}
-.show.used .hint{opacity:0}
-.spot{position:relative;padding-bottom:36px;min-width:0}
+.hint{position:absolute;z-index:3;bottom:0;left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;white-space:nowrap;line-height:1.5;padding:6px 20px;border-radius:99px;background:#fff;color:#16121a;font-size:15px;font-weight:500;box-shadow:0 10px 24px #0006;pointer-events:none}
+.hint i{font-style:normal;font-size:22px;animation:swipe 1.8s ease-in-out infinite}
+@keyframes swipe{50%{translate:0 -4px}}
+.spot{position:relative;padding-bottom:58px;min-width:0}
 .words{min-width:0}
 .next small{white-space:nowrap}
 .show h3{margin:0;font:500 clamp(28px,4.4vw,54px)/1.25 Alexandria,sans-serif;text-wrap:balance}
@@ -317,12 +316,12 @@ footer a{color:var(--accent)}
 <dialog id="cart"></dialog>
 <dialog id="edit"></dialog>
 <dialog id="zoom"><img alt=""></dialog>
-<script src="bg.js"></script>
-<script src="arc.js"></script>
-<script src="data.js"></script>
-<script src="cuts.js"></script>
-<script src="show.js"></script>
-<script src="owner.js"></script>
+<script src="bg.js?v=3"></script>
+<script src="arc.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="cuts.js?v=3"></script>
+<script src="show.js?v=3"></script>
+<script src="owner.js?v=3"></script>
 <script>document.write('<script src="store.js?'+Date.now()+'"><\/script>')</script>
 <script>
 const BASE=JSON.stringify(S);
