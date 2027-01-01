@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(localStorage.getItem('lina-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131011">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لينا">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="app.webmanifest">
 <title>محلات لينا للهدايا | Lena Stores</title>
 <meta name="description" content="محلات لينا: ساعات، برفانات، بوكسات هدايا، شنط، نضارات، إكسسوارات وأكتر.">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -30,7 +37,7 @@ nav{position:relative;scrollbar-width:none;display:flex;gap:4px;overflow-x:auto;
 nav .pill{flex:none;position:relative;z-index:1;border-color:transparent;color:var(--mute)}
 nav .pill[aria-current=page]{color:#fff}
 .ind{position:absolute;top:24px;left:0;width:0;height:44px;border-radius:7px;background:var(--wine);box-shadow:0 8px 20px rgba(194,59,67,.32);will-change:transform;transition:transform .42s cubic-bezier(.65,0,.35,1),width .42s cubic-bezier(.65,0,.35,1)}
-main{border-top:1px solid var(--line);transform-origin:50% 300px;transition:opacity .45s var(--ease),transform .6s cubic-bezier(.16,1,.3,1)}
+main{transform-origin:50% 300px;transition:opacity .45s var(--ease),transform .6s cubic-bezier(.16,1,.3,1)}
 main.leave{opacity:0;transform:translateY(-12px);transition-duration:.14s}
 main.enter{transition:none;opacity:0;transform:translateY(30px)}
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
@@ -310,6 +317,11 @@ nav{gap:2px;padding:6px 10px 8px}nav .pill{min-width:60px;height:56px;padding:0 
 .turnbar b{font-weight:500;font-size:14px}
 .turnbar em{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:20px;animation:nudge 1.4s ease-in-out infinite}
 [dir=ltr] .turnbar em{--nx:5px}
+/* الموقع حتة واحدة مع الموبايل: أعلى الشاشة بنفس لون الخلفية وبيدوب فيها من غير فاصل */
+html{background:var(--bg)}
+#scene::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(170px + env(safe-area-inset-top));background:linear-gradient(var(--bg) env(safe-area-inset-top),transparent)}
+header.wrap{padding-top:calc(16px + env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+@media(min-width:761px){header.wrap{padding-top:calc(32px + env(safe-area-inset-top));padding-inline:20px}}
 /* شريط الأقسام: كبسولة زجاج شفاف، والقسم الحالي تحت عدسة زجاج محمّرة */
 :root{--glass:rgba(20,14,16,.14);--gink:#f3ebe0;--gedge:rgba(255,255,255,.24);--lens:rgba(255,244,236,.08)}
 :root[data-theme=light]{--glass:rgba(255,255,255,.34);--gink:#3a302e;--gedge:rgba(255,255,255,.8);--lens:rgba(237,28,36,.04)}
@@ -375,7 +387,7 @@ svg.bk path{fill:none;stroke:#f1eadc;stroke-width:1.3;stroke-linecap:round;strok
 svg.bk path.rim,:root[data-theme=light] svg.bk path.rim{stroke:var(--logo)}
 .count-badge{position:absolute;top:5px;inset-inline-end:3px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:var(--logo);color:#fff;font:500 10px/16px Alexandria,sans-serif;text-align:center}
 .count-badge[hidden]{display:none}
-#cartbtn.float{position:fixed;top:12px;inset-inline-end:14px;width:54px;height:54px;background:var(--card);box-shadow:0 8px 22px var(--shadow);animation:drop-in .4s var(--ease)}
+#cartbtn.float{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline-end:14px;width:54px;height:54px;background:var(--card);box-shadow:0 8px 22px var(--shadow);animation:drop-in .4s var(--ease)}
 @keyframes drop-in{from{opacity:0;translate:0 -30px}}
 #cartbtn.bump .bk{animation:bump .7s var(--ease)}
 #cartbtn.bump .count-badge{animation:pop .45s var(--ease)}
@@ -684,7 +696,8 @@ if(!document.startViewTransition||calm){flip();return;}
 theming=true;r.classList.add('theming');
 document.startViewTransition(flip).finished.finally(()=>{r.classList.remove('theming');theming=false;$('theme').classList.add('turn');setTimeout(()=>$('theme').classList.remove('turn'),800);});
 }
-function themeDraw(){const light=document.documentElement.dataset.theme==='light',b=$('theme');b.innerHTML=HICON(light?'<path d="M19 4.500c-6 .5-10 5-9 10.500s7 8.500 13 6c-7 0-11-4-10.500-9 .3-3.500 2.800-6.300 6.500-7.500z"/>':'<path d="M10 20a6 6 0 0112 0M16 5v4M6.500 10l2.700 2.700M25.500 10l-2.700 2.700M3 19h3.500M25.500 19H29"/>','M3 24.500c7 3.600 19 3.600 26-.5');b.setAttribute('aria-label',light?(lang==='ar'?'الوضع الغامق':'Dark mode'):(lang==='ar'?'الوضع الفاتح':'Light mode'));}
+function themeDraw(){const light=document.documentElement.dataset.theme==='light',b=$('theme');/* لون شريط الموبايل اللي فوق زي خلفية الموقع */
+document.querySelector('meta[name=theme-color]').content=light?'#f8f4ee':'#131011';b.innerHTML=HICON(light?'<path d="M19 4.500c-6 .5-10 5-9 10.500s7 8.500 13 6c-7 0-11-4-10.500-9 .3-3.500 2.800-6.300 6.500-7.500z"/>':'<path d="M10 20a6 6 0 0112 0M16 5v4M6.500 10l2.700 2.700M25.500 10l-2.700 2.700M3 19h3.500M25.500 19H29"/>','M3 24.500c7 3.600 19 3.600 26-.5');b.setAttribute('aria-label',light?(lang==='ar'?'الوضع الغامق':'Dark mode'):(lang==='ar'?'الوضع الفاتح':'Light mode'));}
 function ownerDraw(){
 themeDraw();
 const ar=lang==='ar';
