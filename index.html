@@ -55,7 +55,45 @@ main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
 .price small{display:block;font-size:12px;color:var(--mute);font-weight:400}
 .add{margin:14px;margin-top:auto}
 .add:hover,.send:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+@property --c{syntax:'<color>';inherits:true;initial-value:#a32b33}
 .sub{margin:48px 0 22px}
+.grid.shut{display:none}
+.show{background:#121013;border-radius:28px;padding:clamp(8px,1.4vw,18px);box-shadow:0 30px 60px var(--shadow);transition:--c .9s var(--ease);outline-offset:4px;touch-action:pan-y}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:10px;min-height:clamp(440px,48vw,580px);padding:86px clamp(18px,3.4vw,44px) 74px;border-radius:18px;overflow:hidden;color:#fff;background:radial-gradient(60% 75% at 66% 45%,color-mix(in srgb,var(--c),#fff 24%),var(--c) 55%,color-mix(in srgb,var(--c),#000 34%));user-select:none}
+[dir=rtl] .stage{background:radial-gradient(60% 75% at 34% 45%,color-mix(in srgb,var(--c),#fff 24%),var(--c) 55%,color-mix(in srgb,var(--c),#000 34%))}
+.stage .logo{position:absolute;top:22px;inset-inline-start:clamp(18px,3.4vw,44px);color:#fff}
+.stage .logo svg{display:block;width:78px;height:auto}
+.stage .logo svg *{fill:#fff}
+.stage .tag{position:absolute;top:22px;inset-inline-end:clamp(18px,3.4vw,44px);background:#fff;color:#16121a;border-radius:99px;padding:8px 18px;font-size:14px}
+.words{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:start}
+.steps{display:flex;gap:10px}
+.steps button,.foot button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #ffffff73;background:#ffffff14;color:#fff;font-size:18px;cursor:pointer;transition:background .4s,color .4s,transform .4s var(--ease)}
+.steps button:hover,.foot button:hover{background:#fff;color:#16121a;transform:translateY(-2px)}
+.show h3{margin:0;font:500 clamp(28px,4.4vw,54px)/1.25 Alexandria,sans-serif;text-wrap:balance}
+.cost{margin:8px 0 0;font-size:22px;font-weight:500}
+.cost small{font-size:12px;font-weight:300;opacity:.85}
+.say{margin:0;max-width:34ch;font-weight:300;opacity:.9}
+.get{border:0;border-radius:99px;background:#fff;color:#16121a;font:500 16px Alexandria,sans-serif;padding:13px 30px;cursor:pointer;box-shadow:0 10px 24px #0004;transition:transform .4s var(--ease),box-shadow .4s}
+.get:hover{transform:translateY(-3px);box-shadow:0 16px 30px #0005}
+.info.swap{animation:rise .7s var(--ease)}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+.spot{display:grid;align-self:stretch;place-items:center;min-height:300px}
+.item{grid-area:1/1;padding:0;border:0;background:none;cursor:zoom-in;width:100%;height:100%;position:relative;min-height:300px}
+.item img{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 24px #0006);animation:float 6s ease-in-out infinite}
+.item.framed img{width:auto;height:auto;max-width:82%;max-height:92%;border:8px solid #fff;border-radius:18px;filter:none;box-shadow:0 26px 40px #0006}
+.item.in{animation:come .8s var(--ease) both}
+.item.out{animation:leave .6s var(--ease) both;pointer-events:none}
+@keyframes come{from{opacity:0;translate:calc(var(--dir,1)*45%) 0;scale:.7;rotate:calc(var(--dir,1)*10deg)}}
+@keyframes leave{to{opacity:0;translate:calc(var(--dir,1)*-45%) 0;scale:.7;rotate:calc(var(--dir,1)*-10deg)}}
+@keyframes float{50%{translate:0 -12px;rotate:1.2deg}}
+.stage .foot{position:absolute;inset-inline:clamp(18px,3.4vw,44px);bottom:18px;display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0}
+.foot button{width:38px;height:38px}
+.stage .foot svg *{fill:none}
+.stage .foot svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.count{margin-inline-start:auto;direction:ltr;font-size:14px;opacity:.9}
+.showall{display:block;margin:20px auto 0}
+.showall+.grid{margin-top:22px}
+@media(max-width:760px){.stage{grid-template-columns:1fr;padding-top:76px}.spot{order:-1;min-height:280px}.words{align-items:center;text-align:center}.steps{order:-1}.show{border-radius:20px}}
 .gift{background:var(--soft);text-align:center}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:34px}
 .chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;transition:background .6s,color .6s,border-color .6s,transform .6s var(--ease)}
@@ -265,6 +303,8 @@ footer a{color:var(--accent)}
 <script src="bg.js"></script>
 <script src="arc.js"></script>
 <script src="data.js"></script>
+<script src="cuts.js"></script>
+<script src="show.js"></script>
 <script src="owner.js"></script>
 <script>document.write('<script src="store.js?'+Date.now()+'"><\/script>')</script>
 <script>
@@ -343,8 +383,8 @@ const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.
 }
 const $=id=>document.getElementById(id);
 const route=()=>location.hash==='#branches'?{id:'branches'}:S.find(s=>s.id===location.hash.slice(1));
-const grid=(x,name,sub=0)=>(x.items||owner?`<div class="grid">${owner?`<button class="card addcard" data-new="${sub}">＋ أضف منتج</button>`:''}${(x.items||[]).map(product).join('')}</div>`:'')+(x.img&&x.img.length?`<div class="grid shelf">${x.img.map(i=>photo(i,name)).join('')}</div>`:'');
-const body=s=>(s.sub?s.sub.map((u,n)=>`<h2 class="sub">${u[lang]}</h2>${grid(u,u[lang],n)}`).join(''):'')+(s.sub?'':grid({items:s.items},s[lang]))+(s.img.length?`<h2 class="sub">${T[lang].shelf}</h2><div class="grid">${s.img.map(i=>photo(i,s[lang])).join('')}</div>`:'');
+const grid=(x,name,sub=0,sid='')=>(!owner&&x.items&&x.items.length?showcase(x.items,name,sid):'')+(x.items||owner?`<div class="grid${!owner&&x.items&&x.items.length?' shut':''}">${owner?`<button class="card addcard" data-new="${sub}">＋ أضف منتج</button>`:''}${(x.items||[]).map(product).join('')}</div>`:'')+(x.img&&x.img.length?`<div class="grid shelf">${x.img.map(i=>photo(i,name)).join('')}</div>`:'');
+const body=s=>(s.sub?s.sub.map((u,n)=>`<h2 class="sub">${u[lang]}</h2>${grid(u,u[lang],n,s.id)}`).join(''):'')+(s.sub?'':grid({items:s.items},s[lang],0,s.id))+(s.img.length?`<h2 class="sub">${T[lang].shelf}</h2><div class="grid">${s.img.map(i=>photo(i,s[lang])).join('')}</div>`:'');
 const money=n=>lang==='ar'?n+' ج.م':'EGP '+n;
 const product=p=>`<div class="card product${p.off?' off':''}"><button class="shot" data-zoom="${pic(p.img)}"><img src="${pic(p.img)}" alt="${esc(p[lang])}" loading="lazy"></button><strong>${esc(p[lang])}</strong><span class="price">${money(p.price)} ${p.real?'':`<small>${T[lang].sample}</small>`}</span>${owner?`<div class="tools"><button class="pill" data-swap="${p.img}">تغيير الصورة</button><button class="pill" data-price="${p.id||p.img}">تعديل السعر</button><button class="pill" data-off="${p.id||p.img}">${p.off?'اظهر':p.added&&!p.real?'امسح':'اخفي'}</button></div>`:`<button class="pill add" data-add="${p.id||p.img}">${T[lang].add}</button>`}</div>`;
 /* رقم واتساب المحل بالصيغة الدولية، مثلا 2010xxxxxxxx */
@@ -370,6 +410,7 @@ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl
 $('brand').innerHTML=lang==='ar'?'<span>محلات</span>'+MARK:'<span class="en">Lena</span><span>Stores</span>';
 $('lang').textContent=t.other;cartDraw();ownerDraw();$('foot').textContent=t.foot;
 drawNav(s?s.id:'');
+SHOWS.length=0;
 $('main').innerHTML=s&&s.id==='branches'?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><h1 style="font-size:clamp(36px,6vw,54px);margin:20px 0">${t.br}</h1>${branches()}</section>`
 :s?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><div class="banner"><img src="${cover(s)}" alt="" data-banner></div>${owner?`<button class="pill swapcover" data-swap="cover:${s.id}">تغيير صورة القسم</button>`:''}<h1 class="title">${s[lang]}</h1>${body(s)}</section>`
 :`<section class="wrap hero"><div><h1>${MARK}</h1><p>${t.hello}</p></div></section>
