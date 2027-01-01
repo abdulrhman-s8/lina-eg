@@ -8,8 +8,8 @@
 <meta name="description" content="محلات لينا: ساعات، برفانات، بوكسات هدايا، شنط، نضارات، إكسسوارات وأكتر.">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#131011;--card:#1c1718;--soft:rgba(38,29,30,.55);--field:#251e20;--ink:#f4ede3;--mute:#a99c95;--wine:#c23b43;--accent:#d9bb7f;--logo:#de4a50;--gold:#b8975a;--line:#352c2e;--shadow:rgba(0,0,0,.55);--ease:cubic-bezier(.22,.7,.2,1);color-scheme:dark}
-:root[data-theme=light]{--bg:#f8f4ee;--card:#fffdf9;--soft:rgba(240,233,222,.62);--field:#fff;--ink:#2b2422;--mute:#7d706a;--wine:#c23b43;--accent:#b3323b;--logo:#cf3a42;--line:#e8dfd1;--shadow:rgba(90,62,40,.16);color-scheme:light}
+:root{--bg:#131011;--card:#1c1718;--soft:rgba(38,29,30,.55);--field:#251e20;--ink:#f4ede3;--mute:#a99c95;--wine:#c23b43;--accent:#d9bb7f;--logo:#ed1c24;--gold:#b8975a;--line:#352c2e;--shadow:rgba(0,0,0,.55);--ease:cubic-bezier(.22,.7,.2,1);color-scheme:dark}
+:root[data-theme=light]{--bg:#f8f4ee;--card:#fffdf9;--soft:rgba(240,233,222,.62);--field:#fff;--ink:#2b2422;--mute:#7d706a;--wine:#c23b43;--accent:#b3323b;--logo:#ed1c24;--line:#e8dfd1;--shadow:rgba(90,62,40,.16);color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -63,7 +63,9 @@ main.enter{transition:none;opacity:0;transform:translateX(var(--from,0px))}
 .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .chip[aria-pressed=true]::before{background:#fff}
 .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
-.ideas .card{animation:rise 1s var(--ease) backwards}
+.ideas .card{animation:rise .8s var(--ease) backwards}
+.ideas{transition:opacity .32s ease,translate .32s ease}
+.ideas.leaving{opacity:0;translate:0 14px}
 .ideas .card img{aspect-ratio:4/3}
 .ideas .card strong{border-top:3px solid var(--c)}
 .ideas .card:nth-child(2){animation-delay:.15s}.ideas .card:nth-child(3){animation-delay:.3s}
@@ -179,6 +181,19 @@ function giftHTML(){
 const i=lang==='ar'?0:1,c=G[picked][2];
 return `<h2>${T[lang].who}</h2><div class="chips">${G.map((g,n)=>`<button class="chip" style="--c:${g[2]}" data-pick="${n}" aria-pressed="${n===picked}">${g[i]}</button>`).join('')}</div>
 <div class="ideas">${G[picked][3].map(id=>S.find(x=>x.id===id)).map(x=>`<button class="card" style="--c:${c}" data-go="${x.id}"><img src="${x.cover}" alt="" loading="lazy"><strong>${x[lang]}</strong></button>`).join('')}</div>`;
+}
+let swap=0;
+function choose(n){
+if(n===picked)return;picked=n;
+const box=$('gift'),ideas=box.querySelector('.ideas');
+box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.pick===n));
+ideas.style.minHeight=ideas.offsetHeight+'px';ideas.classList.add('leaving');
+clearTimeout(swap);swap=setTimeout(async()=>{
+const t=document.createElement('div');t.innerHTML=giftHTML();const next=t.querySelector('.ideas');
+await Promise.all([...next.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));
+if(picked!==n||!ideas.isConnected)return;
+ideas.replaceWith(next);
+},320);
 }
 let navLang='';
 function drawNav(id){
@@ -300,7 +315,7 @@ if(q){const i=q.dataset.q;cart[i]+=+q.dataset.d;if(cart[i]<1)delete cart[i];cart
 if(e.target.closest('#cartbtn')){$('cart').showModal();return;}
 if(e.target.closest('[data-close]')||e.target===$('cart')){$('cart').close();return;}
 const k=e.target.closest('[data-pick]');
-if(k){picked=+k.dataset.pick;$('gift').innerHTML=giftHTML();$('gift').querySelector(`[data-pick="${picked}"]`).focus({preventScroll:true});return;}
+if(k){choose(+k.dataset.pick);return;}
 const g=e.target.closest('[data-go]'),z=e.target.closest('[data-zoom]');
 if(g)go(g.dataset.go,g.classList.contains('card')?g:null);
 else if(z){$('zoom').querySelector('img').src=z.dataset.zoom;$('zoom').showModal();}
