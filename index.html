@@ -361,6 +361,9 @@ main h1.title{font-family:Alexandria,sans-serif;font-weight:500;font-size:clamp(
 main{overflow-x:clip}
 main h1.title::after{content:"";display:block;width:min(260px,58vw);height:26px;margin:-6px auto 0;background:var(--logo);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 26' preserveAspectRatio='none'%3E%3Cpath d='M4 8C50 24 130 26 190 16c28-5 48-11 66-14-14 9-36 18-66 22C126 32 44 26 4 8z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 26' preserveAspectRatio='none'%3E%3Cpath d='M4 8C50 24 130 26 190 16c28-5 48-11 66-14-14 9-36 18-66 22C126 32 44 26 4 8z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 #veil b{font-size:28px;font-weight:500;color:var(--logo)}
+#theme,#lang{display:grid;place-items:center;width:52px;height:52px;min-width:0;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;cursor:pointer}
+#theme .bk,#lang .bk{width:34px;height:34px;overflow:visible;transition:transform .5s var(--ease)}
+#theme:hover .bk,#lang:hover .bk{transform:translateY(-2px)}
 #cartbtn{position:relative;z-index:46;display:grid;place-items:center;width:52px;height:52px;min-width:0;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;cursor:pointer}
 #cartbtn .bk{width:34px;height:34px;overflow:visible;transition:transform .5s var(--ease)}
 #cartbtn:hover .bk{transform:translateY(-2px)}
@@ -570,6 +573,8 @@ const WHATSAPP='';
 const FACEBOOK='',INSTAGRAM='';
 const all={};
 const index=()=>{for(const k in all)delete all[k];S.forEach(s=>[s,...(s.sub||[])].forEach(x=>(x.items||[]).forEach(p=>all[p.id||p.img]=p)));};
+/* أزرار الهيدر بنفس خطوط السلة: خط دهبي رفيع وتحته انحناءة اللوجو */
+const HICON=(d,rim)=>`<svg class="bk" viewBox="0 0 32 32" aria-hidden="true">${d}<path class="rim" d="${rim}"/></svg>`;
 const BASKET='<svg class="bk" viewBox="0 0 32 32" aria-hidden="true"><path d="M10.5 13C10.5 3.5 21.5 3.5 21.5 13"/><path d="M6 14.5l2.4 11.2c.3 1.4 1.3 2.3 2.8 2.3h9.6c1.5 0 2.5-.9 2.8-2.3L26 14.500"/><path class="rim" d="M3 12.5c7 3.6 19 3.6 26-.5"/></svg>';
 /* المنتج بيصغر ويتحدف في السلة بهدوء */
 function toss(btn,shown){
@@ -606,7 +611,7 @@ function render(){
 const t=T[lang],s=route();
 document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 $('brand').innerHTML=lang==='ar'?'<span>محلات</span>'+MARK:'<span class="en">Lena</span><span>Stores</span>';
-$('lang').textContent=t.other;cartDraw();ownerDraw();$('foot').textContent=t.foot;
+{const b=$('lang');b.innerHTML=HICON(lang==='ar'?'<path d="M13 9H7v12h6M7 15h5M18 21V9l8 12V9"/>':'<path d="M21 9.500c-3-2.200-8-1.200-8 2.300 0 2.600 3.200 3.600 7.500 2.500-5.500 1-9 2.800-9 5.800 0 3.800 6 4.800 11.500 2.200"/>',lang==='ar'?'M3 25.500c7 3.600 19 3.600 26-.5':'M3 26.500c7 3.600 19 3.600 26-.5');b.setAttribute('aria-label',t.other);b.title=t.other;}cartDraw();ownerDraw();$('foot').textContent=t.foot;
 drawNav(s?s.id:'');
 SHOWS.length=0;
 $('main').innerHTML=s&&s.id==='branches'?`<section class="wrap"><h1 class="title">${t.br}</h1>${branches()}</section>`
@@ -673,7 +678,7 @@ if(!document.startViewTransition||calm){flip();return;}
 theming=true;r.classList.add('theming');
 document.startViewTransition(flip).finished.finally(()=>{r.classList.remove('theming');theming=false;$('theme').classList.add('turn');setTimeout(()=>$('theme').classList.remove('turn'),800);});
 }
-function themeDraw(){const light=document.documentElement.dataset.theme==='light',b=$('theme');b.textContent=light?'☾':'☀';b.setAttribute('aria-label',light?(lang==='ar'?'الوضع الغامق':'Dark mode'):(lang==='ar'?'الوضع الفاتح':'Light mode'));}
+function themeDraw(){const light=document.documentElement.dataset.theme==='light',b=$('theme');b.innerHTML=HICON(light?'<path d="M19 4.500c-6 .5-10 5-9 10.500s7 8.500 13 6c-7 0-11-4-10.500-9 .3-3.500 2.800-6.300 6.500-7.500z"/>':'<path d="M10 20a6 6 0 0112 0M16 5v4M6.500 10l2.700 2.700M25.500 10l-2.700 2.700M3 19h3.500M25.500 19H29"/>','M3 24.500c7 3.600 19 3.600 26-.5');b.setAttribute('aria-label',light?(lang==='ar'?'الوضع الغامق':'Dark mode'):(lang==='ar'?'الوضع الفاتح':'Light mode'));}
 function ownerDraw(){
 themeDraw();
 const ar=lang==='ar';
