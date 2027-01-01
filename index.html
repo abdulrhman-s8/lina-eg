@@ -286,6 +286,27 @@ footer a{color:var(--accent)}
 .royal .ideas .card{outline:1px solid #e8c57a66;outline-offset:3px}
 @media(max-width:560px){.hall{padding:34px 20px 30px}.wish{font-size:14px;margin-bottom:18px}.royal .ideas .card strong{font-size:11px;padding:28px 2px 12px}.royal .ideas .card::after{inset:4px}.royal .chip{font-size:13px;padding:0 14px;min-height:44px}
 nav{gap:2px;padding:6px 10px 8px}nav .pill{min-width:60px;height:56px;padding:0 8px;gap:3px;font-size:11.5px;border-radius:11px}nav .ic{width:21px;height:21px}.ind{top:6px;height:56px;border-radius:11px}}
+.hall{touch-action:pan-y;user-select:none;cursor:grab}
+.royal .ideas{transition:transform .35s var(--ease)}
+.royal .ideas.held{transition:none}
+.royal .ideas img{-webkit-user-drag:none;pointer-events:none}
+.royal .ideas.leaving .card{transition:opacity .2s ease,translate .25s ease-in,rotate .25s ease-in;transition-delay:0s!important;translate:calc(var(--d,1)*70px) 0;rotate:y calc(var(--d,1)*60deg)}
+.royal .ideas.spin .card,.royal .ideas.deps.spin .card:nth-child(n){animation:spin .45s var(--ease) backwards,bob 7s .45s ease-in-out infinite}
+.royal .ideas.deps.spin .card:nth-child(2){animation-delay:.06s,.51s}.royal .ideas.deps.spin .card:nth-child(3){animation-delay:.12s,.57s}
+@keyframes spin{from{opacity:0;translate:calc(var(--d,1)*-80px) 0;rotate:y calc(var(--d,1)*-75deg)}}
+.swipeme{display:flex;justify-content:center;align-items:center;gap:10px;margin:22px 0 12px;font-size:14px;color:#fbeed2}
+.swipeme i{font-style:normal;font-size:24px;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{translate:16px 0;rotate:12deg}50%{translate:-16px 0;rotate:-12deg}}
+.turnbar{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:10px}
+.turnbar button{font:inherit;cursor:pointer;border-radius:99px;transition:transform .3s var(--ease)}
+.turnbar button:active{transform:scale(.95)}
+.turnbar .prev{width:46px;height:46px;border:1px solid #e8c57a99;background:#ffffff12;color:#fff;font-size:18px}
+.turnbar .go{display:flex;align-items:center;gap:14px;border:0;padding:6px;padding-inline-start:22px;background:linear-gradient(120deg,#fff6dc,#eccb84);color:#1d1410;text-align:start;box-shadow:0 10px 24px #0006}
+.turnbar .go span{display:flex;flex-direction:column;line-height:1.5;min-width:118px}
+.turnbar small{font-size:11px;color:#7a5c2a}
+.turnbar b{font-weight:500;font-size:14px}
+.turnbar em{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:20px;animation:nudge 1.4s ease-in-out infinite}
+[dir=ltr] .turnbar em{--nx:5px}
 .swapwrap{display:flex;flex-direction:column;gap:8px}
 .swapcover{display:block;margin:12px auto 0}
 #social{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}
@@ -339,7 +360,7 @@ nav{gap:2px;padding:6px 10px 8px}nav .pill{min-width:60px;height:56px;padding:0 
 <dialog id="edit"></dialog>
 <dialog id="zoom"><img alt=""></dialog>
 <script src="bg.js?v=3"></script>
-<script src="arc.js?v=5"></script>
+<script src="arc.js?v=7"></script>
 <script src="data.js?v=3"></script>
 <script src="cuts.js?v=3"></script>
 <script src="show.js?v=4"></script>
@@ -375,18 +396,30 @@ const branches=()=>`<div class="branches">${B.map((b,i)=>`<div class="branch"><s
 function giftHTML(){
 const i=lang==='ar'?0:1,c=G[picked][2];
 return `<div class="royal" style="--c:${c}"><div class="hall"><span class="crest">${MARK}</span><h2>${T[lang].who}</h2><i class="orn" aria-hidden="true">✦</i><p class="wish">${G[picked][4][i]}</p><div class="chips">${G.map((g,n)=>`<button class="chip" style="--c:${g[2]}" data-pick="${n}" aria-pressed="${n===picked}">${g[i]}</button>`).join('')}</div>
-<div class="ideas deps">${G[picked][3].map(id=>S.find(x=>x.id===id)).map(x=>`<button class="card" style="--c:${c}" data-go="${x.id}"><img src="${cover(x)}" alt="" loading="lazy"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div></div></div>`;
+<div class="ideas deps">${G[picked][3].map(id=>S.find(x=>x.id===id)).map(x=>`<button class="card" style="--c:${c}" data-go="${x.id}"><img src="${cover(x)}" alt="" loading="lazy"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div><p class="swipeme" aria-hidden="true"><i>👆</i>${i?'Swipe right or left':'اسحب يمين أو شمال علشان تنقل'}</p><div class="turnbar"><button class="prev" data-turn="-1" aria-label="${i?'Previous':'اللي قبله'}">${i?'←':'→'}</button><button class="go" data-turn="1">${turnLabel()}</button></div></div></div>`;
 }
+const turnLabel=()=>{const ar=lang==='ar';return `<span><small>${ar?'حرّك وشوف':'Next'}</small><b>${G[(picked+1)%G.length][ar?0:1]}</b></span><em>${ar?'←':'→'}</em>`;};
+/* السحب بالإيد: الكروت بتلف مع الصباع وبعدين تنقل للي بعده */
+const way=()=>lang==='ar'?-1:1;
+const turnGift=d=>choose((picked+d+G.length)%G.length,d);
+let pull=null,pulled=false;
+addEventListener('pointerdown',e=>{pulled=false;const h=e.target.closest('.hall');pull=h?{h,x:e.clientX,y:e.clientY}:null;});
+addEventListener('pointermove',e=>{if(!pull)return;const dx=e.clientX-pull.x;if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-pull.y))return;const r=pull.h.querySelector('.ideas'),m=Math.max(-110,Math.min(110,dx));r.classList.add('held');r.style.transform=`perspective(900px) translateX(${m*.6}px) rotateY(${m*.22}deg)`;});
+const letGo=e=>{if(!pull)return;const dx=e.clientX-pull.x,r=pull.h.querySelector('.ideas');r.classList.remove('held');r.style.transform='';if(e.type==='pointerup'&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-pull.y)){pulled=true;turnGift((dx<0?1:-1)*way());}pull=null;};
+addEventListener('pointerup',letGo);addEventListener('pointercancel',letGo);
+addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.hall'))e.preventDefault();});
+addEventListener('click',e=>{if(pulled&&e.target.closest('.hall')){pulled=false;e.stopPropagation();e.preventDefault();return;}const t=e.target.closest('[data-turn]');if(t)turnGift(+t.dataset.turn);},true);
 let swap=0;
-function choose(n){
-if(n===picked)return;picked=n;
+function choose(n,d){
+if(n===picked)return;d=d||(n>picked?1:-1);picked=n;
 const box=$('gift'),ideas=box.querySelector('.ideas');
 box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.pick===n));
 chipGlide();
+box.querySelector('.turnbar .go').innerHTML=turnLabel();box.querySelector('.royal').style.setProperty('--d',d*way());
 box.querySelector('.royal').style.setProperty('--c',G[n][2]);const l=box.querySelector('.wish');l.textContent=G[n][4][lang==='ar'?0:1];l.classList.remove('swap');void l.offsetWidth;l.classList.add('swap');
 ideas.style.minHeight=ideas.offsetHeight+'px';ideas.classList.add('leaving');
 clearTimeout(swap);swap=setTimeout(async()=>{
-const t=document.createElement('div');t.innerHTML=giftHTML();const next=t.querySelector('.ideas');
+const t=document.createElement('div');t.innerHTML=giftHTML();const next=t.querySelector('.ideas');next.classList.add('spin');
 await Promise.all([...next.querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));
 if(picked!==n||!ideas.isConnected)return;
 ideas.replaceWith(next);
