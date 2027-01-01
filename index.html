@@ -7,112 +7,120 @@
 <meta name="description" content="محلات لينا: ساعات، برفانات، بوكسات هدايا، شنط، نضارات، إكسسوارات وأكتر.">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
+:root{--bg:#f8f4ee;--card:#fffdf9;--ink:#2b2422;--mute:#7d706a;--wine:#7c1f2c;--gold:#b8975a;--line:#e8dfd1;--ease:cubic-bezier(.22,.7,.2,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse 90% 700px at 50% 200px,#4a2a24,#231f20) #231f20;color:#fff;font-family:Tajawal,sans-serif;line-height:1.6}
-h1,h2{font-family:El Messiri,sans-serif;font-weight:400;margin:0}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:20px}
-.wrap{max-width:1160px;margin:0 auto;padding:40px 20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif;line-height:1.7;overflow-x:clip}
+h1,h2{font-family:'El Messiri',sans-serif;font-weight:600;margin:0}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:28px;text-align:center}
+h2::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:10px auto 0}
+button,input,select{font-family:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:52px 20px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font:28px El Messiri,sans-serif;background:none;border:0;color:#fff;cursor:pointer}
-.brand svg{width:110px}
-.en{font:46px 'Great Vibes',cursive;color:#ff3b42}
-button{font-family:inherit}
-.pill{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #d9b45f;background:none;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-nav{position:relative;scrollbar-width:none;display:flex;gap:8px;overflow-x:auto;padding:8px 20px;max-width:1160px;margin:0 auto}
-nav .pill{flex:none;border-color:#5a4a4d}
-nav .pill{position:relative;z-index:1;transition:border-color .9s}
-nav .pill[aria-current=page]{border-color:transparent}
-.ind{position:absolute;top:8px;left:0;width:0;height:44px;border-radius:999px;background:linear-gradient(135deg,#e0232b,#a30d15);box-shadow:0 6px 22px rgba(224,35,43,.55),inset 0 0 0 1px rgba(243,211,138,.55);transition:left 1.1s cubic-bezier(.65,0,.2,1),width 1.1s cubic-bezier(.65,0,.2,1)}
-.gift{position:relative;overflow:hidden;background:linear-gradient(120deg,#5b1246,#8d1430,#0d5a5c,#5b1246);background-size:300% 100%;animation:flow 16s ease-in-out infinite alternate;text-align:center;border-block:2px solid #d9b45f}
-@keyframes flow{to{background-position:100% 0}}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:28px}
-.chip{min-height:52px;padding:0 24px;border-radius:999px;border:2px solid transparent;background:var(--c);color:#fff;font-size:17px;font-weight:700;cursor:pointer;transition:transform .5s,box-shadow .5s,border-color .5s}
-.chip:hover{transform:translateY(-4px)}
-.chip[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 10px 28px var(--c);transform:translateY(-4px)}
-.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.ideas .card{animation:rise 1s cubic-bezier(.2,.7,.2,1) backwards}
-.ideas .card img{aspect-ratio:4/3}
-.ideas .card strong{background:var(--c)}
-.ideas .card:nth-child(2){animation-delay:.15s}.ideas .card:nth-child(3){animation-delay:.3s}
-@keyframes rise{from{opacity:0;translate:0 30px}}
-.awning{display:flex;direction:ltr;height:30px}
-.awning i{flex:1;border-radius:0 0 50% 50%/0 0 60% 60%;background:#c4121a}
-.awning i:nth-child(even){background:#f3e9da}
-.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
-.hero>div{flex:1 1 360px;text-align:center}
-.hero h1 svg{width:100%;max-width:460px}
-.hero p{font-size:22px}
-.hero img{flex:1 1 320px;width:100%;max-height:600px;object-fit:cover;border-radius:220px 220px 16px 16px;border:2px solid #d9b45f}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.card{position:relative;overflow:hidden;padding:0;border:1px solid #c9a45c;border-radius:16px;background:#161213;color:#fff;cursor:pointer;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
-.card:hover{box-shadow:0 18px 36px rgba(201,164,92,.35)}
-.card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:translate(var(--px,0px),var(--py,0px)) scale(1.12);transition-duration:.9s}
-.card strong{display:block;padding:14px 8px;font-size:19px}
-main{transition:opacity .6s ease,transform .7s cubic-bezier(.3,.7,.2,1)}
+.brand{display:flex;align-items:center;gap:10px;font:24px 'El Messiri',sans-serif;background:none;border:0;color:var(--ink);cursor:pointer}
+.brand svg{width:100px}
+svg path{fill:var(--wine)}
+.en{font:44px 'Great Vibes',cursive;color:var(--wine)}
+.pill{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background .6s,color .6s,border-color .6s}
+.pill:hover{border-color:var(--gold)}
+nav{position:relative;scrollbar-width:none;display:flex;gap:4px;overflow-x:auto;padding:8px 20px 12px;max-width:1160px;margin:0 auto;view-transition-name:nav}
+nav .pill{flex:none;position:relative;z-index:1;border-color:transparent;color:var(--mute)}
+nav .pill[aria-current=page]{color:#fff}
+.ind{position:absolute;top:8px;left:0;width:0;height:44px;border-radius:999px;background:var(--wine);box-shadow:0 8px 20px rgba(124,31,44,.22);transition:left 1.1s cubic-bezier(.65,0,.2,1),width 1.1s cubic-bezier(.65,0,.2,1)}
+main{border-top:1px solid var(--line);transition:opacity .6s ease,transform .7s var(--ease)}
 main.leave{opacity:0;transform:translateX(var(--to,0px))}
 main.enter{transition:none;opacity:0;transform:translateX(var(--from,0px))}
-body{overflow-x:clip}
-.reveal{opacity:0;translate:0 36px}
-.reveal.in{opacity:1;translate:0 0}
-.card.reveal{transition:opacity 1s ease,translate 1.1s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
-h2.reveal{transition:opacity 1s ease,translate 1.1s cubic-bezier(.2,.7,.2,1)}
-.mag{transition:translate 1s cubic-bezier(.34,1.45,.64,1),border-color .9s,transform .5s,box-shadow .5s}
-.hero h1,.hero img{transition:translate 1.2s cubic-bezier(.2,.7,.2,1)}
-.sub{margin:36px 0 16px;font-size:30px;color:#f3d38a}
-.branches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
-.branch{border:1px solid #c9a45c;border-radius:14px;background:#161213;padding:18px 12px;text-align:center}
-.branch strong{display:block;font:22px El Messiri,sans-serif;color:#f3d38a}
-.branch span{display:block;font-size:14px;color:#cfc3c5}
-footer{text-align:center;padding:48px 20px}
-footer svg{width:150px}
-dialog{padding:0;border:1px solid #d9b45f;border-radius:12px;background:#000;max-width:94vw}
-#zoom img{display:block;max-width:94vw;max-height:88vh}
-dialog::backdrop{background:rgba(0,0,0,.85)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-*{-webkit-tap-highlight-color:transparent}
-h1,h2{font-weight:700}
-.card{border-color:rgba(201,164,92,.55)}
-.card:hover{box-shadow:0 22px 44px rgba(0,0,0,.5)}
-.grid.shelf{margin-top:18px}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero>div{flex:1 1 360px;text-align:center}
+.hero h1 svg{width:100%;max-width:400px}
+.hero p{font:26px 'El Messiri',sans-serif;color:var(--mute)}
+.hero img{flex:1 1 320px;width:100%;max-height:600px;object-fit:cover;border-radius:220px 220px 6px 6px;outline:1px solid var(--gold);outline-offset:10px}
+.hero h1,.hero img{transition:translate 1.2s var(--ease)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px}
+.grid.shelf{margin-top:26px}
+.card{position:relative;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s var(--ease),box-shadow .9s,border-color .9s}
+.card:hover{border-color:var(--gold);box-shadow:0 22px 44px rgba(90,62,40,.14)}
+.card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1.8s var(--ease)}
+.card:hover img{transform:translate(var(--px,0px),var(--py,0px)) scale(1.1);transition-duration:.9s}
+.card strong{display:block;padding:16px 8px;font:600 19px 'El Messiri',sans-serif}
 .product{display:flex;flex-direction:column;cursor:default;text-align:center}
 .shot{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
 .product img{aspect-ratio:4/5}
-.product strong{font-size:17px;padding:14px 8px 2px}
-.price{color:#f3d38a;font-size:19px;font-weight:700}
-.price small{display:block;font-size:12px;color:#b9adb0;font-weight:400}
-.add{margin:12px;margin-top:auto}
-.add:hover,.send:hover{background:#d9b45f;color:#161213}
-dialog{color:#fff;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1),display .6s allow-discrete,overlay .6s allow-discrete}
-dialog[open]{opacity:1;transform:none}
-@starting-style{dialog[open]{opacity:0;transform:translateY(24px)}}
-#cart{width:min(460px,94vw);max-height:88vh;padding:20px;background:#1b1617}
-.chead{display:flex;justify-content:space-between;align-items:center}
-.chead h2{margin:0}
-.line{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #3a2f32}
-#cart img{width:64px;height:64px;object-fit:cover;border-radius:10px}
-.line>div:nth-child(2){flex:1}
-.line span{display:block;color:#f3d38a}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:40px;height:40px;border-radius:50%;border:1px solid #d9b45f;background:none;color:#fff;font-size:20px;cursor:pointer}
-.total{font-size:22px;font-weight:700}
-.note{color:#b9adb0;font-size:13px}
-.send{display:flex;align-items:center;justify-content:center;text-decoration:none}
-@media(max-width:560px){header.wrap{gap:8px;padding-inline:12px}.brand{font-size:20px;padding:0;gap:6px}.brand svg{width:76px}.brand .en{font-size:32px}header .pill{padding:0 12px;font-size:14px;white-space:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product strong{font-size:15px}.add{margin:8px;margin-top:auto;padding:0 8px}}
-.banner{margin-top:18px;height:clamp(180px,34vw,340px);border-radius:22px;overflow:hidden;border:1px solid #d9b45f}
+.product strong{padding:14px 8px 0;font-size:17px}
+.price{color:var(--wine);font-size:19px;font-weight:700}
+.price small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.add{margin:14px;margin-top:auto}
+.add:hover,.send:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+.sub{margin:48px 0 22px}
+.gift{background:#f0e9de;text-align:center}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:34px}
+.chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;transition:background .6s,color .6s,border-color .6s,transform .6s var(--ease)}
+.chip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip:hover{transform:translateY(-3px);border-color:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chip[aria-pressed=true]::before{background:#fff}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.ideas .card{animation:rise 1s var(--ease) backwards}
+.ideas .card img{aspect-ratio:4/3}
+.ideas .card strong{border-top:3px solid var(--c)}
+.ideas .card:nth-child(2){animation-delay:.15s}.ideas .card:nth-child(3){animation-delay:.3s}
+@keyframes rise{from{opacity:0;translate:0 30px}}
+.branches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.branch{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 12px;text-align:center}
+.branch strong{display:block;font:600 20px 'El Messiri',sans-serif;color:var(--wine)}
+.branch span{display:block;font-size:14px;color:var(--mute)}
+.reveal{opacity:0;translate:0 30px}
+.reveal.in{opacity:1;translate:0 0}
+.card.reveal{transition:opacity 1.1s ease,translate 1.2s var(--ease),transform .9s var(--ease),box-shadow .9s}
+h2.reveal{transition:opacity 1.1s ease,translate 1.2s var(--ease)}
+.mag{transition:translate 1s cubic-bezier(.34,1.3,.64,1),background .6s,color .6s,border-color .6s,transform .6s}
+.banner{height:clamp(180px,34vw,340px);margin-top:22px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .banner img{width:100%;height:100%;object-fit:cover}
-.title{font-size:clamp(38px,6vw,58px);margin:18px 0;animation:title 1.1s .35s cubic-bezier(.2,.7,.2,1) backwards}
-@keyframes title{from{opacity:0;translate:0 34px;letter-spacing:.04em}}
-nav{view-transition-name:nav}
-::view-transition-group(hero){animation-duration:1s;animation-timing-function:cubic-bezier(.7,0,.2,1);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px #d9b45f;z-index:2}
-::view-transition-old(hero),::view-transition-new(hero){width:100%;height:100%;object-fit:cover;animation-duration:1s}
-::view-transition-old(root){animation:out .5s ease both}
-::view-transition-new(root){animation:in 1s .15s cubic-bezier(.2,.7,.2,1) both}
-@keyframes out{to{opacity:0;scale:.97}}
-@keyframes in{from{opacity:0;translate:0 26px}}
+.title{font-size:clamp(36px,5.5vw,52px);margin:22px 0;text-align:center;animation:title 1.1s .35s var(--ease) backwards}
+@keyframes title{from{opacity:0;translate:0 30px}}
+::view-transition-group(hero){animation-duration:1.1s;animation-timing-function:cubic-bezier(.7,0,.2,1);border-radius:10px;overflow:hidden;box-shadow:0 30px 70px rgba(90,62,40,.25);z-index:2}
+::view-transition-old(hero),::view-transition-new(hero){width:100%;height:100%;object-fit:cover;animation-duration:1.1s}
+::view-transition-old(root){animation:out .55s ease both}
+::view-transition-new(root){animation:in 1.1s .15s var(--ease) both}
+@keyframes out{to{opacity:0}}
+@keyframes in{from{opacity:0;translate:0 22px}}
 ::view-transition-old(nav){display:none}
 ::view-transition-new(nav){animation:none}
+footer{text-align:center;padding:52px 20px;border-top:1px solid var(--line);color:var(--mute)}
+footer svg{width:120px}
+footer .link{display:block;margin:18px auto 0;background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer;min-height:44px}
+dialog{padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:94vw;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s var(--ease),display .6s allow-discrete,overlay .6s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(24px)}}
+dialog::backdrop{background:rgba(43,36,34,.6)}
+#zoom img{display:block;max-width:94vw;max-height:88vh}
+#cart,#edit{width:min(460px,94vw);max-height:90vh;padding:22px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chead h2{margin:0}.chead h2::after{display:none}
+.line{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+#cart img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.line>div:nth-child(2){flex:1}
+.line span{display:block;color:var(--wine)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.total{font-size:22px;font-weight:700}
+.note{color:var(--mute);font-size:13px}
+.send{display:flex;align-items:center;justify-content:center;text-decoration:none}
+/* وضع صاحب المحل */
+#ownerbar{max-width:1120px;margin:8px auto;padding:10px 16px;border:1px dashed var(--gold);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
+.addcard{min-height:220px;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;font:600 20px 'El Messiri',sans-serif;color:var(--wine);transform:none}
+.tools{display:flex;gap:8px;margin:12px;margin-top:auto}
+.tools button{flex:1;padding:0 6px}
+.off{opacity:.45}
+#edit label{display:block;margin:14px 0 4px;font-weight:700}
+#edit input{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
+#edit .primary{width:100%;margin-top:18px;background:var(--wine);color:#fff;border-color:var(--wine)}
+#edit .preview{display:block;max-width:100%;max-height:220px;margin:12px auto 0;border-radius:8px}
+#emsg{min-height:24px;font-weight:700;color:var(--wine)}
+#edit a{color:var(--wine)}
+@media(max-width:560px){header.wrap{gap:8px;padding-inline:12px}.brand{font-size:19px;padding:0;gap:6px}.brand svg{width:74px}.brand .en{font-size:32px}header .pill{padding:0 12px;font-size:14px;white-space:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product strong{font-size:15px}.add,.tools{margin:10px;margin-top:auto}.add{padding:0 8px}.tools{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -121,29 +129,38 @@ nav{view-transition-name:nav}
 <div style="display:flex;gap:8px"><button class="pill" id="cartbtn"></button><button class="pill" id="lang"></button></div>
 </header>
 <nav id="nav"></nav>
-<div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="ownerbar" hidden></div>
 <main id="main"></main>
-<footer><svg viewBox="-2 -2 639 288" role="img" aria-label="لينا"><path d="M504.5 258.7 L502.7 263.7 L502.7 267.5 L504.5 273.5 L509.3 279.8 L516.3 282.8 L528.7 283.7 L533.8 282.5 L540.2 279.7 L544.5 273.7 L545.7 270.7 L546.3 263.2 L544.7 258.8 L539.5 252.5 L532.5 249.0 L523.2 248.3 L516.2 249.0 L509.5 252.7ZM460.5 252.3 L454.7 261.0 L454.0 266.7 L455.5 272.7 L461.0 280.2 L470.5 283.5 L482.8 283.2 L491.2 279.7 L495.8 274.3 L498.0 268.0 L498.0 263.2 L495.7 257.8 L490.5 252.3 L484.7 249.3 L477.0 248.3 L469.7 248.8ZM93.3 97.8 L85.7 104.8 L83.8 111.2 L83.8 114.5 L85.3 120.5 L86.3 122.3 L93.7 128.5 L100.2 130.5 L109.7 131.0 L118.3 127.8 L123.8 123.8 L124.8 121.0 L126.8 118.7 L127.3 111.7 L126.0 106.0 L123.0 102.0 L118.7 98.5 L109.5 95.2 L102.2 95.0ZM635.2 134.7 L634.8 116.2 L632.3 101.7 L622.2 73.2 L607.0 41.2 L605.2 39.3 L603.7 35.0 L593.7 18.0 L584.7 5.3 L579.7 0.5 L576.8 0.0 L575.3 1.5 L574.7 5.2 L574.5 25.3 L576.7 105.3 L577.7 115.8 L578.3 117.5 L579.3 117.5 L582.2 112.2 L586.2 93.2 L588.2 78.2 L588.5 69.3 L589.2 67.5 L590.3 67.0 L594.0 72.0 L601.7 89.2 L606.7 103.8 L611.2 121.7 L612.3 140.0 L610.5 150.3 L608.3 156.0 L604.5 162.7 L599.2 167.8 L587.8 174.3 L576.3 177.3 L570.3 177.2 L565.3 174.3 L561.0 167.3 L560.3 161.7 L560.5 150.0 L561.7 139.3 L561.5 129.2 L559.5 125.8 L555.2 123.8 L548.2 127.2 L527.3 143.5 L522.0 146.5 L519.2 149.3 L510.8 155.2 L506.3 157.3 L503.7 160.0 L492.0 167.8 L489.5 168.7 L464.8 183.8 L461.7 184.8 L453.2 190.2 L435.2 199.5 L395.5 216.3 L367.0 225.8 L359.3 227.2 L353.7 229.3 L321.5 235.7 L290.3 238.5 L253.3 238.2 L230.7 235.0 L201.8 228.2 L170.5 215.8 L157.3 208.3 L142.2 197.8 L134.8 191.5 L129.2 185.0 L124.7 178.0 L123.7 168.5 L121.2 160.2 L119.0 156.2 L117.0 155.0 L114.7 155.0 L113.0 156.5 L110.7 161.2 L107.8 171.8 L101.5 186.5 L97.3 193.8 L91.7 200.5 L83.3 204.0 L76.5 204.0 L73.5 203.2 L68.3 200.2 L61.2 193.0 L57.0 183.3 L54.7 172.2 L51.5 105.5 L46.8 67.5 L40.5 34.2 L38.3 29.0 L36.3 19.7 L31.5 9.3 L30.3 8.5 L26.7 8.2 L23.8 9.5 L20.7 13.8 L15.2 24.7 L6.5 52.5 L2.8 67.8 L0.0 86.8 L0.0 92.3 L1.0 95.5 L2.8 96.0 L6.2 94.3 L11.5 87.0 L16.3 74.7 L22.5 52.7 L24.0 51.2 L25.0 51.5 L28.7 63.7 L31.0 77.5 L33.0 83.8 L36.0 106.2 L38.7 136.8 L39.8 183.2 L42.5 199.5 L44.5 208.2 L47.8 217.7 L51.3 224.3 L58.0 233.8 L65.7 240.3 L74.3 245.2 L77.5 245.8 L85.2 246.2 L90.2 245.5 L94.7 243.3 L101.0 237.8 L106.7 230.7 L110.7 222.8 L114.8 211.0 L117.2 209.8 L128.5 221.2 L140.8 232.0 L162.8 246.3 L173.2 251.5 L177.8 252.8 L184.7 256.3 L201.2 261.5 L217.0 265.2 L233.8 267.8 L267.5 268.8 L287.3 267.8 L304.2 265.8 L331.3 261.2 L379.3 248.0 L428.0 229.7 L442.5 222.5 L459.2 215.5 L495.2 197.0 L509.2 188.5 L512.3 187.3 L515.2 185.0 L519.7 183.2 L547.5 165.8 L548.8 165.8 L550.0 167.0 L550.8 187.0 L554.0 199.5 L556.8 206.5 L560.3 211.2 L565.2 215.3 L572.3 218.0 L579.2 218.0 L587.7 216.3 L594.8 212.5 L603.8 206.0 L613.0 195.8 L619.5 186.8 L626.7 171.7 L632.2 155.2Z" fill="#ed1c24" fill-rule="evenodd"/></svg><div id="foot"></div></footer>
+<footer><svg viewBox="-2 -2 639 288" role="img" aria-label="لينا"><path d="M504.5 258.7 L502.7 263.7 L502.7 267.5 L504.5 273.5 L509.3 279.8 L516.3 282.8 L528.7 283.7 L533.8 282.5 L540.2 279.7 L544.5 273.7 L545.7 270.7 L546.3 263.2 L544.7 258.8 L539.5 252.5 L532.5 249.0 L523.2 248.3 L516.2 249.0 L509.5 252.7ZM460.5 252.3 L454.7 261.0 L454.0 266.7 L455.5 272.7 L461.0 280.2 L470.5 283.5 L482.8 283.2 L491.2 279.7 L495.8 274.3 L498.0 268.0 L498.0 263.2 L495.7 257.8 L490.5 252.3 L484.7 249.3 L477.0 248.3 L469.7 248.8ZM93.3 97.8 L85.7 104.8 L83.8 111.2 L83.8 114.5 L85.3 120.5 L86.3 122.3 L93.7 128.5 L100.2 130.5 L109.7 131.0 L118.3 127.8 L123.8 123.8 L124.8 121.0 L126.8 118.7 L127.3 111.7 L126.0 106.0 L123.0 102.0 L118.7 98.5 L109.5 95.2 L102.2 95.0ZM635.2 134.7 L634.8 116.2 L632.3 101.7 L622.2 73.2 L607.0 41.2 L605.2 39.3 L603.7 35.0 L593.7 18.0 L584.7 5.3 L579.7 0.5 L576.8 0.0 L575.3 1.5 L574.7 5.2 L574.5 25.3 L576.7 105.3 L577.7 115.8 L578.3 117.5 L579.3 117.5 L582.2 112.2 L586.2 93.2 L588.2 78.2 L588.5 69.3 L589.2 67.5 L590.3 67.0 L594.0 72.0 L601.7 89.2 L606.7 103.8 L611.2 121.7 L612.3 140.0 L610.5 150.3 L608.3 156.0 L604.5 162.7 L599.2 167.8 L587.8 174.3 L576.3 177.3 L570.3 177.2 L565.3 174.3 L561.0 167.3 L560.3 161.7 L560.5 150.0 L561.7 139.3 L561.5 129.2 L559.5 125.8 L555.2 123.8 L548.2 127.2 L527.3 143.5 L522.0 146.5 L519.2 149.3 L510.8 155.2 L506.3 157.3 L503.7 160.0 L492.0 167.8 L489.5 168.7 L464.8 183.8 L461.7 184.8 L453.2 190.2 L435.2 199.5 L395.5 216.3 L367.0 225.8 L359.3 227.2 L353.7 229.3 L321.5 235.7 L290.3 238.5 L253.3 238.2 L230.7 235.0 L201.8 228.2 L170.5 215.8 L157.3 208.3 L142.2 197.8 L134.8 191.5 L129.2 185.0 L124.7 178.0 L123.7 168.5 L121.2 160.2 L119.0 156.2 L117.0 155.0 L114.7 155.0 L113.0 156.5 L110.7 161.2 L107.8 171.8 L101.5 186.5 L97.3 193.8 L91.7 200.5 L83.3 204.0 L76.5 204.0 L73.5 203.2 L68.3 200.2 L61.2 193.0 L57.0 183.3 L54.7 172.2 L51.5 105.5 L46.8 67.5 L40.5 34.2 L38.3 29.0 L36.3 19.7 L31.5 9.3 L30.3 8.5 L26.7 8.2 L23.8 9.5 L20.7 13.8 L15.2 24.7 L6.5 52.5 L2.8 67.8 L0.0 86.8 L0.0 92.3 L1.0 95.5 L2.8 96.0 L6.2 94.3 L11.5 87.0 L16.3 74.7 L22.5 52.7 L24.0 51.2 L25.0 51.5 L28.7 63.7 L31.0 77.5 L33.0 83.8 L36.0 106.2 L38.7 136.8 L39.8 183.2 L42.5 199.5 L44.5 208.2 L47.8 217.7 L51.3 224.3 L58.0 233.8 L65.7 240.3 L74.3 245.2 L77.5 245.8 L85.2 246.2 L90.2 245.5 L94.7 243.3 L101.0 237.8 L106.7 230.7 L110.7 222.8 L114.8 211.0 L117.2 209.8 L128.5 221.2 L140.8 232.0 L162.8 246.3 L173.2 251.5 L177.8 252.8 L184.7 256.3 L201.2 261.5 L217.0 265.2 L233.8 267.8 L267.5 268.8 L287.3 267.8 L304.2 265.8 L331.3 261.2 L379.3 248.0 L428.0 229.7 L442.5 222.5 L459.2 215.5 L495.2 197.0 L509.2 188.5 L512.3 187.3 L515.2 185.0 L519.7 183.2 L547.5 165.8 L548.8 165.8 L550.0 167.0 L550.8 187.0 L554.0 199.5 L556.8 206.5 L560.3 211.2 L565.2 215.3 L572.3 218.0 L579.2 218.0 L587.7 216.3 L594.8 212.5 L603.8 206.0 L613.0 195.8 L619.5 186.8 L626.7 171.7 L632.2 155.2Z"  fill-rule="evenodd"/></svg><div id="foot"></div><button class="link" id="ownerbtn"></button></footer>
 <dialog id="cart"></dialog>
+<dialog id="edit"></dialog>
 <dialog id="zoom"><img alt=""></dialog>
 <script src="data.js"></script>
+<script src="owner.js"></script>
 <script>document.write('<script src="store.js?'+Date.now()+'"><\/script>')</script>
 <script>
-applyStore(window.STORE||{});
-/* منتجات التجربة المحفوظة على هذا الجهاز فقط */
-try{applyStore({added:JSON.parse(localStorage.getItem('lina-added')||'[]')},true);}catch(e){}
+const BASE=JSON.stringify(S);
+/* يبني المنتجات من جديد: الأصل + المنشور + تجربة الجهاز */
+function build(){
+S.splice(0,S.length,...JSON.parse(BASE));
+const st=window.STORE||{},t=key?{}:get('lina-test',{});
+const m={added:st.added||[],prices:{...st.prices,...t.prices},hidden:[...(st.hidden||[]),...(t.hidden||[])].filter(x=>!(t.shown||[]).includes(x))};
+applyStore(m,false,owner);
+applyStore({added:get('lina-added',[])},true,owner);
+}
+build();
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MARK="<svg viewBox=\"-2 -2 639 288\" role=\"img\" aria-label=\"لينا\"><path d=\"M504.5 258.7 L502.7 263.7 L502.7 267.5 L504.5 273.5 L509.3 279.8 L516.3 282.8 L528.7 283.7 L533.8 282.5 L540.2 279.7 L544.5 273.7 L545.7 270.7 L546.3 263.2 L544.7 258.8 L539.5 252.5 L532.5 249.0 L523.2 248.3 L516.2 249.0 L509.5 252.7ZM460.5 252.3 L454.7 261.0 L454.0 266.7 L455.5 272.7 L461.0 280.2 L470.5 283.5 L482.8 283.2 L491.2 279.7 L495.8 274.3 L498.0 268.0 L498.0 263.2 L495.7 257.8 L490.5 252.3 L484.7 249.3 L477.0 248.3 L469.7 248.8ZM93.3 97.8 L85.7 104.8 L83.8 111.2 L83.8 114.5 L85.3 120.5 L86.3 122.3 L93.7 128.5 L100.2 130.5 L109.7 131.0 L118.3 127.8 L123.8 123.8 L124.8 121.0 L126.8 118.7 L127.3 111.7 L126.0 106.0 L123.0 102.0 L118.7 98.5 L109.5 95.2 L102.2 95.0ZM635.2 134.7 L634.8 116.2 L632.3 101.7 L622.2 73.2 L607.0 41.2 L605.2 39.3 L603.7 35.0 L593.7 18.0 L584.7 5.3 L579.7 0.5 L576.8 0.0 L575.3 1.5 L574.7 5.2 L574.5 25.3 L576.7 105.3 L577.7 115.8 L578.3 117.5 L579.3 117.5 L582.2 112.2 L586.2 93.2 L588.2 78.2 L588.5 69.3 L589.2 67.5 L590.3 67.0 L594.0 72.0 L601.7 89.2 L606.7 103.8 L611.2 121.7 L612.3 140.0 L610.5 150.3 L608.3 156.0 L604.5 162.7 L599.2 167.8 L587.8 174.3 L576.3 177.3 L570.3 177.2 L565.3 174.3 L561.0 167.3 L560.3 161.7 L560.5 150.0 L561.7 139.3 L561.5 129.2 L559.5 125.8 L555.2 123.8 L548.2 127.2 L527.3 143.5 L522.0 146.5 L519.2 149.3 L510.8 155.2 L506.3 157.3 L503.7 160.0 L492.0 167.8 L489.5 168.7 L464.8 183.8 L461.7 184.8 L453.2 190.2 L435.2 199.5 L395.5 216.3 L367.0 225.8 L359.3 227.2 L353.7 229.3 L321.5 235.7 L290.3 238.5 L253.3 238.2 L230.7 235.0 L201.8 228.2 L170.5 215.8 L157.3 208.3 L142.2 197.8 L134.8 191.5 L129.2 185.0 L124.7 178.0 L123.7 168.5 L121.2 160.2 L119.0 156.2 L117.0 155.0 L114.7 155.0 L113.0 156.5 L110.7 161.2 L107.8 171.8 L101.5 186.5 L97.3 193.8 L91.7 200.5 L83.3 204.0 L76.5 204.0 L73.5 203.2 L68.3 200.2 L61.2 193.0 L57.0 183.3 L54.7 172.2 L51.5 105.5 L46.8 67.5 L40.5 34.2 L38.3 29.0 L36.3 19.7 L31.5 9.3 L30.3 8.5 L26.7 8.2 L23.8 9.5 L20.7 13.8 L15.2 24.7 L6.5 52.5 L2.8 67.8 L0.0 86.8 L0.0 92.3 L1.0 95.5 L2.8 96.0 L6.2 94.3 L11.5 87.0 L16.3 74.7 L22.5 52.7 L24.0 51.2 L25.0 51.5 L28.7 63.7 L31.0 77.5 L33.0 83.8 L36.0 106.2 L38.7 136.8 L39.8 183.2 L42.5 199.5 L44.5 208.2 L47.8 217.7 L51.3 224.3 L58.0 233.8 L65.7 240.3 L74.3 245.2 L77.5 245.8 L85.2 246.2 L90.2 245.5 L94.7 243.3 L101.0 237.8 L106.7 230.7 L110.7 222.8 L114.8 211.0 L117.2 209.8 L128.5 221.2 L140.8 232.0 L162.8 246.3 L173.2 251.5 L177.8 252.8 L184.7 256.3 L201.2 261.5 L217.0 265.2 L233.8 267.8 L267.5 268.8 L287.3 267.8 L304.2 265.8 L331.3 261.2 L379.3 248.0 L428.0 229.7 L442.5 222.5 L459.2 215.5 L495.2 197.0 L509.2 188.5 L512.3 187.3 L515.2 185.0 L519.7 183.2 L547.5 165.8 L548.8 165.8 L550.0 167.0 L550.8 187.0 L554.0 199.5 L556.8 206.5 L560.3 211.2 L565.2 215.3 L572.3 218.0 L579.2 218.0 L587.7 216.3 L594.8 212.5 L603.8 206.0 L613.0 195.8 L619.5 186.8 L626.7 171.7 L632.2 155.2Z\" fill=\"#ed1c24\" fill-rule=\"evenodd\"/></svg>";
+const MARK="<svg viewBox=\"-2 -2 639 288\" role=\"img\" aria-label=\"لينا\"><path d=\"M504.5 258.7 L502.7 263.7 L502.7 267.5 L504.5 273.5 L509.3 279.8 L516.3 282.8 L528.7 283.7 L533.8 282.5 L540.2 279.7 L544.5 273.7 L545.7 270.7 L546.3 263.2 L544.7 258.8 L539.5 252.5 L532.5 249.0 L523.2 248.3 L516.2 249.0 L509.5 252.7ZM460.5 252.3 L454.7 261.0 L454.0 266.7 L455.5 272.7 L461.0 280.2 L470.5 283.5 L482.8 283.2 L491.2 279.7 L495.8 274.3 L498.0 268.0 L498.0 263.2 L495.7 257.8 L490.5 252.3 L484.7 249.3 L477.0 248.3 L469.7 248.8ZM93.3 97.8 L85.7 104.8 L83.8 111.2 L83.8 114.5 L85.3 120.5 L86.3 122.3 L93.7 128.5 L100.2 130.5 L109.7 131.0 L118.3 127.8 L123.8 123.8 L124.8 121.0 L126.8 118.7 L127.3 111.7 L126.0 106.0 L123.0 102.0 L118.7 98.5 L109.5 95.2 L102.2 95.0ZM635.2 134.7 L634.8 116.2 L632.3 101.7 L622.2 73.2 L607.0 41.2 L605.2 39.3 L603.7 35.0 L593.7 18.0 L584.7 5.3 L579.7 0.5 L576.8 0.0 L575.3 1.5 L574.7 5.2 L574.5 25.3 L576.7 105.3 L577.7 115.8 L578.3 117.5 L579.3 117.5 L582.2 112.2 L586.2 93.2 L588.2 78.2 L588.5 69.3 L589.2 67.5 L590.3 67.0 L594.0 72.0 L601.7 89.2 L606.7 103.8 L611.2 121.7 L612.3 140.0 L610.5 150.3 L608.3 156.0 L604.5 162.7 L599.2 167.8 L587.8 174.3 L576.3 177.3 L570.3 177.2 L565.3 174.3 L561.0 167.3 L560.3 161.7 L560.5 150.0 L561.7 139.3 L561.5 129.2 L559.5 125.8 L555.2 123.8 L548.2 127.2 L527.3 143.5 L522.0 146.5 L519.2 149.3 L510.8 155.2 L506.3 157.3 L503.7 160.0 L492.0 167.8 L489.5 168.7 L464.8 183.8 L461.7 184.8 L453.2 190.2 L435.2 199.5 L395.5 216.3 L367.0 225.8 L359.3 227.2 L353.7 229.3 L321.5 235.7 L290.3 238.5 L253.3 238.2 L230.7 235.0 L201.8 228.2 L170.5 215.8 L157.3 208.3 L142.2 197.8 L134.8 191.5 L129.2 185.0 L124.7 178.0 L123.7 168.5 L121.2 160.2 L119.0 156.2 L117.0 155.0 L114.7 155.0 L113.0 156.5 L110.7 161.2 L107.8 171.8 L101.5 186.5 L97.3 193.8 L91.7 200.5 L83.3 204.0 L76.5 204.0 L73.5 203.2 L68.3 200.2 L61.2 193.0 L57.0 183.3 L54.7 172.2 L51.5 105.5 L46.8 67.5 L40.5 34.2 L38.3 29.0 L36.3 19.7 L31.5 9.3 L30.3 8.5 L26.7 8.2 L23.8 9.5 L20.7 13.8 L15.2 24.7 L6.5 52.5 L2.8 67.8 L0.0 86.8 L0.0 92.3 L1.0 95.5 L2.8 96.0 L6.2 94.3 L11.5 87.0 L16.3 74.7 L22.5 52.7 L24.0 51.2 L25.0 51.5 L28.7 63.7 L31.0 77.5 L33.0 83.8 L36.0 106.2 L38.7 136.8 L39.8 183.2 L42.5 199.5 L44.5 208.2 L47.8 217.7 L51.3 224.3 L58.0 233.8 L65.7 240.3 L74.3 245.2 L77.5 245.8 L85.2 246.2 L90.2 245.5 L94.7 243.3 L101.0 237.8 L106.7 230.7 L110.7 222.8 L114.8 211.0 L117.2 209.8 L128.5 221.2 L140.8 232.0 L162.8 246.3 L173.2 251.5 L177.8 252.8 L184.7 256.3 L201.2 261.5 L217.0 265.2 L233.8 267.8 L267.5 268.8 L287.3 267.8 L304.2 265.8 L331.3 261.2 L379.3 248.0 L428.0 229.7 L442.5 222.5 L459.2 215.5 L495.2 197.0 L509.2 188.5 L512.3 187.3 L515.2 185.0 L519.7 183.2 L547.5 165.8 L548.8 165.8 L550.0 167.0 L550.8 187.0 L554.0 199.5 L556.8 206.5 L560.3 211.2 L565.2 215.3 L572.3 218.0 L579.2 218.0 L587.7 216.3 L594.8 212.5 L603.8 206.0 L613.0 195.8 L619.5 186.8 L626.7 171.7 L632.2 155.2Z\"  fill-rule=\"evenodd\"/></svg>";
 const T={ar:{home:'الصفحة الرئيسية',hello:'حيث لكل هدية حكاية.',who:'لمن تريد أن تهدي؟',dept:'أقسام السوق المتنوعة',tour:'جوه محلاتنا',back:'العودة للصفحة الرئيسية',br:'فروعنا',cart:'السلة',add:'أضف للسلة',added:'اتضاف ✓',total:'الإجمالي',close:'إغلاق',empty:'السلة فاضية.',send:'ابعت الطلب على واتساب',sample:'سعر تجريبي',note:'الأسعار الحالية تجريبية للعرض فقط.',shelf:'من على الرف',bn:'فرع',soon:'العنوان يضاف قريباً',foot:'محلات لينا للهدايا',other:'English'},
 en:{home:'Home',hello:'Where every gift tells a story.',who:'Who is the gift for?',dept:'Our departments',tour:'Inside our stores',back:'Back to home',br:'Our branches',cart:'Cart',add:'Add to cart',added:'Added ✓',total:'Total',close:'Close',empty:'Your cart is empty.',send:'Send order on WhatsApp',sample:'sample price',note:'Prices shown are samples only.',shelf:'On our shelves',bn:'Branch',soon:'Address coming soon',foot:'Lena Gift Stores',other:'عربي'}};
 let lang='ar';
 const G=[
-['لشخص تحبه','For someone you love (her)','#c2185b',['perfumes','accessories','bags']],
-['لشخص تحبينه','For someone you love (him)','#1565c0',['watches','leather','perfumes']],
-['لصديق','For a friend (him)','#00796b',['glasses','leather','watches']],
-['لصديقة','For a friend (her)','#7b1fa2',['makeup','accessories','gifts']],
-['خطوبة أو زواج','Engagement or wedding','#b4530a',['gifts','antiques','watches']],
-['نجاح أو تخرج','Success or graduation','#2e7d32',['watches','gifts','perfumes']]];
+['لشخص تحبه','For someone you love (her)','#a4586b',['perfumes','accessories','bags']],
+['لشخص تحبينه','For someone you love (him)','#4d6584',['watches','leather','perfumes']],
+['لصديق','For a friend (him)','#53766b',['glasses','leather','watches']],
+['لصديقة','For a friend (her)','#7a5f82',['makeup','accessories','gifts']],
+['خطوبة أو زواج','Engagement or wedding','#a4773f',['gifts','antiques','watches']],
+['نجاح أو تخرج','Success or graduation','#6a7a55',['watches','gifts','perfumes']]];
 let picked=0;
 /* بيانات الفروع: {name, address, phone} */
 const B=Array.from({length:25},()=>({}));
@@ -163,14 +180,16 @@ const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();n.scrollBy({left:
 }
 const $=id=>document.getElementById(id);
 const route=()=>location.hash==='#branches'?{id:'branches'}:S.find(s=>s.id===location.hash.slice(1));
-const grid=(x,name)=>(x.items?`<div class="grid">${x.items.map(product).join('')}</div>`:'')+(x.img&&x.img.length?`<div class="grid shelf">${x.img.map(i=>photo(i,name)).join('')}</div>`:'');
-const body=s=>(s.sub?s.sub.map(u=>`<h2 class="sub">${u[lang]}</h2>${grid(u,u[lang])}`).join(''):'')+(s.sub?'':grid({items:s.items},s[lang]))+(s.img.length?`<h2 class="sub">${T[lang].shelf}</h2><div class="grid">${s.img.map(i=>photo(i,s[lang])).join('')}</div>`:'');
+const grid=(x,name,sub=0)=>(x.items||owner?`<div class="grid">${owner?`<button class="card addcard" data-new="${sub}">＋ أضف منتج</button>`:''}${(x.items||[]).map(product).join('')}</div>`:'')+(x.img&&x.img.length?`<div class="grid shelf">${x.img.map(i=>photo(i,name)).join('')}</div>`:'');
+const body=s=>(s.sub?s.sub.map((u,n)=>`<h2 class="sub">${u[lang]}</h2>${grid(u,u[lang],n)}`).join(''):'')+(s.sub?'':grid({items:s.items},s[lang]))+(s.img.length?`<h2 class="sub">${T[lang].shelf}</h2><div class="grid">${s.img.map(i=>photo(i,s[lang])).join('')}</div>`:'');
 const money=n=>lang==='ar'?n+' ج.م':'EGP '+n;
-const product=p=>`<div class="card product"><button class="shot" data-zoom="${p.img}"><img src="${p.img}" alt="${esc(p[lang])}" loading="lazy"></button><strong>${esc(p[lang])}</strong><span class="price">${money(p.price)} ${p.real?'':`<small>${T[lang].sample}</small>`}</span><button class="pill add" data-add="${p.id||p.img}">${T[lang].add}</button></div>`;
+const product=p=>`<div class="card product${p.off?' off':''}"><button class="shot" data-zoom="${fresh[p.img]||p.img}"><img src="${fresh[p.img]||p.img}" alt="${esc(p[lang])}" loading="lazy"></button><strong>${esc(p[lang])}</strong><span class="price">${money(p.price)} ${p.real?'':`<small>${T[lang].sample}</small>`}</span>${owner?`<div class="tools"><button class="pill" data-price="${p.id||p.img}">تعديل السعر</button><button class="pill" data-off="${p.id||p.img}">${p.off?'اظهر':p.added&&!p.real?'امسح':'اخفي'}</button></div>`:`<button class="pill add" data-add="${p.id||p.img}">${T[lang].add}</button>`}</div>`;
 /* رقم واتساب المحل بالصيغة الدولية، مثلا 2010xxxxxxxx */
 const WHATSAPP='';
-const all={};S.forEach(s=>[s,...(s.sub||[])].forEach(x=>(x.items||[]).forEach(p=>all[p.id||p.img]=p)));
+const all={};
+const index=()=>{for(const k in all)delete all[k];S.forEach(s=>[s,...(s.sub||[])].forEach(x=>(x.items||[]).forEach(p=>all[p.id||p.img]=p)));};
 let cart={};try{cart=JSON.parse(localStorage.getItem('lina-cart'))||{};}catch(e){}
+index();
 Object.keys(cart).forEach(k=>{if(!all[k])delete cart[k];});
 function cartDraw(){
 const t=T[lang],k=Object.keys(cart),n=k.reduce((a,i)=>a+cart[i],0),sum=k.reduce((a,i)=>a+cart[i]*all[i].price,0);
@@ -184,7 +203,7 @@ function render(){
 const t=T[lang],s=route();
 document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 $('brand').innerHTML=lang==='ar'?'<span>محلات</span>'+MARK:'<span class="en">Lena</span><span>Stores</span>';
-$('lang').textContent=t.other;cartDraw();$('foot').textContent=t.foot;
+$('lang').textContent=t.other;cartDraw();ownerDraw();$('foot').textContent=t.foot;
 drawNav(s?s.id:'');
 $('main').innerHTML=s&&s.id==='branches'?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><h1 style="font-size:clamp(36px,6vw,54px);margin:20px 0">${t.br}</h1>${branches()}</section>`
 :s?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><div class="banner"><img src="${s.cover}" alt="" data-banner></div><h1 class="title">${s[lang]}</h1>${body(s)}</section>`
@@ -231,7 +250,37 @@ if(location.hash.slice(1)===id)return;
 history.pushState(null,'',id?'#'+id:location.pathname);
 turn(()=>{render();if(!document.startViewTransition||calm)window.scrollTo({top:0,behavior:'instant'});},from);
 }
+function ownerDraw(){
+$('ownerbtn').textContent=owner?'خروج من وضع صاحب المحل':'دخول صاحب المحل';
+const b=$('ownerbar');b.hidden=!owner;
+b.innerHTML=`<span>${key?'<b>وضع صاحب المحل:</b> التعديلات بتظهر للزباين.':'<b>وضع التجربة:</b> التعديلات على الجهاز ده بس.'} ادخل أي قسم للإضافة والتعديل.</span><button class="pill" data-link>${key?'فك الربط':'ربط بالموقع'}</button>`;
+}
+const refresh=()=>{const y=scrollY;build();index();render();document.querySelectorAll('.reveal').forEach(x=>x.classList.remove('reveal'));window.scrollTo({top:y,behavior:'instant'});};
+function sheet(title,body){$('edit').innerHTML=`<div class="chead"><h2>${title}</h2><button class="pill" data-shut>إغلاق</button></div><form>${body}<p id="emsg" role="status"></p><button class="pill primary">حفظ</button></form>`;$('edit').showModal();return $('edit').querySelector('form');}
+async function run(form,job){const b=form.querySelector('.primary');b.disabled=true;say('بيتحفظ...');try{await job();$('edit').close();refresh();}catch(e){say(e.message==='full'?'مساحة التجربة اتملت.':why(e));b.disabled=false;}}
+function ownerClick(e){
+const t=e.target;
+if(t.closest('[data-shut]')){$('edit').close();return true;}
+if(t.closest('#ownerbtn')){owner=!owner;put('lina-owner',owner);refresh();return true;}
+if(t.closest('[data-link]')){
+if(key){key='';try{localStorage.removeItem('lina-key');}catch(x){}refresh();return true;}
+const f=sheet('ربط بالموقع',`<ol><li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة المفتاح</a>.</li><li>Repository access: Only select repositories ثم lina-eg.</li><li>Permissions: Contents = Read and write.</li><li>Generate، وانسخ المفتاح والصقه هنا. ما تبعتوش لحد.</li></ol><input id="ekey" type="password" autocomplete="off" required>`);
+f.onsubmit=ev=>{ev.preventDefault();run(f,async()=>{key=$('ekey').value.trim();try{window.STORE=parse(await gh('store.js'));}catch(x){key='';throw x;}put('lina-key',key);});};return true;}
+const n=t.closest('[data-new]');
+if(n){let img='';const s=route();
+const f=sheet('منتج جديد',`<label>صوّر المنتج</label><input type="file" accept="image/*" capture="environment" data-file><label>أو اختار صورة</label><input type="file" accept="image/*" data-file><img class="preview" alt="" hidden><label for="eprice">السعر بالجنيه</label><input id="eprice" type="number" inputmode="numeric" min="1" required><label for="ename">الاسم (اختياري)</label><input id="ename" maxlength="60">`);
+f.querySelectorAll('[data-file]').forEach(i=>i.onchange=async()=>{if(!i.files[0])return;img='';try{img=await shrink(i.files[0]);const p=f.querySelector('.preview');p.src=img;p.hidden=false;say('');}catch(x){say('الصورة دي ما فتحتش.');}});
+f.onsubmit=ev=>{ev.preventDefault();if(!img){say('صوّر المنتج الأول.');return;}run(f,()=>create({id:'t'+Date.now(),img,name:$('ename').value.trim()||'منتج جديد',price:+$('eprice').value,section:s.id,sub:+n.dataset.new}));};return true;}
+const pr=t.closest('[data-price]');
+if(pr){const p=all[pr.dataset.price];const f=sheet('تعديل السعر',`<label for="eprice">${esc(p.ar)}</label><input id="eprice" type="number" inputmode="numeric" min="1" required value="${p.price}">`);
+f.onsubmit=ev=>{ev.preventDefault();run(f,()=>change({id:p.id,src:p.img},+$('eprice').value,null));};return true;}
+const o=t.closest('[data-off]');
+if(o){const p=all[o.dataset.off];o.disabled=true;
+(async()=>{try{if(!key&&p.off){const x=get('lina-test',{});x.hidden=(x.hidden||[]).filter(i=>i!==(p.id||p.img));put('lina-test',x);}else await change({id:p.id,src:p.img},0,!p.off);refresh();}catch(x){o.disabled=false;alert(why(x));}})();return true;}
+return false;
+}
 document.addEventListener('click',e=>{
+if(ownerClick(e))return;
 const add=e.target.closest('[data-add]'),q=e.target.closest('[data-q]');
 if(add){const i=add.dataset.add;cart[i]=(cart[i]||0)+1;cartDraw();add.textContent=T[lang].added;setTimeout(()=>add.textContent=T[lang].add,1400);return;}
 if(q){const i=q.dataset.q;cart[i]+=+q.dataset.d;if(cart[i]<1)delete cart[i];cartDraw();return;}
