@@ -311,7 +311,7 @@ nav{gap:2px;padding:6px 10px 8px}nav .pill{min-width:60px;height:56px;padding:0 
 :root{--bar:#f7f1e8;--barink:#6f6468;--barhi:#1d1416}
 :root[data-theme=light]{--bar:#2a1d1f;--barink:#cdbdb6;--barhi:#fff6ea}
 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-nav{--T:40px;position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:1180px;margin:0 auto;gap:0;padding:var(--T) 16px env(safe-area-inset-bottom);pointer-events:none;overscroll-behavior-x:contain;
+nav{--T:40px;position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:1180px;margin:0 auto;gap:0;padding:var(--T) 16px env(safe-area-inset-bottom);overscroll-behavior-x:contain;touch-action:none;
 background:radial-gradient(circle at 100% 100%,var(--bar) 21.5px,#0000 22px) 0 var(--T)/22px 22px no-repeat,radial-gradient(circle at 0 100%,var(--bar) 21.5px,#0000 22px) 100% var(--T)/22px 22px no-repeat,linear-gradient(var(--bar),var(--bar)) 22px var(--T)/calc(100% - 44px) 22px no-repeat,linear-gradient(var(--bar),var(--bar)) 0 calc(var(--T) + 22px)/100% 100% no-repeat}
 nav .pill{pointer-events:auto;flex:0 0 118px;min-width:0;cursor:pointer;height:68px;padding:0 2px 7px;gap:4px;justify-content:flex-end;border:0;border-radius:0;color:var(--barink);font-size:12px;line-height:1.25;white-space:normal;text-align:center;background:none;box-shadow:none;user-select:none;transform:translateY(calc(var(--near,0)*-7px)) scale(calc(1 + var(--near,0)*.1));transition:transform .25s var(--ease),color .3s}
 nav .pill:hover{color:var(--barhi)}
@@ -326,7 +326,7 @@ nav .pill[aria-current=page] .ic{translate:0 -20px;scale:1.18;stroke:var(--wine)
 .ind::before{content:"";position:absolute;z-index:1;left:50%;top:calc(var(--T) - var(--D)/2 - var(--B));width:var(--D);height:var(--D);translate:-50% 0;border:var(--B) solid var(--bg);border-radius:50%;background:radial-gradient(circle,#0000 18.5px,var(--gold) 19px 20px,#0000 20.5px),var(--bar)}
 .ind::after{content:"";position:absolute;left:50%;top:var(--T);width:83px;height:9px;translate:-50% 0;background:radial-gradient(circle at 0 12px,#0000 11.5px,var(--bg) 12px) left top/16px 9px no-repeat,radial-gradient(circle at 100% 12px,#0000 11.5px,var(--bg) 12px) right top/16px 9px no-repeat}
 @media(max-width:760px){
-nav .pill{flex:0 0 calc((100vw - 32px)/5);font-size:10.5px;transform:none}
+nav .pill{flex:0 0 calc((100vw - 32px)/4.6);font-size:10.5px;transform:none}
 .ind{--D:58px;--B:7px}
 .ind::before{background:radial-gradient(circle,#0000 22px,var(--gold) 22.5px 23.5px,#0000 24px),var(--bar)}
 .ind::after{width:96px;height:11px;background:radial-gradient(circle at 0 14px,#0000 13.5px,var(--bg) 14px) left top/18px 11px no-repeat,radial-gradient(circle at 100% 14px,#0000 13.5px,var(--bg) 14px) right top/18px 11px no-repeat}
@@ -482,22 +482,25 @@ const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.
 }
 const $=id=>document.getElementById(id);
 /* الشريط بيتحرك مع الماوس (أو السحب أو العجلة) بنفس نعومة أقسام السوق */
-(()=>{const n=$('nav');let pos=0,to=0,on=false,last=null,drag=null,moved=0,hold=0;
+(()=>{const n=$('nav');let pos=0,to=0,on=false,last=null,drag=null,moved=0,hold=0,vel=0,stamp=0;
 const rtl=()=>document.documentElement.dir==='rtl';
 const max=()=>n.scrollWidth-n.clientWidth;
 const clamp=v=>rtl()?Math.min(0,Math.max(-max(),v)):Math.max(0,Math.min(max(),v));
 const push=d=>{if(max()<=0)return;if(!on){pos=to=n.scrollLeft;on=true;}to=clamp(to+d);};
 const near=x=>n.querySelectorAll('.pill').forEach(p=>{let f=0;if(x!==null){const r=p.getBoundingClientRect();f=Math.max(0,1-Math.abs(x-r.left-r.width/2)/160);}p.style.setProperty('--near',f.toFixed(3));});
-(function loop(){if(on){pos+=(to-pos)*.17;n.scrollLeft=pos;if(Math.abs(to-pos)<.5){n.scrollLeft=to;on=false;}}requestAnimationFrame(loop);})();
-n.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
-if(drag!==null){const dx=e.clientX-drag;drag=e.clientX;moved+=Math.abs(dx);push(-dx);}
+(function loop(){if(on){pos+=(to-pos)*(drag!==null?.55:.14);n.scrollLeft=pos;if(Math.abs(to-pos)<.5){n.scrollLeft=to;on=false;}}requestAnimationFrame(loop);})();
+n.addEventListener('pointermove',e=>{const mouse=e.pointerType==='mouse';
+if(drag!==null){const dx=e.clientX-drag,t=e.timeStamp;drag=e.clientX;moved+=Math.abs(dx);push(-dx*(mouse?1:1.15));vel=vel*.4-dx/Math.max(8,t-stamp)*16*.6;stamp=t;}
+else if(!mouse)return;
 else if(last!==null&&performance.now()>hold)push(-(e.clientX-last)*.6);
-last=e.clientX;near(e.clientX);});
+if(mouse){last=e.clientX;near(e.clientX);}});
 n.addEventListener('pointerleave',()=>{last=null;drag=null;near(null);});
-n.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag=e.clientX;moved=0;}on=false;});
-addEventListener('pointerup',()=>drag=null);
+n.addEventListener('pointerdown',e=>{on=false;drag=e.clientX;stamp=e.timeStamp;moved=0;vel=0;});
+const letGo=e=>{if(drag===null)return;drag=null;/* سحبة سريعة بتكمل وتهدى بالراحة */
+if(moved>8&&e.timeStamp-stamp<90)push(Math.max(-40,Math.min(40,vel))*9);};
+addEventListener('pointerup',letGo);addEventListener('pointercancel',letGo);
 n.addEventListener('dragstart',e=>e.preventDefault());
-n.addEventListener('click',e=>{if(moved>8){e.stopPropagation();e.preventDefault();}else{on=false;hold=performance.now()+600;}moved=0;},true);
+n.addEventListener('click',e=>{if(moved>10){e.stopPropagation();e.preventDefault();}else{on=false;hold=performance.now()+600;}moved=0;},true);
 n.addEventListener('wheel',e=>{if(max()<=0||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();push(e.deltaY*(rtl()?-1:1));},{passive:false});
 })();
 const route=()=>location.hash==='#branches'?{id:'branches'}:S.find(s=>s.id===location.hash.slice(1));
