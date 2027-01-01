@@ -166,7 +166,10 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .note{color:var(--mute);font-size:13px}
 .send{display:flex;align-items:center;justify-content:center;text-decoration:none}
 /* وضع صاحب المحل */
-#ownerbar{max-width:1120px;margin:8px auto;padding:10px 16px;border:1px dashed var(--gold);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
+.obtns{display:flex;gap:8px;flex-wrap:wrap}
+#ownerbar[hidden]{display:none}
+#ownerbar [data-exit]{background:var(--logo);border-color:var(--logo);color:#fff;font-weight:500}
+#ownerbar{position:fixed;inset-inline:10px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:41;background:var(--card);box-shadow:0 10px 30px #0007;max-width:1120px;margin:0 auto;padding:10px 16px;border:1px dashed var(--gold);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
 .addcard{min-height:220px;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;font:400 20px Alexandria,sans-serif;color:var(--accent);transform:none}
 .tools{display:flex;gap:8px;margin:12px;margin-top:auto}
 .tools button{flex:1;padding:0 6px}
@@ -690,7 +693,7 @@ $('cname').textContent=T[lang].foot;
 const soon=ar?'يضاف قريباً':'coming soon';
 $('social').innerHTML=[[ar?'واتساب':'WhatsApp',WHATSAPP&&'https://wa.me/'+WHATSAPP],[ar?'فيسبوك':'Facebook',FACEBOOK],[ar?'إنستجرام':'Instagram',INSTAGRAM]].map(([n,u])=>u?`<a class="soc" href="${u}" target="_blank" rel="noopener">${n}</a>`:`<span class="soc">${n}<small>${soon}</small></span>`).join('');
 const b=$('ownerbar');b.hidden=!owner;
-b.innerHTML=`<span>${key?'<b>وضع صاحب المحل:</b> التعديلات بتظهر للزباين.':'<b>وضع التجربة:</b> التعديلات على الجهاز ده بس.'} ادخل أي قسم للإضافة والتعديل.</span><button class="pill" data-link>${key?'فك الربط':'ربط بالموقع'}</button>`;
+b.innerHTML=`<span>${key?'<b>وضع صاحب المحل:</b> التعديلات بتظهر للزباين.':'<b>وضع التجربة:</b> التعديلات على الجهاز ده بس.'} ادخل أي قسم للإضافة والتعديل.</span><span class="obtns"><button class="pill" data-exit>✕ خروج من التعديل</button><button class="pill" data-link>${key?'فك الربط':'ربط بالموقع'}</button></span>`;
 }
 const refresh=()=>{const y=scrollY;build();index();render();document.querySelectorAll('.reveal').forEach(x=>x.classList.remove('reveal'));window.scrollTo({top:y,behavior:'instant'});};
 function sheet(title,body){$('edit').innerHTML=`<div class="chead"><h2>${title}</h2><button class="pill" data-shut>إغلاق</button></div><form>${body}<p id="emsg" role="status"></p><button class="pill primary">حفظ</button></form>`;$('edit').showModal();return $('edit').querySelector('form');}
@@ -699,6 +702,7 @@ function ownerClick(e){
 const t=e.target;
 if(t.closest('[data-shut]')){$('edit').close();return true;}
 if(t.closest('#ownerbtn')){owner=!owner;put('lina-owner',owner);refresh();if(owner)$('ownerbar').scrollIntoView({behavior:'smooth',block:'center'});return true;}
+if(t.closest('[data-exit]')){owner=false;put('lina-owner',false);refresh();return true;}
 if(t.closest('[data-link]')){
 if(key){key='';try{localStorage.removeItem('lina-key');}catch(x){}refresh();return true;}
 const f=sheet('ربط بالموقع',`<ol><li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة المفتاح</a>.</li><li>Repository access: Only select repositories ثم lina-eg.</li><li>Permissions: Contents = Read and write.</li><li>Generate، وانسخ المفتاح والصقه هنا. ما تبعتوش لحد.</li></ol><input id="ekey" type="password" autocomplete="off" required>`);
