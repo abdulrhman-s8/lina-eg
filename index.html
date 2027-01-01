@@ -476,6 +476,8 @@ if(navLang!==lang){navLang=lang;n.innerHTML='<span class="ind" aria-hidden="true
 let on;n.querySelectorAll('.pill').forEach(b=>{if(b.dataset.go===id){on=b;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');});
 const spot=[lang,id,on.offsetLeft,on.offsetWidth,n.clientWidth].join();if(spot===navSpot)return;navSpot=spot;
 const d=n.querySelector('.ind');d.style.transform=`translateX(${on.offsetLeft}px)`;d.style.width=on.offsetWidth+'px';
+/* نتأكد إن الدايرة لسه فوق القسم بعد ما الصفحة تستقر */
+setTimeout(()=>{const o=n.querySelector('[aria-current=page]');if(o)d.style.transform=`translateX(${o.offsetLeft}px)`;},450);
 const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.width/2-(r.left+r.width/2));
 }
 const $=id=>document.getElementById(id);
