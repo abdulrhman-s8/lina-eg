@@ -326,11 +326,18 @@ nav .pill[aria-current=page] .ic{translate:0 -20px;scale:1.18;stroke:var(--wine)
 .ind::before{content:"";position:absolute;z-index:1;left:50%;top:calc(var(--T) - var(--D)/2 - var(--B));width:var(--D);height:var(--D);translate:-50% 0;border:var(--B) solid var(--bg);border-radius:50%;background:radial-gradient(circle,#0000 18.5px,var(--gold) 19px 20px,#0000 20.5px),var(--bar)}
 .ind::after{content:"";position:absolute;left:50%;top:var(--T);width:83px;height:9px;translate:-50% 0;background:radial-gradient(circle at 0 12px,#0000 11.5px,var(--bg) 12px) left top/16px 9px no-repeat,radial-gradient(circle at 100% 12px,#0000 11.5px,var(--bg) 12px) right top/16px 9px no-repeat}
 @media(max-width:760px){
-nav .pill{flex:0 0 calc((100vw - 32px)/4.6);font-size:10.5px;transform:none}
+nav{--W:20vw;padding-inline:calc(50vw - var(--W)/2)}
+nav .pill{flex:0 0 var(--W);font-size:10.5px;transform:none}
 .ind{--D:58px;--B:7px}
 .ind::before{background:radial-gradient(circle,#0000 22px,var(--gold) 22.5px 23.5px,#0000 24px),var(--bar)}
 .ind::after{width:96px;height:11px;background:radial-gradient(circle at 0 14px,#0000 13.5px,var(--bg) 14px) left top/18px 11px no-repeat,radial-gradient(circle at 100% 14px,#0000 13.5px,var(--bg) 14px) right top/18px 11px no-repeat}
-nav .pill[aria-current=page] .ic{scale:1.22}
+/* الدايرة ثابتة في النص، والشريط هو اللي بيتحرك تحتها */
+.ind{transition:none;width:var(--W)!important}
+nav .pill[aria-current=page] .ic{translate:0 0;scale:1;stroke:var(--barink)}
+:root[data-theme=light] nav .pill[aria-current=page] .ic{stroke:var(--barink)}
+nav .pill .ic,nav .pill:hover .ic{transition:stroke .25s}
+nav .pill.pick .ic{stroke:var(--wine)}
+:root[data-theme=light] nav .pill.pick .ic{stroke:#f0d18f}
 }
 .swapwrap{display:flex;flex-direction:column;gap:8px}
 .swapcover{display:block;margin:12px auto 0}
@@ -477,7 +484,8 @@ let on;n.querySelectorAll('.pill').forEach(b=>{if(b.dataset.go===id){on=b;b.setA
 const spot=[lang,id,on.offsetLeft,on.offsetWidth,n.clientWidth].join();if(spot===navSpot)return;navSpot=spot;
 const d=n.querySelector('.ind');d.style.transform=`translateX(${on.offsetLeft}px)`;d.style.width=on.offsetWidth+'px';
 /* نتأكد إن الدايرة لسه فوق القسم بعد ما الصفحة تستقر */
-setTimeout(()=>{const o=n.querySelector('[aria-current=page]');if(o)d.style.transform=`translateX(${o.offsetLeft}px)`;},450);
+setTimeout(()=>{const o=n.querySelector('[aria-current=page]');if(!o)return;d.style.transform=`translateX(${o.offsetLeft}px)`;
+if(matchMedia('(max-width:760px)').matches){const r=o.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollLeft+=r.left+r.width/2-(q.left+q.width/2);}},470);
 const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.width/2-(r.left+r.width/2));
 }
 const $=id=>document.getElementById(id);
@@ -488,15 +496,30 @@ const max=()=>n.scrollWidth-n.clientWidth;
 const clamp=v=>rtl()?Math.min(0,Math.max(-max(),v)):Math.max(0,Math.min(max(),v));
 const push=d=>{if(max()<=0)return;if(!on){pos=to=n.scrollLeft;on=true;}to=clamp(to+d);};
 const near=x=>n.querySelectorAll('.pill').forEach(p=>{let f=0;if(x!==null){const r=p.getBoundingClientRect();f=Math.max(0,1-Math.abs(x-r.left-r.width/2)/160);}p.style.setProperty('--near',f.toFixed(3));});
-(function loop(){if(on){pos+=(to-pos)*(drag!==null?.55:.14);n.scrollLeft=pos;if(Math.abs(to-pos)<.5){n.scrollLeft=to;on=false;}}requestAnimationFrame(loop);})();
+const phone=matchMedia('(max-width:760px)');
+/* في الموبايل: الدايرة في النص، والأيقونة بتطلع فيها تدريجي وهي معدية */
+const wheel=()=>{const d=n.querySelector('.ind'),pills=n.querySelectorAll('.pill');
+if(!phone.matches){pills.forEach(p=>{p.classList.remove('pick');const i=p.querySelector('.ic');i.style.translate=i.style.scale='';});return;}
+if(!d)return;const box=n.getBoundingClientRect(),mid=box.left+box.width/2;
+d.style.transform=`translateX(${n.scrollLeft+(n.clientWidth-d.offsetWidth)/2}px)`;
+let best=null,bd=1e9;pills.forEach(p=>{const r=p.getBoundingClientRect(),gap=Math.abs(r.left+r.width/2-mid);if(gap<bd){bd=gap;best=p;}
+let f=Math.max(0,1-gap/r.width);f=f*f*(3-2*f);const i=p.querySelector('.ic');i.style.translate=`0 ${(-20*f).toFixed(2)}px`;i.style.scale=(1+.22*f).toFixed(3);});
+pills.forEach(p=>p.classList.toggle('pick',p===best));};
+/* القسم الأقرب لنقطة معينة من نص الشريط */
+const nearest=shift=>{const box=n.getBoundingClientRect(),mid=box.left+box.width/2+shift;let best,bd=1e9;n.querySelectorAll('.pill').forEach(p=>{const r=p.getBoundingClientRect(),g=Math.abs(r.left+r.width/2-mid);if(g<bd){bd=g;best=p;}});return best;};
+const settle=p=>{const box=n.getBoundingClientRect(),r=p.getBoundingClientRect(),off=r.left+r.width/2-(box.left+box.width/2);
+if(p.getAttribute('aria-current')){push(off);}else{on=false;moved=0;p.click();}};
+(function loop(){requestAnimationFrame(wheel);if(on){pos+=(to-pos)*(drag!==null?.55:.14);n.scrollLeft=pos;if(Math.abs(to-pos)<.5){n.scrollLeft=to;on=false;}}requestAnimationFrame(loop);})();
 n.addEventListener('pointermove',e=>{const mouse=e.pointerType==='mouse';
-if(drag!==null){const dx=e.clientX-drag,t=e.timeStamp;drag=e.clientX;moved+=Math.abs(dx);push(-dx*(mouse?1:1.15));vel=vel*.4-dx/Math.max(8,t-stamp)*16*.6;stamp=t;}
+if(drag!==null){const dx=e.clientX-drag,t=e.timeStamp;drag=e.clientX;moved+=Math.abs(dx);push(-dx);vel=vel*.4-dx/Math.max(8,t-stamp)*16*.6;stamp=t;}
 else if(!mouse)return;
 else if(last!==null&&performance.now()>hold)push(-(e.clientX-last)*.6);
 if(mouse){last=e.clientX;near(e.clientX);}});
 n.addEventListener('pointerleave',()=>{last=null;drag=null;near(null);});
 n.addEventListener('pointerdown',e=>{on=false;drag=e.clientX;stamp=e.timeStamp;moved=0;vel=0;});
-const letGo=e=>{if(drag===null)return;drag=null;/* سحبة سريعة بتكمل وتهدى بالراحة */
+const letGo=e=>{if(drag===null)return;drag=null;
+if(phone.matches){if(moved>10){const fast=e.timeStamp-stamp<90?Math.max(-40,Math.min(40,vel))*5:0;/* المسافة الفاضلة + اندفاع السحبة */
+settle(nearest(fast+(on?to-n.scrollLeft:0)));}return;}/* سحبة سريعة بتكمل وتهدى بالراحة */
 if(moved>8&&e.timeStamp-stamp<90)push(Math.max(-40,Math.min(40,vel))*9);};
 addEventListener('pointerup',letGo);addEventListener('pointercancel',letGo);
 n.addEventListener('dragstart',e=>e.preventDefault());
