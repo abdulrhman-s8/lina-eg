@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>التحكم | محلات لينا</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#231f20;color:#fff;font:17px/1.6 Tajawal,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 60px}
+h1,h2{color:#f3d38a;margin:16px 0}
+.warn{border:1px solid #d9b45f;border-radius:12px;padding:12px;background:#3a2a1c}
+label{display:block;margin:16px 0 6px;font-weight:700}
+input,select{width:100%;min-height:52px;padding:0 14px;border-radius:12px;border:1px solid #6a565a;background:#161213;color:#fff;font:inherit}
+input[type=file]{padding:12px}
+#preview{display:none;width:100%;max-height:320px;object-fit:contain;margin-top:12px;border-radius:12px;background:#000}
+button,a.btn{display:block;width:100%;min-height:52px;margin-top:18px;border:0;border-radius:999px;background:#c4121a;color:#fff;font:700 18px/52px Tajawal,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+a.btn{background:none;border:1px solid #d9b45f}
+#msg{min-height:26px;color:#9fe0a8;font-weight:700}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #3a2f32}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.row div{flex:1}
+.row button{width:auto;min-height:44px;line-height:44px;margin:0;padding:0 16px;background:none;border:1px solid #c4121a;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>إضافة منتج جديد</h1>
+<p class="warn">نسخة تجربة: المنتج بيظهر على <b>الجهاز ده بس</b>. الزباين مش بيشوفوه.</p>
+<form id="form">
+<label for="photo">صورة المنتج (صوّر أو اختار)</label>
+<input id="photo" type="file" accept="image/*" required>
+<img id="preview" alt="معاينة الصورة">
+<label for="name">اسم المنتج</label>
+<input id="name" required maxlength="60">
+<label for="price">السعر بالجنيه</label>
+<input id="price" type="number" inputmode="numeric" min="1" required>
+<label for="section">القسم</label>
+<select id="section"></select>
+<label for="sub" id="subl">القسم الفرعي</label>
+<select id="sub"></select>
+<button>ارفع المنتج</button>
+</form>
+<p id="msg" role="status"></p>
+<a class="btn" id="view" href="index.html">شوف المنتج في الموقع</a>
+<h2>المنتجات اللي ضفتها</h2>
+<div id="list"></div>
+</main>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const read=()=>{try{return JSON.parse(localStorage.getItem('lina-added'))||[];}catch(e){return[];}};
+const write=v=>{try{localStorage.setItem('lina-added',JSON.stringify(v));return true;}catch(e){return false;}};
+let img='';
+$('section').innerHTML=S.map(s=>`<option value="${s.id}">${s.ar}</option>`).join('');
+function subs(){const s=S.find(x=>x.id===$('section').value);$('sub').innerHTML=(s.sub||[]).map((u,i)=>`<option value="${i}">${u.ar}</option>`).join('');$('sub').hidden=$('subl').hidden=!s.sub;$('view').href='index.html#'+s.id;}
+$('section').onchange=subs;subs();
+/* تصغير الصورة قبل الحفظ */
+$('photo').onchange=async()=>{img='';$('preview').style.display='none';const f=$('photo').files[0];if(!f)return;
+try{const i=new Image();i.src=URL.createObjectURL(f);await i.decode();const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(i.src);$('preview').src=img;$('preview').style.display='block';$('msg').textContent='';}
+catch(e){$('msg').textContent='الصورة دي ما فتحتش، جرّب صورة تانية.';}};
+function list(){const l=read(),box=$('list');box.textContent=l.length?'':'لسه ما ضفتش حاجة.';
+l.forEach(p=>{const r=document.createElement('div');r.className='row';r.innerHTML='<img alt=""><div><b></b><br><span></span></div><button type="button">امسح</button>';r.querySelector('img').src=p.img;r.querySelector('b').textContent=p.name;r.querySelector('span').textContent=p.price+' ج.م · '+((S.find(s=>s.id===p.section)||{}).ar||'');r.querySelector('button').onclick=()=>{write(read().filter(x=>x.id!==p.id));list();};box.appendChild(r);});}
+$('form').onsubmit=e=>{e.preventDefault();if(!img){$('msg').textContent='اختار صورة الأول.';return;}
+const ok=write([...read(),{id:'t'+Date.now(),img,name:$('name').value.trim(),price:+$('price').value,section:$('section').value,sub:+$('sub').value||0}]);
+if(!ok){$('msg').textContent='ما اتحفظش: مساحة التجربة على الجهاز اتملت. امسح منتج وجرّب تاني.';return;}
+$('msg').textContent='اتضاف ✓';['photo','name','price'].forEach(i=>$(i).value='');img='';$('preview').style.display='none';list();};
+list();
+</script>
+</body>
+</html>
