@@ -30,9 +30,9 @@ nav{position:relative;scrollbar-width:none;display:flex;gap:4px;overflow-x:auto;
 nav .pill{flex:none;position:relative;z-index:1;border-color:transparent;color:var(--mute)}
 nav .pill[aria-current=page]{color:#fff}
 .ind{position:absolute;top:24px;left:0;width:0;height:44px;border-radius:7px;background:var(--wine);box-shadow:0 8px 20px rgba(194,59,67,.32);will-change:transform;transition:transform .42s cubic-bezier(.65,0,.35,1),width .42s cubic-bezier(.65,0,.35,1)}
-main{border-top:1px solid var(--line);transform-origin:50% 300px;transition:opacity .4s var(--ease),filter .4s var(--ease),transform .45s var(--ease)}
-main.leave{opacity:0;filter:blur(10px);transform:scale(.985);transition-duration:.18s}
-main.enter{transition:none;opacity:0;filter:blur(14px);transform:scale(1.025)}
+main{border-top:1px solid var(--line);transform-origin:50% 300px;transition:opacity .45s var(--ease),transform .6s cubic-bezier(.16,1,.3,1)}
+main.leave{opacity:0;transform:translateY(-12px);transition-duration:.14s}
+main.enter{transition:none;opacity:0;transform:translateY(30px)}
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .hero>div{flex:1 1 360px;text-align:center}
 .hero h1 svg{width:100%;max-width:400px}
@@ -337,6 +337,24 @@ nav .pill{flex:0 0 calc((100vw - 32px)/4.6);font-size:10.5px;transform:none}
 .ind::after{width:96px;height:11px;background:radial-gradient(circle at 0 14px,#0000 13.5px,var(--bg) 14px) left top/18px 11px no-repeat,radial-gradient(circle at 100% 14px,#0000 13.5px,var(--bg) 14px) right top/18px 11px no-repeat}
 nav .pill[aria-current=page] .ic{scale:1.22}
 }
+/* انتقال الأقسام: ستارة ناعمة فيها أيقونة القسم جوه حلقة دهبي */
+#veil{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--bg),var(--wine) 16%),var(--bg) 62%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .34s ease,visibility 0s .34s}
+#veil.on{opacity:1;visibility:visible;transition:opacity .2s ease}
+#veil .seal{position:relative;display:grid;place-items:center;width:112px;height:112px}
+#veil .seal>svg:first-child{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+#veil .seal circle{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:1 1;stroke-dashoffset:1}
+#veil .seal .ic{width:46px;height:46px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+#veil .seal .ic *{fill:none}
+#veil b{font-weight:400;font-size:24px;color:var(--ink)}
+#veil i{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#veil.on .seal circle{animation:ring .55s cubic-bezier(.45,0,.2,1) forwards}
+#veil.on .seal .ic,#veil.on b{animation:lift .45s var(--ease) backwards}
+#veil.on b{animation-delay:.07s}
+#veil.on i{animation:widen .5s .08s var(--ease) backwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+@keyframes lift{from{opacity:0;translate:0 14px}}
+@keyframes widen{from{opacity:0;scale:0 1}}
+@media(prefers-reduced-motion:reduce){#veil{display:none}}
 .swapwrap{display:flex;flex-direction:column;gap:8px}
 .swapcover{display:block;margin:12px auto 0}
 #social{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}
@@ -599,17 +617,24 @@ return b&&b.decode().catch(()=>{});
 v.finished.finally(()=>document.querySelectorAll('main .card img').forEach(i=>i.style.viewTransitionName=''));
 }
 function turn(draw,from){
-if(from!==false&&document.startViewTransition&&!calm)return morph(draw,from);
-const next=location.hash.slice(1),m=$('main'),d=(order(next)>=order(shown)?1:-1)*(lang==='ar'?1:-1)*70;
-shown=next;drawNav(route()?route().id:'');
-m.style.setProperty('--to',d+'px');m.style.setProperty('--from',-d+'px');
-m.classList.add('leave');clearTimeout(timer);
-timer=setTimeout(()=>{m.classList.add('enter');m.classList.remove('leave');draw();void m.offsetWidth;m.classList.remove('enter');},calm?0:190);
+const next=location.hash.slice(1),m=$('main');shown=next;drawNav(route()?route().id:'');
+clearTimeout(timer);let v=$('veil');
+if(calm){if(v)v.classList.remove('on');draw();return;}
+const swap=()=>{m.classList.add('enter');m.classList.remove('leave');draw();void m.offsetWidth;};
+const arrive=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{m.classList.remove('enter');if(v)v.classList.remove('on');}));
+/* وانت ماشي بالدايرة: تبديل سريع من غير ستارة */
+if(holding){if(v)v.classList.remove('on');m.classList.add('leave');timer=setTimeout(()=>{swap();arrive();},140);return;}
+if(!v){v=document.createElement('div');v.id='veil';v.setAttribute('aria-hidden','true');document.body.appendChild(v);}
+const r=route(),id=r?r.id:'',name=!id?T[lang].home:id==='branches'?T[lang].br:r[lang];
+v.innerHTML=`<span class="seal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg>${icon(id)}</span><b>${name}</b><i></i>`;
+v.classList.remove('on');void v.offsetWidth;v.classList.add('on');
+/* الصفحة الجديدة بتتجهز ورا الستارة */
+timer=setTimeout(()=>{swap();timer=setTimeout(arrive,240);},230);
 }
 function go(id,from){
 if(location.hash.slice(1)===id)return;
 history.pushState(null,'',id?'#'+id:location.pathname);
-turn(()=>{render();if(from===false||!document.startViewTransition||calm)window.scrollTo({top:0,behavior:'instant'});},from);
+turn(()=>{render();window.scrollTo({top:0,behavior:'instant'});},from);
 }
 let theming=false;
 function switchTheme(){
@@ -692,6 +717,8 @@ if(b){mag=b;b.classList.add('mag');const r=b.getBoundingClientRect();b.style.tra
 }
 document.documentElement.addEventListener('mouseleave',()=>document.querySelectorAll('.mag,.hero h1,.hero .arch').forEach(e=>e.style.translate=''));
 addEventListener('popstate',()=>turn(()=>render()));
+addEventListener('load',()=>{const list=[...new Set(S.flatMap(d=>[d,...(d.sub||[])].flatMap(x=>[...(x.items||[]).flatMap(p=>[p.img,CUTS[p.img]&&CUTS[p.img][1]?'img/cut/'+p.img.split('/').pop().replace('.jpg','.webp'):null]),...(x.img||[]),x.cover])))].filter(u=>typeof u==='string'&&u);
+const next=()=>{const u=list.shift();if(!u)return;const i=new Image();i.src=u;(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(next,30));};setTimeout(()=>{next();next();next();},900);});
 addEventListener('resize',()=>drawNav(route()?route().id:''));
 document.fonts.ready.then(()=>drawNav(route()?route().id:''));
 render();
