@@ -2,16 +2,18 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('lina-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محلات لينا للهدايا | Lena Stores</title>
 <meta name="description" content="محلات لينا: ساعات، برفانات، بوكسات هدايا، شنط، نضارات، إكسسوارات وأكتر.">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f8f4ee;--card:#fffdf9;--ink:#2b2422;--mute:#7d706a;--wine:#7c1f2c;--gold:#b8975a;--line:#e8dfd1;--ease:cubic-bezier(.22,.7,.2,1)}
+:root{--bg:#131011;--card:#1c1718;--soft:#191415;--field:#251e20;--ink:#f4ede3;--mute:#a99c95;--wine:#8f2433;--accent:#d9bb7f;--logo:#d0424f;--gold:#b8975a;--line:#352c2e;--shadow:rgba(0,0,0,.55);--ease:cubic-bezier(.22,.7,.2,1);color-scheme:dark}
+:root[data-theme=light]{--bg:#f8f4ee;--card:#fffdf9;--soft:#f0e9de;--field:#fff;--ink:#2b2422;--mute:#7d706a;--wine:#7c1f2c;--accent:#7c1f2c;--logo:#7c1f2c;--line:#e8dfd1;--shadow:rgba(90,62,40,.16);color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif;line-height:1.7;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif;line-height:1.7;overflow-x:clip;transition:background-color .45s,color .45s}
 h1,h2{font-family:'El Messiri',sans-serif;font-weight:600;margin:0}
 h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:28px;text-align:center}
 h2::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:10px auto 0}
@@ -20,15 +22,15 @@ button,input,select{font-family:inherit}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font:24px 'El Messiri',sans-serif;background:none;border:0;color:var(--ink);cursor:pointer}
 .brand svg{width:100px}
-svg path{fill:var(--wine)}
-.en{font:44px 'Great Vibes',cursive;color:var(--wine)}
+svg path{fill:var(--logo)}
+.en{font:44px 'Great Vibes',cursive;color:var(--logo)}
 .pill{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background .6s,color .6s,border-color .6s}
 .pill:hover{border-color:var(--gold)}
 nav{position:relative;scrollbar-width:none;display:flex;gap:4px;overflow-x:auto;padding:8px 20px 12px;max-width:1160px;margin:0 auto;view-transition-name:nav}
 nav .pill{flex:none;position:relative;z-index:1;border-color:transparent;color:var(--mute)}
 nav .pill[aria-current=page]{color:#fff}
-.ind{position:absolute;top:8px;left:0;width:0;height:44px;border-radius:999px;background:var(--wine);box-shadow:0 8px 20px rgba(124,31,44,.22);transition:left 1.1s cubic-bezier(.65,0,.2,1),width 1.1s cubic-bezier(.65,0,.2,1)}
-main{border-top:1px solid var(--line);transition:opacity .6s ease,transform .7s var(--ease)}
+.ind{position:absolute;top:8px;left:0;width:0;height:44px;border-radius:999px;background:var(--wine);box-shadow:0 8px 20px rgba(124,31,44,.22);transition:left .65s cubic-bezier(.65,0,.2,1),width .65s cubic-bezier(.65,0,.2,1)}
+main{border-top:1px solid var(--line);transition:opacity .35s ease,transform .4s var(--ease)}
 main.leave{opacity:0;transform:translateX(var(--to,0px))}
 main.enter{transition:none;opacity:0;transform:translateX(var(--from,0px))}
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
@@ -40,7 +42,7 @@ main.enter{transition:none;opacity:0;transform:translateX(var(--from,0px))}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px}
 .grid.shelf{margin-top:26px}
 .card{position:relative;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s var(--ease),box-shadow .9s,border-color .9s}
-.card:hover{border-color:var(--gold);box-shadow:0 22px 44px rgba(90,62,40,.14)}
+.card:hover{border-color:var(--gold);box-shadow:0 22px 44px var(--shadow)}
 .card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 1.8s var(--ease)}
 .card:hover img{transform:translate(var(--px,0px),var(--py,0px)) scale(1.1);transition-duration:.9s}
 .card strong{display:block;padding:16px 8px;font:600 19px 'El Messiri',sans-serif}
@@ -48,12 +50,12 @@ main.enter{transition:none;opacity:0;transform:translateX(var(--from,0px))}
 .shot{padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
 .product img{aspect-ratio:4/5}
 .product strong{padding:14px 8px 0;font-size:17px}
-.price{color:var(--wine);font-size:19px;font-weight:700}
+.price{color:var(--accent);font-size:19px;font-weight:700}
 .price small{display:block;font-size:12px;color:var(--mute);font-weight:400}
 .add{margin:14px;margin-top:auto}
 .add:hover,.send:hover{background:var(--wine);border-color:var(--wine);color:#fff}
 .sub{margin:48px 0 22px}
-.gift{background:#f0e9de;text-align:center}
+.gift{background:var(--soft);text-align:center}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:34px}
 .chip{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;transition:background .6s,color .6s,border-color .6s,transform .6s var(--ease)}
 .chip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -68,23 +70,23 @@ main.enter{transition:none;opacity:0;transform:translateX(var(--from,0px))}
 @keyframes rise{from{opacity:0;translate:0 30px}}
 .branches{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .branch{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 12px;text-align:center}
-.branch strong{display:block;font:600 20px 'El Messiri',sans-serif;color:var(--wine)}
+.branch strong{display:block;font:600 20px 'El Messiri',sans-serif;color:var(--accent)}
 .branch span{display:block;font-size:14px;color:var(--mute)}
 .reveal{opacity:0;translate:0 30px}
 .reveal.in{opacity:1;translate:0 0}
-.card.reveal{transition:opacity 1.1s ease,translate 1.2s var(--ease),transform .9s var(--ease),box-shadow .9s}
-h2.reveal{transition:opacity 1.1s ease,translate 1.2s var(--ease)}
+.card.reveal{transition:opacity .6s ease,translate .7s var(--ease),transform .9s var(--ease),box-shadow .9s}
+h2.reveal{transition:opacity .6s ease,translate .7s var(--ease)}
 .mag{transition:translate 1s cubic-bezier(.34,1.3,.64,1),background .6s,color .6s,border-color .6s,transform .6s}
 .banner{height:clamp(180px,34vw,340px);margin-top:22px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .banner img{width:100%;height:100%;object-fit:cover}
-.title{font-size:clamp(36px,5.5vw,52px);margin:22px 0;text-align:center;animation:title 1.1s .35s var(--ease) backwards}
+.title{font-size:clamp(36px,5.5vw,52px);margin:22px 0;text-align:center;animation:title .6s .2s var(--ease) backwards}
 @keyframes title{from{opacity:0;translate:0 30px}}
-::view-transition-group(hero){animation-duration:1.1s;animation-timing-function:cubic-bezier(.7,0,.2,1);border-radius:10px;overflow:hidden;box-shadow:0 30px 70px rgba(90,62,40,.25);z-index:2}
-::view-transition-old(hero),::view-transition-new(hero){width:100%;height:100%;object-fit:cover;animation-duration:1.1s}
-::view-transition-old(root){animation:out .55s ease both}
-::view-transition-new(root){animation:in 1.1s .15s var(--ease) both}
-@keyframes out{to{opacity:0}}
-@keyframes in{from{opacity:0;translate:0 22px}}
+::view-transition-group(hero){animation-duration:.65s;animation-timing-function:cubic-bezier(.6,0,.15,1);border-radius:10px;overflow:hidden;box-shadow:0 30px 70px var(--shadow);z-index:2}
+::view-transition-old(hero),::view-transition-new(hero){width:100%;height:100%;object-fit:cover;animation-duration:.65s}
+::view-transition-old(root){animation:out .3s ease both}
+::view-transition-new(root){animation:in .6s .1s var(--ease) both}
+@keyframes out{to{opacity:0;filter:blur(8px);scale:.985}}
+@keyframes in{from{opacity:0;filter:blur(12px);scale:1.018}}
 ::view-transition-old(nav){display:none}
 ::view-transition-new(nav){animation:none}
 footer{text-align:center;padding:52px 20px;border-top:1px solid var(--line);color:var(--mute)}
@@ -93,7 +95,7 @@ footer .link{display:block;margin:18px auto 0;background:none;border:0;color:var
 dialog{padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-width:94vw;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s var(--ease),display .6s allow-discrete,overlay .6s allow-discrete}
 dialog[open]{opacity:1;transform:none}
 @starting-style{dialog[open]{opacity:0;transform:translateY(24px)}}
-dialog::backdrop{background:rgba(43,36,34,.6)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
 #zoom img{display:block;max-width:94vw;max-height:88vh}
 #cart,#edit{width:min(460px,94vw);max-height:90vh;padding:22px}
 .chead{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -101,7 +103,7 @@ dialog::backdrop{background:rgba(43,36,34,.6)}
 .line{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 #cart img{width:64px;height:64px;object-fit:cover;border-radius:8px}
 .line>div:nth-child(2){flex:1}
-.line span{display:block;color:var(--wine)}
+.line span{display:block;color:var(--accent)}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 .total{font-size:22px;font-weight:700}
@@ -109,24 +111,24 @@ dialog::backdrop{background:rgba(43,36,34,.6)}
 .send{display:flex;align-items:center;justify-content:center;text-decoration:none}
 /* وضع صاحب المحل */
 #ownerbar{max-width:1120px;margin:8px auto;padding:10px 16px;border:1px dashed var(--gold);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px}
-.addcard{min-height:220px;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;font:600 20px 'El Messiri',sans-serif;color:var(--wine);transform:none}
+.addcard{min-height:220px;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;font:600 20px 'El Messiri',sans-serif;color:var(--accent);transform:none}
 .tools{display:flex;gap:8px;margin:12px;margin-top:auto}
 .tools button{flex:1;padding:0 6px}
 .off{opacity:.45}
 #edit label{display:block;margin:14px 0 4px;font-weight:700}
-#edit input{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
+#edit input{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font-size:16px}
 #edit .primary{width:100%;margin-top:18px;background:var(--wine);color:#fff;border-color:var(--wine)}
 #edit .preview{display:block;max-width:100%;max-height:220px;margin:12px auto 0;border-radius:8px}
-#emsg{min-height:24px;font-weight:700;color:var(--wine)}
-#edit a{color:var(--wine)}
-@media(max-width:560px){header.wrap{gap:8px;padding-inline:12px}.brand{font-size:19px;padding:0;gap:6px}.brand svg{width:74px}.brand .en{font-size:32px}header .pill{padding:0 12px;font-size:14px;white-space:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product strong{font-size:15px}.add,.tools{margin:10px;margin-top:auto}.add{padding:0 8px}.tools{flex-direction:column}}
+#emsg{min-height:24px;font-weight:700;color:var(--accent)}
+#edit a{color:var(--accent)}
+@media(max-width:560px){header.wrap{gap:8px;padding-inline:12px}.brand{font-size:19px;padding:0;gap:6px}.brand svg{width:74px}.brand .en{font-size:32px}#theme{width:44px;padding:0}header .pill{padding:0 10px;font-size:14px;white-space:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product strong{font-size:15px}.add,.tools{margin:10px;margin-top:auto}.add{padding:0 8px}.tools{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="wrap" style="padding-bottom:8px">
 <button class="brand" id="brand"></button>
-<div style="display:flex;gap:8px"><button class="pill" id="cartbtn"></button><button class="pill" id="lang"></button></div>
+<div style="display:flex;gap:8px"><button class="pill" id="theme"></button><button class="pill" id="cartbtn"></button><button class="pill" id="lang"></button></div>
 </header>
 <nav id="nav"></nav>
 <div id="ownerbar" hidden></div>
@@ -216,7 +218,7 @@ reveal();
 }
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target);}}),{threshold:.08});
-function reveal(){$('main').querySelectorAll('.card,h2').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%5)*.07+'s';seen.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='',{once:true});});}
+function reveal(){$('main').querySelectorAll('.card,h2').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%5)*.04+'s';seen.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='',{once:true});});}
 let timer,shown=location.hash.slice(1);
 const order=id=>['',...S.map(s=>s.id),'branches'].indexOf(id);
 let homeY=0;
@@ -243,14 +245,16 @@ const next=location.hash.slice(1),m=$('main'),d=(order(next)>=order(shown)?1:-1)
 shown=next;drawNav(route()?route().id:'');
 m.style.setProperty('--to',d+'px');m.style.setProperty('--from',-d+'px');
 m.classList.add('leave');clearTimeout(timer);
-timer=setTimeout(()=>{m.classList.add('enter');m.classList.remove('leave');draw();void m.offsetWidth;m.classList.remove('enter');},calm?0:520);
+timer=setTimeout(()=>{m.classList.add('enter');m.classList.remove('leave');draw();void m.offsetWidth;m.classList.remove('enter');},calm?0:300);
 }
 function go(id,from){
 if(location.hash.slice(1)===id)return;
 history.pushState(null,'',id?'#'+id:location.pathname);
 turn(()=>{render();if(!document.startViewTransition||calm)window.scrollTo({top:0,behavior:'instant'});},from);
 }
+function themeDraw(){const light=document.documentElement.dataset.theme==='light',b=$('theme');b.textContent=light?'☾':'☀';b.setAttribute('aria-label',light?(lang==='ar'?'الوضع الغامق':'Dark mode'):(lang==='ar'?'الوضع الفاتح':'Light mode'));}
 function ownerDraw(){
+themeDraw();
 $('ownerbtn').textContent=owner?'خروج من وضع صاحب المحل':'دخول صاحب المحل';
 const b=$('ownerbar');b.hidden=!owner;
 b.innerHTML=`<span>${key?'<b>وضع صاحب المحل:</b> التعديلات بتظهر للزباين.':'<b>وضع التجربة:</b> التعديلات على الجهاز ده بس.'} ادخل أي قسم للإضافة والتعديل.</span><button class="pill" data-link>${key?'فك الربط':'ربط بالموقع'}</button>`;
@@ -280,6 +284,7 @@ if(o){const p=all[o.dataset.off];o.disabled=true;
 return false;
 }
 document.addEventListener('click',e=>{
+if(e.target.closest('#theme')){const r=document.documentElement,light=r.dataset.theme!=='light';if(light)r.dataset.theme='light';else delete r.dataset.theme;try{localStorage.setItem('lina-theme',light?'light':'dark');}catch(x){}themeDraw();return;}
 if(ownerClick(e))return;
 const add=e.target.closest('[data-add]'),q=e.target.closest('[data-q]');
 if(add){const i=add.dataset.add;cart[i]=(cart[i]||0)+1;cartDraw();add.textContent=T[lang].added;setTimeout(()=>add.textContent=T[lang].add,1400);return;}
