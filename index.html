@@ -334,6 +334,8 @@ nav.holding .ind{--sy:1.08;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.7),ins
 .ind.squish{animation:squish .6s var(--ease)}
 @keyframes squish{35%{scale:1.22 .9}70%{scale:.96 1.05}}
 :root[data-theme=light] nav .ic{filter:none}
+/* رسمة القسم بأحمر اللوجو، والكلمة تفضل بيضا */
+nav .pill .ic,nav .pill[aria-current=page] .ic{stroke:#f22a31;stroke-width:1.6}
 @media(min-width:761px){nav .pill{flex:1 1 0;font-size:11.5px}}
 @media(max-width:760px){nav .pill{flex:0 0 calc((100vw - 34px)/4.6);font-size:10.5px}}
 /* انتقال الأقسام: ستارة ناعمة فيها أيقونة القسم جوه حلقة دهبي */
