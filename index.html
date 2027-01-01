@@ -365,7 +365,14 @@ nav .pill[aria-current=page] .icw{scale:1.14;translate:none}
 :root[data-theme=light] .fic{color:#3a302e}
 :root[data-theme=light] nav .pill[aria-current=page] .fic{color:#a80f17}
 @media(min-width:761px){nav .pill{flex:1 1 0;font-size:11.5px}}
-@media(max-width:760px){nav .pill{flex:0 0 calc((100vw - 34px)/4.6);font-size:10.5px}}
+@media(max-width:760px){
+nav{border-radius:30px;padding:5px}
+nav .pill{flex:0 0 calc((100vw - 32px)/4.4);height:66px;padding:0 7px;gap:3px;font-size:9.5px;line-height:1.35;border-radius:24px}
+nav .pill[aria-current=page],nav .pill[aria-current=page]:hover{scale:1}
+nav .pill>span:last-child{display:block;width:100%;text-wrap:balance}
+nav .icw{width:23px;height:23px}
+.ind{top:5px;height:66px;border-radius:24px}
+}
 /* انتقال الأقسام: ستارة ناعمة فيها أيقونة القسم جوه حلقة دهبي */
 #veil{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--bg),var(--wine) 16%),var(--bg) 62%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .34s ease,visibility 0s .34s}
 #veil.on{opacity:1;visibility:visible;transition:opacity .2s ease}
@@ -550,6 +557,9 @@ accessories:{f:'M16 20.500l-4.500 4.500 4.500 5.500 4.500-5.500z',l:'M6 4c0 12 5
 mugs:{f:'M6 12h16v11a5 5 0 01-5 5h-6a5 5 0 01-5-5z',l:'M22 15h2a4 4 0 010 8h-2M11 8c-2-2 2-3 0-5M17 8c-2-2 2-3 0-5'},
 antiques:{f:'M13 4.500h6V9c9 5 6 15 1 19h-8c-5-4-8-14 1-19z',l:'M11 4h10M11 29h10',c:'M8 17h16'},
 branches:{f:'M16 29S6 19 6 12a10 10 0 0120 0c0 7-10 17-10 17z',c:'M16 9a3 3 0 110 6 3 3 0 010-6z'}};
+/* لو اسم أطول من الإطار (حسب خط الجهاز) يصغر لحد ما يدخل جواه */
+const fitNav=()=>document.querySelectorAll('nav .pill>span:last-child').forEach(t=>{t.style.fontSize='';if(!matchMedia('(max-width:760px)').matches)return;
+let f=parseFloat(getComputedStyle(t).fontSize);while(f>7.5&&(t.scrollWidth>t.clientWidth||t.getBoundingClientRect().bottom>t.parentNode.getBoundingClientRect().bottom-3)){f-=.5;t.style.fontSize=f+'px';}});
 const navIcon=id=>{const g=FILLED[id]||FILLED.gifts,m='cut-'+(id||'home');
 return `<span class="icw">${icon(id)}<svg class="fic" viewBox="0 0 32 32" aria-hidden="true"><mask id="${m}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="40" height="40"><rect x="-4" y="-4" width="40" height="40" fill="#fff"/>${g.c?`<path d="${g.c}" style="fill:none;stroke:#000;stroke-width:1.9"/>`:''}</mask><g mask="url(#${m})"><path d="${g.f}"/></g>${g.l?`<path class="ln" d="${g.l}"/>`:''}</svg></span>`;};
 const icon=id=>`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${(ICONS[id]||ICONS.gifts).replace(/<(path|circle)/g,'<$1 pathLength="1"')}</svg>`;
@@ -568,6 +578,7 @@ const n=$('nav');
 if(navLang!==lang){navLang=lang;n.innerHTML='<span class="ind" aria-hidden="true"></span>'+[{id:'',ar:T.ar.home,en:T.en.home},...S,{id:'branches',ar:T.ar.br,en:T.en.br}].map(x=>`<button class="pill" data-go="${x.id}">${navIcon(x.id)}<span>${x[lang]}</span></button>`).join('');}
 let on;n.querySelectorAll('.pill').forEach(b=>{if(b.dataset.go===id){on=b;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');});
 if(holding)return;/* الدايرة في إيد الزبون */
+if(n.dataset.fit!==lang){n.dataset.fit=lang;fitNav();}
 const spot=[lang,id,on.offsetLeft,on.offsetWidth,n.clientWidth].join();if(spot===navSpot)return;navSpot=spot;
 const d=n.querySelector('.ind');d.classList.remove('squish');void d.offsetWidth;d.classList.add('squish');d.style.transform=`translateX(${on.offsetLeft}px)`;d.style.width=on.offsetWidth+'px';
 /* نتأكد إن الدايرة لسه فوق القسم بعد ما الصفحة تستقر */
@@ -802,8 +813,9 @@ document.documentElement.addEventListener('mouseleave',()=>document.querySelecto
 addEventListener('popstate',()=>turn(()=>render()));
 addEventListener('load',()=>{const list=[...new Set(S.flatMap(d=>[d,...(d.sub||[])].flatMap(x=>[...(x.items||[]).flatMap(p=>[p.img,CUTS[p.img]&&CUTS[p.img][1]?'img/cut/'+p.img.split('/').pop().replace('.jpg','.webp'):null]),...(x.img||[]),x.cover])))].filter(u=>typeof u==='string'&&u);
 const next=()=>{const u=list.shift();if(!u)return;const i=new Image();i.src=u;(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(next,30));};setTimeout(()=>{next();next();next();},900);});
-addEventListener('resize',()=>drawNav(route()?route().id:''));
-document.fonts.ready.then(()=>drawNav(route()?route().id:''));
+addEventListener('resize',()=>{fitNav();drawNav(route()?route().id:'');});
+document.fonts.ready.then(()=>{fitNav();drawNav(route()?route().id:'');});
+document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitNav);
 render();
 </script>
 </body>
