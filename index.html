@@ -307,37 +307,35 @@ nav{gap:2px;padding:6px 10px 8px}nav .pill{min-width:60px;height:56px;padding:0 
 .turnbar b{font-weight:500;font-size:14px}
 .turnbar em{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:20px;animation:nudge 1.4s ease-in-out infinite}
 [dir=ltr] .turnbar em{--nx:5px}
-/* شريط الأقسام: ثابت تحت، والقسم الحالي بيطلع في دايرة */
-:root{--bar:#f7f1e8;--barink:#6f6468;--barhi:#1d1416}
-:root[data-theme=light]{--bar:#2a1d1f;--barink:#cdbdb6;--barhi:#fff6ea}
-body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-nav{--T:40px;position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:1180px;margin:0 auto;gap:0;padding:var(--T) 16px env(safe-area-inset-bottom);overscroll-behavior-x:contain;touch-action:none;
-background:radial-gradient(circle at 100% 100%,var(--bar) 21.5px,#0000 22px) 0 var(--T)/22px 22px no-repeat,radial-gradient(circle at 0 100%,var(--bar) 21.5px,#0000 22px) 100% var(--T)/22px 22px no-repeat,linear-gradient(var(--bar),var(--bar)) 22px var(--T)/calc(100% - 44px) 22px no-repeat,linear-gradient(var(--bar),var(--bar)) 0 calc(var(--T) + 22px)/100% 100% no-repeat}
-nav .pill{pointer-events:auto;flex:0 0 118px;min-width:0;cursor:pointer;height:68px;padding:0 2px 7px;gap:4px;justify-content:flex-end;border:0;border-radius:0;color:var(--barink);font-size:12px;line-height:1.25;white-space:normal;text-align:center;background:none;box-shadow:none;user-select:none;transform:translateY(calc(var(--near,0)*-7px)) scale(calc(1 + var(--near,0)*.1));transition:transform .25s var(--ease),color .3s}
-nav .pill:hover{color:var(--barhi)}
-nav .pill.mag{translate:none}
-nav .pill[aria-current=page]{cursor:grab}
+/* شريط الأقسام: كبسولة زجاج شفاف، والقسم الحالي تحت عدسة زجاج محمّرة */
+:root{--glass:rgba(70,38,42,.30);--gink:#f3ebe0;--gedge:rgba(255,255,255,.24);--lens:rgba(237,28,36,.30)}
+:root[data-theme=light]{--glass:rgba(255,255,255,.34);--gink:#3a302e;--gedge:rgba(255,255,255,.8);--lens:rgba(237,28,36,.13)}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+nav{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;max-width:1160px;margin:0 auto;gap:0;padding:6px;overscroll-behavior-x:contain;touch-action:none;
+border-radius:999px;border:1px solid var(--gedge);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 45%,rgba(255,255,255,.05)),var(--glass);
+-webkit-backdrop-filter:blur(13px) saturate(175%);backdrop-filter:blur(13px) saturate(175%);
+box-shadow:inset 0 1.5px 1px rgba(255,255,255,.35),inset 0 -1.5px 1px rgba(255,255,255,.14),inset 0 0 18px rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.32)}
+nav .pill{pointer-events:auto;flex:0 0 118px;min-width:0;cursor:pointer;height:60px;padding:0 2px;gap:3px;justify-content:center;border:0;border-radius:999px;color:var(--gink);font-size:12px;line-height:1.25;white-space:normal;text-align:center;background:none;box-shadow:none;user-select:none;transform:none;transition:scale .45s cubic-bezier(.34,1.5,.5,1),color .3s;text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 10px rgba(0,0,0,.4)}
+:root[data-theme=light] nav .pill{text-shadow:none}
+nav .pill:hover{color:var(--gink)}
+nav .pill[aria-current=page],nav .pill[aria-current=page]:hover{color:#fff;font-weight:500;scale:1.07;cursor:grab}
+:root[data-theme=light] nav .pill[aria-current=page],:root[data-theme=light] nav .pill[aria-current=page]:hover{color:#a80f17}
 nav.holding,nav.holding .pill{cursor:grabbing}
-nav.holding .ind::before{scale:1.08}
-nav.holding .ic{transition:stroke .2s!important}
-.ind::before{transition:scale .25s var(--ease)}
-nav .pill[aria-current=page],nav .pill[aria-current=page]:hover{color:var(--barhi);font-weight:500;transform:none}
-nav .ic{flex:none;width:23px;height:23px;margin-bottom:auto;margin-top:13px;stroke:var(--barink);transition:translate .42s cubic-bezier(.65,0,.35,1),scale .42s var(--ease),stroke .3s}
-nav .pill:hover .ic{translate:0 -3px}
-nav .pill[aria-current=page] .ic{translate:0 -20px;scale:1.18;stroke:var(--wine)}
-:root[data-theme=light] nav .pill[aria-current=page] .ic{stroke:#f0d18f}
-/* الدايرة: D قطرها من جوه، B الفراغ حواليها، والأكتاف ملمومة عليها */
-.ind{--D:50px;--B:6px;top:0;height:calc(var(--T) + 68px);background:none;box-shadow:none;border-radius:0;pointer-events:none}
-.ind::before{content:"";position:absolute;z-index:1;left:50%;top:calc(var(--T) - var(--D)/2 - var(--B));width:var(--D);height:var(--D);translate:-50% 0;border:var(--B) solid var(--bg);border-radius:50%;background:radial-gradient(circle,#0000 18.5px,var(--gold) 19px 20px,#0000 20.5px),var(--bar)}
-.ind::after{content:"";position:absolute;left:50%;top:var(--T);width:83px;height:9px;translate:-50% 0;background:radial-gradient(circle at 0 12px,#0000 11.5px,var(--bg) 12px) left top/16px 9px no-repeat,radial-gradient(circle at 100% 12px,#0000 11.5px,var(--bg) 12px) right top/16px 9px no-repeat}
-@media(min-width:761px){nav .pill{flex:1 1 0;font-size:11.5px;transform:none}}
-@media(max-width:760px){
-nav .pill{flex:0 0 calc((100vw - 32px)/4.6);font-size:10.5px;transform:none}
-.ind{--D:58px;--B:7px}
-.ind::before{background:radial-gradient(circle,#0000 22px,var(--gold) 22.5px 23.5px,#0000 24px),var(--bar)}
-.ind::after{width:96px;height:11px;background:radial-gradient(circle at 0 14px,#0000 13.5px,var(--bg) 14px) left top/18px 11px no-repeat,radial-gradient(circle at 100% 14px,#0000 13.5px,var(--bg) 14px) right top/18px 11px no-repeat}
-nav .pill[aria-current=page] .ic{scale:1.22}
-}
+nav.holding .ic>*{animation:none!important}
+nav .ic{filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));flex:none;width:24px;height:24px;margin:0;stroke:currentColor;stroke-width:1.35;scale:1;translate:none;transition:scale .4s var(--ease)}
+nav .pill:hover .ic{translate:0 -2px}
+nav .pill[aria-current=page] .ic{stroke:currentColor;scale:1.14;translate:none}
+.ind{--sx:1;--sy:1;top:6px;height:60px;z-index:2;pointer-events:none;border-radius:999px;scale:var(--sx) var(--sy);
+background:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),var(--lens);
+border:1px solid rgba(255,255,255,.38);
+box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -2px 3px rgba(255,190,180,.30),inset 7px 0 10px -6px rgba(255,120,110,.55),inset -7px 0 10px -6px rgba(255,214,160,.55),0 6px 16px rgba(160,10,20,.22);
+transition:transform .55s cubic-bezier(.34,1.25,.5,1),width .55s cubic-bezier(.34,1.25,.5,1),scale .35s cubic-bezier(.34,1.6,.5,1),box-shadow .3s}
+nav.holding .ind{--sy:1.08;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.7),inset 0 -2px 4px rgba(150,220,255,.45),inset 9px 0 12px -6px rgba(255,70,90,.8),inset -9px 0 12px -6px rgba(255,205,110,.8),0 8px 22px rgba(160,10,20,.3)}
+.ind.squish{animation:squish .6s var(--ease)}
+@keyframes squish{35%{scale:1.22 .9}70%{scale:.96 1.05}}
+:root[data-theme=light] nav .ic{filter:none}
+@media(min-width:761px){nav .pill{flex:1 1 0;font-size:11.5px}}
+@media(max-width:760px){nav .pill{flex:0 0 calc((100vw - 34px)/4.6);font-size:10.5px}}
 /* انتقال الأقسام: ستارة ناعمة فيها أيقونة القسم جوه حلقة دهبي */
 #veil{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--bg),var(--wine) 16%),var(--bg) 62%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .34s ease,visibility 0s .34s}
 #veil.on{opacity:1;visibility:visible;transition:opacity .2s ease}
@@ -524,7 +522,7 @@ if(navLang!==lang){navLang=lang;n.innerHTML='<span class="ind" aria-hidden="true
 let on;n.querySelectorAll('.pill').forEach(b=>{if(b.dataset.go===id){on=b;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');});
 if(holding)return;/* الدايرة في إيد الزبون */
 const spot=[lang,id,on.offsetLeft,on.offsetWidth,n.clientWidth].join();if(spot===navSpot)return;navSpot=spot;
-const d=n.querySelector('.ind');d.style.transform=`translateX(${on.offsetLeft}px)`;d.style.width=on.offsetWidth+'px';
+const d=n.querySelector('.ind');d.classList.remove('squish');void d.offsetWidth;d.classList.add('squish');d.style.transform=`translateX(${on.offsetLeft}px)`;d.style.width=on.offsetWidth+'px';
 /* نتأكد إن الدايرة لسه فوق القسم بعد ما الصفحة تستقر */
 setTimeout(()=>{const o=n.querySelector('[aria-current=page]');if(o)d.style.transform=`translateX(${o.offsetLeft}px)`;},450);
 const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.width/2-(r.left+r.width/2));
@@ -534,9 +532,9 @@ const $=id=>document.getElementById(id);
 (()=>{const n=$('nav');let s=null,wait=0,pushed=false,down=null,moved=false;
 const ind=()=>n.querySelector('.ind'),cur=()=>n.querySelector('[aria-current=page]');
 const show=id=>{if(location.hash.slice(1)===id)return;history[pushed?'replaceState':'pushState'](null,'',id?'#'+id:location.pathname);pushed=true;turn(()=>{render();window.scrollTo({top:0,behavior:'instant'});},false);};
-const start=x=>{cancelAnimationFrame(gliding);const d=ind(),box=n.getBoundingClientRect(),r=d.getBoundingClientRect();
-s={x,at:cur(),pos:r.left+r.width/2-box.left};holding=true;pushed=false;n.classList.add('holding');d.style.transition='none';};
-const stop=go=>{if(!s)return;const p=s.at;s=null;holding=false;clearTimeout(wait);n.classList.remove('holding');ind().style.transition='';n.querySelectorAll('.ic').forEach(i=>i.style.translate='');
+const start=x=>{cancelAnimationFrame(gliding);const d=ind();d.classList.remove('squish');const box=n.getBoundingClientRect(),r=d.getBoundingClientRect();
+s={x,at:cur(),pos:r.left+r.width/2-box.left};holding=true;pushed=false;n.classList.add('holding');d.style.transition='scale .25s ease-out,box-shadow .3s';};
+const stop=go=>{if(!s)return;const p=s.at;s=null;holding=false;clearTimeout(wait);n.classList.remove('holding');ind().style.transition='';ind().style.removeProperty('--sx');
 if(go&&p){show(p.dataset.go);navSpot='';drawNav(p.dataset.go);}};
 function frame(){requestAnimationFrame(frame);const d=ind();if(!d)return;
 if(!s){const o=cur();if(o){const want=`translateX(${o.offsetLeft}px)`;if(d.style.transform!==want)d.style.transform=want;}return;}
@@ -546,10 +544,11 @@ if(n.scrollWidth>n.clientWidth+1){const v=s.x<box.left+edge?s.x-box.left-edge:s.
 const pills=[...n.querySelectorAll('.pill')],rects=pills.map(p=>p.getBoundingClientRect());
 const lo=Math.min(...rects.map(r=>r.left)),hi=Math.max(...rects.map(r=>r.right));
 const aim=Math.max(lo+w/2,Math.min(hi-w/2,s.x))-box.left;
-s.pos+=(aim-s.pos)*.28;const x=box.left+s.pos;
+d.style.setProperty('--sx',(1.04+Math.min(.22,Math.abs(aim-s.pos)/260)).toFixed(3));/* العدسة بتتمط وهي بتتحرك */
+s.pos+=(aim-s.pos)*.22;const x=box.left+s.pos;
 d.style.transform=`translateX(${s.pos+n.scrollLeft-w/2}px)`;
 let k=0;const mid=i=>rects[i].left+rects[i].width/2;rects.forEach((r,i)=>{if(Math.abs(mid(i)-x)<Math.abs(mid(k)-x))k=i;});
-const p=pills[k];pills.forEach((q,i)=>q.querySelector('.ic').style.translate=q===p?`${(x-mid(i)).toFixed(1)}px -20px`:'');
+const p=pills[k];
 if(p===s.at)return;s.at=p;
 pills.forEach(q=>q===p?q.setAttribute('aria-current','page'):q.removeAttribute('aria-current'));
 clearTimeout(wait);wait=setTimeout(()=>show(p.dataset.go),130);}
