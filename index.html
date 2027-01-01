@@ -316,6 +316,11 @@ background:radial-gradient(circle at 100% 100%,var(--bar) 21.5px,#0000 22px) 0 v
 nav .pill{pointer-events:auto;flex:0 0 118px;min-width:0;cursor:pointer;height:68px;padding:0 2px 7px;gap:4px;justify-content:flex-end;border:0;border-radius:0;color:var(--barink);font-size:12px;line-height:1.25;white-space:normal;text-align:center;background:none;box-shadow:none;user-select:none;transform:translateY(calc(var(--near,0)*-7px)) scale(calc(1 + var(--near,0)*.1));transition:transform .25s var(--ease),color .3s}
 nav .pill:hover{color:var(--barhi)}
 nav .pill.mag{translate:none}
+nav .pill[aria-current=page]{cursor:grab}
+nav.holding,nav.holding .pill{cursor:grabbing}
+nav.holding .ind::before{scale:1.08}
+nav.holding .ic{transition:stroke .2s!important}
+.ind::before{transition:scale .25s var(--ease)}
 nav .pill[aria-current=page],nav .pill[aria-current=page]:hover{color:var(--barhi);font-weight:500;transform:none}
 nav .ic{flex:none;width:23px;height:23px;margin-bottom:auto;margin-top:13px;stroke:var(--barink);transition:translate .42s cubic-bezier(.65,0,.35,1),scale .42s var(--ease),stroke .3s}
 nav .pill:hover .ic{translate:0 -3px}
@@ -326,18 +331,11 @@ nav .pill[aria-current=page] .ic{translate:0 -20px;scale:1.18;stroke:var(--wine)
 .ind::before{content:"";position:absolute;z-index:1;left:50%;top:calc(var(--T) - var(--D)/2 - var(--B));width:var(--D);height:var(--D);translate:-50% 0;border:var(--B) solid var(--bg);border-radius:50%;background:radial-gradient(circle,#0000 18.5px,var(--gold) 19px 20px,#0000 20.5px),var(--bar)}
 .ind::after{content:"";position:absolute;left:50%;top:var(--T);width:83px;height:9px;translate:-50% 0;background:radial-gradient(circle at 0 12px,#0000 11.5px,var(--bg) 12px) left top/16px 9px no-repeat,radial-gradient(circle at 100% 12px,#0000 11.5px,var(--bg) 12px) right top/16px 9px no-repeat}
 @media(max-width:760px){
-nav{--W:20vw;padding-inline:calc(50vw - var(--W)/2)}
-nav .pill{flex:0 0 var(--W);font-size:10.5px;transform:none}
+nav .pill{flex:0 0 calc((100vw - 32px)/4.6);font-size:10.5px;transform:none}
 .ind{--D:58px;--B:7px}
 .ind::before{background:radial-gradient(circle,#0000 22px,var(--gold) 22.5px 23.5px,#0000 24px),var(--bar)}
 .ind::after{width:96px;height:11px;background:radial-gradient(circle at 0 14px,#0000 13.5px,var(--bg) 14px) left top/18px 11px no-repeat,radial-gradient(circle at 100% 14px,#0000 13.5px,var(--bg) 14px) right top/18px 11px no-repeat}
-/* الدايرة ثابتة في النص، والشريط هو اللي بيتحرك تحتها */
-.ind{transition:none;width:var(--W)!important}
-nav .pill[aria-current=page] .ic{translate:0 0;scale:1;stroke:var(--barink)}
-:root[data-theme=light] nav .pill[aria-current=page] .ic{stroke:var(--barink)}
-nav .pill .ic,nav .pill:hover .ic{transition:stroke .25s}
-nav .pill.pick .ic{stroke:var(--wine)}
-:root[data-theme=light] nav .pill.pick .ic{stroke:#f0d18f}
+nav .pill[aria-current=page] .ic{scale:1.22}
 }
 .swapwrap{display:flex;flex-direction:column;gap:8px}
 .swapcover{display:block;margin:12px auto 0}
@@ -467,7 +465,7 @@ addEventListener('resize',chipGlide);
 /* رسمة ذهبية لكل قسم */
 const ICONS={"": "<path d=\"M4 15L16 5l12 10\"/><path d=\"M7 13v14h18V13\"/><path d=\"M13 27v-7a3 3 0 016 0v7\"/>", "watches": "<circle cx=\"16\" cy=\"16\" r=\"8\"/><path d=\"M12 9l1-6h6l1 6M12 23l1 6h6l1-6M16 12v4l3 2M25 16h2\"/>", "gifts": "<path d=\"M6 14h20v13H6zM4 9h24v5H4zM16 9v18\"/><path d=\"M16 9C13 2 6 4 10 9M16 9c3-7 10-5 6 0\"/>", "ramadan": "<path d=\"M16 2v4M11 11c1-4 9-4 10 0zM11 11l-2 7 3 8h8l3-8-2-7M9 18h14M16 11v15M12 29h8\"/>", "perfumes": "<path d=\"M9 15h14a2 2 0 012 2v9a3 3 0 01-3 3H10a3 3 0 01-3-3v-9a2 2 0 012-2zM13 15v-4h6v4M12 7h8v4h-8zM24 6h3M23 3l2-1M23 9l2 1\"/><circle cx=\"16\" cy=\"22\" r=\"3\"/>", "makeup": "<path d=\"M11 17h10v12H11zM12.500 17v-5h7v5M13.500 12V7l5-4v9\"/>", "bags": "<path d=\"M7 12h18l2 16H5zM11 15V9a5 5 0 0110 0v6\"/>", "leather": "<path d=\"M5 9h20a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2zM5 9l17-4v4M20 15h7v6h-7a3 3 0 010-6z\"/>", "glasses": "<circle cx=\"9\" cy=\"19\" r=\"6\"/><circle cx=\"23\" cy=\"19\" r=\"6\"/><path d=\"M15 18q1-2 2 0M3 18l3-9M29 18l-3-9\"/>", "accessories": "<path d=\"M6 4c0 12 5 17 10 17s10-5 10-17\"/><path d=\"M16 21l-4 4 4 5 4-5z\"/>", "mugs": "<path d=\"M6 12h16v11a5 5 0 01-5 5h-6a5 5 0 01-5-5zM22 15h2a4 4 0 010 8h-2M11 8c-2-2 2-3 0-5M17 8c-2-2 2-3 0-5\"/>", "antiques": "<path d=\"M11 4h10M13 4v5c-9 5-6 15-1 19h8c5-4 8-14-1-19V4M9 17h14M11 29h10\"/>", "branches": "<path d=\"M16 29S6 19 6 12a10 10 0 0120 0c0 7-10 17-10 17z\"/><circle cx=\"16\" cy=\"12\" r=\"3.500\"/>"};
 const icon=id=>`<svg class="ic" viewBox="0 0 32 32" aria-hidden="true">${(ICONS[id]||ICONS.gifts).replace(/<(path|circle)/g,'<$1 pathLength="1"')}</svg>`;
-let navLang='',navSpot='',gliding=0;
+let navLang='',navSpot='',gliding=0,holding=false;
 const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 function glide(n,by){
 cancelAnimationFrame(gliding);
@@ -481,11 +479,11 @@ function drawNav(id){
 const n=$('nav');
 if(navLang!==lang){navLang=lang;n.innerHTML='<span class="ind" aria-hidden="true"></span>'+[{id:'',ar:T.ar.home,en:T.en.home},...S,{id:'branches',ar:T.ar.br,en:T.en.br}].map(x=>`<button class="pill" data-go="${x.id}">${icon(x.id)}<span>${x[lang]}</span></button>`).join('');}
 let on;n.querySelectorAll('.pill').forEach(b=>{if(b.dataset.go===id){on=b;b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');});
+if(holding)return;/* الدايرة في إيد الزبون */
 const spot=[lang,id,on.offsetLeft,on.offsetWidth,n.clientWidth].join();if(spot===navSpot)return;navSpot=spot;
 const d=n.querySelector('.ind');d.style.transform=`translateX(${on.offsetLeft}px)`;d.style.width=on.offsetWidth+'px';
 /* نتأكد إن الدايرة لسه فوق القسم بعد ما الصفحة تستقر */
-setTimeout(()=>{const o=n.querySelector('[aria-current=page]');if(!o)return;d.style.transform=`translateX(${o.offsetLeft}px)`;
-if(matchMedia('(max-width:760px)').matches){const r=o.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollLeft+=r.left+r.width/2-(q.left+q.width/2);}},470);
+setTimeout(()=>{const o=n.querySelector('[aria-current=page]');if(o)d.style.transform=`translateX(${o.offsetLeft}px)`;},450);
 const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.width/2-(r.left+r.width/2));
 }
 const $=id=>document.getElementById(id);
@@ -496,30 +494,40 @@ const max=()=>n.scrollWidth-n.clientWidth;
 const clamp=v=>rtl()?Math.min(0,Math.max(-max(),v)):Math.max(0,Math.min(max(),v));
 const push=d=>{if(max()<=0)return;if(!on){pos=to=n.scrollLeft;on=true;}to=clamp(to+d);};
 const near=x=>n.querySelectorAll('.pill').forEach(p=>{let f=0;if(x!==null){const r=p.getBoundingClientRect();f=Math.max(0,1-Math.abs(x-r.left-r.width/2)/160);}p.style.setProperty('--near',f.toFixed(3));});
-const phone=matchMedia('(max-width:760px)');
-/* في الموبايل: الدايرة في النص، والأيقونة بتطلع فيها تدريجي وهي معدية */
-const wheel=()=>{const d=n.querySelector('.ind'),pills=n.querySelectorAll('.pill');
-if(!phone.matches){pills.forEach(p=>{p.classList.remove('pick');const i=p.querySelector('.ic');i.style.translate=i.style.scale='';});return;}
-if(!d)return;const box=n.getBoundingClientRect(),mid=box.left+box.width/2;
-d.style.transform=`translateX(${n.scrollLeft+(n.clientWidth-d.offsetWidth)/2}px)`;
-let best=null,bd=1e9;pills.forEach(p=>{const r=p.getBoundingClientRect(),gap=Math.abs(r.left+r.width/2-mid);if(gap<bd){bd=gap;best=p;}
-let f=Math.max(0,1-gap/r.width);f=f*f*(3-2*f);const i=p.querySelector('.ic');i.style.translate=`0 ${(-20*f).toFixed(2)}px`;i.style.scale=(1+.22*f).toFixed(3);});
-pills.forEach(p=>p.classList.toggle('pick',p===best));};
-/* القسم الأقرب لنقطة معينة من نص الشريط */
-const nearest=shift=>{const box=n.getBoundingClientRect(),mid=box.left+box.width/2+shift;let best,bd=1e9;n.querySelectorAll('.pill').forEach(p=>{const r=p.getBoundingClientRect(),g=Math.abs(r.left+r.width/2-mid);if(g<bd){bd=g;best=p;}});return best;};
-const settle=p=>{const box=n.getBoundingClientRect(),r=p.getBoundingClientRect(),off=r.left+r.width/2-(box.left+box.width/2);
-if(p.getAttribute('aria-current')){push(off);}else{on=false;moved=0;p.click();}};
-(function loop(){requestAnimationFrame(wheel);if(on){pos+=(to-pos)*(drag!==null?.55:.14);n.scrollLeft=pos;if(Math.abs(to-pos)<.5){n.scrollLeft=to;on=false;}}requestAnimationFrame(loop);})();
+/* امسك الدايرة وامشي بيها على الأقسام والصفحة بتتبدل معاك */
+let grab=null,wait=0,pushed=false;
+const show=id=>{if(location.hash.slice(1)===id)return;history[pushed?'replaceState':'pushState'](null,'',id?'#'+id:location.pathname);pushed=true;turn(()=>{render();window.scrollTo({top:0,behavior:'instant'});},false);};
+const carry=()=>{const d=n.querySelector('.ind'),pills=[...n.querySelectorAll('.pill')],box=n.getBoundingClientRect(),w=d.offsetWidth;
+const rects=pills.map(p=>p.getBoundingClientRect()),lo=Math.min(...rects.map(r=>r.left)),hi=Math.max(...rects.map(r=>r.right));
+const x=Math.max(lo+w/2,Math.min(hi-w/2,grab.x));
+d.style.transform=`translateX(${x-box.left+n.scrollLeft-w/2}px)`;
+let k=0;rects.forEach((r,i)=>{if(Math.abs(r.left+r.width/2-x)<Math.abs(rects[k].left+rects[k].width/2-x))k=i;});
+const p=pills[k];
+/* الأيقونة تفضل في نص الدايرة وهي ماشية */
+pills.forEach(q=>{q.querySelector('.ic').style.translate=q===p?`${(x-rects[k].left-rects[k].width/2).toFixed(1)}px -20px`:'';});
+if(p===grab.at)return;grab.at=p;
+pills.forEach(q=>q===p?q.setAttribute('aria-current','page'):q.removeAttribute('aria-current'));
+clearTimeout(wait);wait=setTimeout(()=>show(p.dataset.go),110);};
+const drop=()=>{if(!grab)return;const p=grab.at;grab=null;holding=false;n.classList.remove('holding');n.querySelector('.ind').style.transition='';n.querySelectorAll('.ic').forEach(i=>i.style.translate='');clearTimeout(wait);
+if(p&&moved>10){show(p.dataset.go);navSpot='';drawNav(p.dataset.go);}else{navSpot='';drawNav(route()?route().id:'');}};
+(function loop(){if(!grab){/* الدايرة دايما فوق القسم المختار بالظبط */
+const o=n.querySelector('[aria-current=page]'),d=o&&n.querySelector('.ind');if(d){const want=`translateX(${o.offsetLeft}px)`;if(d.style.transform!==want)d.style.transform=want;}}
+if(grab&&moved>10){const box=n.getBoundingClientRect(),edge=54;/* قرب الطرف الشريط بيجيب باقي الأقسام */
+const v=grab.x<box.left+edge?-(box.left+edge-grab.x):grab.x>box.right-edge?grab.x-(box.right-edge):0;
+if(v){n.scrollLeft+=v*.14;carry();}}
+if(on){pos+=(to-pos)*(drag!==null?.55:.14);n.scrollLeft=pos;if(Math.abs(to-pos)<.5){n.scrollLeft=to;on=false;}}requestAnimationFrame(loop);})();
 n.addEventListener('pointermove',e=>{const mouse=e.pointerType==='mouse';
-if(drag!==null){const dx=e.clientX-drag,t=e.timeStamp;drag=e.clientX;moved+=Math.abs(dx);push(-dx);vel=vel*.4-dx/Math.max(8,t-stamp)*16*.6;stamp=t;}
+if(grab){moved+=Math.abs(e.clientX-grab.x);grab.x=e.clientX;if(moved>10){holding=true;n.classList.add('holding');n.querySelector('.ind').style.transition='none';carry();}return;}
+if(drag!==null){const dx=e.clientX-drag,t=e.timeStamp;drag=e.clientX;moved+=Math.abs(dx);push(-dx*(mouse?1:1.15));vel=vel*.4-dx/Math.max(8,t-stamp)*16*.6;stamp=t;}
 else if(!mouse)return;
 else if(last!==null&&performance.now()>hold)push(-(e.clientX-last)*.6);
 if(mouse){last=e.clientX;near(e.clientX);}});
 n.addEventListener('pointerleave',()=>{last=null;drag=null;near(null);});
-n.addEventListener('pointerdown',e=>{on=false;drag=e.clientX;stamp=e.timeStamp;moved=0;vel=0;});
-const letGo=e=>{if(drag===null)return;drag=null;
-if(phone.matches){if(moved>10){const fast=e.timeStamp-stamp<90?Math.max(-40,Math.min(40,vel))*5:0;/* المسافة الفاضلة + اندفاع السحبة */
-settle(nearest(fast+(on?to-n.scrollLeft:0)));}return;}/* سحبة سريعة بتكمل وتهدى بالراحة */
+n.addEventListener('pointerdown',e=>{on=false;moved=0;vel=0;stamp=e.timeStamp;
+const c=n.querySelector('.ind').getBoundingClientRect();
+if(e.button<1&&Math.abs(e.clientX-c.left-c.width/2)<=Math.max(36,c.width/2)){cancelAnimationFrame(gliding);near(null);grab={x:e.clientX,at:n.querySelector('[aria-current=page]')};pushed=false;drag=null;return;}
+drag=e.clientX;});
+const letGo=e=>{if(grab){drop();return;}if(drag===null)return;drag=null;/* سحبة سريعة بتكمل وتهدى بالراحة */
 if(moved>8&&e.timeStamp-stamp<90)push(Math.max(-40,Math.min(40,vel))*9);};
 addEventListener('pointerup',letGo);addEventListener('pointercancel',letGo);
 n.addEventListener('dragstart',e=>e.preventDefault());
