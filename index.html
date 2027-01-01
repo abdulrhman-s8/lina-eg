@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محلات لينا للهدايا | Lena Stores</title>
 <meta name="description" content="محلات لينا: ساعات، برفانات، بوكسات هدايا، شنط، نضارات، إكسسوارات وأكتر.">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=Great+Vibes&family=Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#131011;--card:#1c1718;--soft:rgba(38,29,30,.55);--field:#251e20;--ink:#f4ede3;--mute:#a99c95;--wine:#c23b43;--accent:#d9bb7f;--logo:#ed1c24;--gold:#b8975a;--line:#352c2e;--shadow:rgba(0,0,0,.55);--ease:cubic-bezier(.22,.7,.2,1);color-scheme:dark}
 :root[data-theme=light]{--bg:#f8f4ee;--card:#fffdf9;--soft:rgba(240,233,222,.62);--field:#fff;--ink:#2b2422;--mute:#7d706a;--wine:#c23b43;--accent:#b3323b;--logo:#ed1c24;--line:#e8dfd1;--shadow:rgba(90,62,40,.16);color-scheme:light}
@@ -356,6 +356,12 @@ nav .pill[aria-current=page] .ic{scale:1.22}
 @keyframes lift{from{opacity:0;translate:0 14px}}
 @keyframes widen{from{opacity:0;scale:0 1}}
 @media(prefers-reduced-motion:reduce){#veil{display:none}}
+/* عنوان الصفحة بخط متمايل وأحمر اللوجو، وتحته ذيل زي ذيل الاسم */
+main h1.title{font-family:Vibes,'Great Vibes','Alexandria',cursive;font-weight:400;font-size:clamp(46px,12.5vw,116px);line-height:1.5;color:var(--logo);text-align:center;margin:0 0 30px;padding:14px 0 0;rotate:-3deg;text-wrap:balance}
+main{overflow-x:clip}
+main h1.title::after{content:"";display:block;width:min(260px,58vw);height:26px;margin:-6px auto 0;background:var(--logo);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 26' preserveAspectRatio='none'%3E%3Cpath d='M4 8C50 24 130 26 190 16c28-5 48-11 66-14-14 9-36 18-66 22C126 32 44 26 4 8z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 26' preserveAspectRatio='none'%3E%3Cpath d='M4 8C50 24 130 26 190 16c28-5 48-11 66-14-14 9-36 18-66 22C126 32 44 26 4 8z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+[dir=ltr] main h1.title{font-family:'Great Vibes',cursive}
+#veil b{font-family:Vibes,'Great Vibes','Alexandria',cursive;font-size:48px;line-height:1.5;color:var(--logo)}
 .swapwrap{display:flex;flex-direction:column;gap:8px}
 .swapcover{display:block;margin:12px auto 0}
 #social{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}
@@ -569,8 +575,8 @@ $('brand').innerHTML=lang==='ar'?'<span>محلات</span>'+MARK:'<span class="en
 $('lang').textContent=t.other;cartDraw();ownerDraw();$('foot').textContent=t.foot;
 drawNav(s?s.id:'');
 SHOWS.length=0;
-$('main').innerHTML=s&&s.id==='branches'?`<section class="wrap"><button class="pill" data-go="">${t.back}</button><h1 style="font-size:clamp(36px,6vw,54px);margin:20px 0">${t.br}</h1>${branches()}</section>`
-:s?`<section class="wrap"><button class="pill" data-go="">${t.back}</button>${!owner&&[s,...(s.sub||[])].some(x=>x.items&&x.items.length)?'':`<div class="banner"><img src="${cover(s)}" alt="" data-banner></div>`}${owner?`<button class="pill swapcover" data-swap="cover:${s.id}">تغيير صورة القسم</button>`:''}<h1 class="title">${s[lang]}</h1>${body(s)}</section>`
+$('main').innerHTML=s&&s.id==='branches'?`<section class="wrap"><h1 class="title">${t.br}</h1>${branches()}</section>`
+:s?`<section class="wrap">${!owner&&[s,...(s.sub||[])].some(x=>x.items&&x.items.length)?'':`<div class="banner"><img src="${cover(s)}" alt="" data-banner></div>`}${owner?`<button class="pill swapcover" data-swap="cover:${s.id}">تغيير صورة القسم</button>`:''}<h1 class="title">${s[lang]}</h1>${body(s)}</section>`
 :`<section class="wrap hero"><div><h1>${MARK}</h1><p>${t.hello}</p></div></section>
 <section class="market"><h2 class="two">${lang==='ar'?'أقسام السوق <em>المتنوعة</em>':'Our <em>departments</em>'}</h2><b class="spark s1">✦</b><b class="spark s2">✦</b><b class="spark s3">✦</b>
 <div id="arc" class="deps">${S.map(x=>`<button class="card arccard" data-go="${x.id}"><img src="${cover(x)}" alt="" draggable="false"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div>
