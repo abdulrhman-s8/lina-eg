@@ -330,6 +330,7 @@ nav .pill[aria-current=page] .ic{translate:0 -20px;scale:1.18;stroke:var(--wine)
 .ind{--D:50px;--B:6px;top:0;height:calc(var(--T) + 68px);background:none;box-shadow:none;border-radius:0;pointer-events:none}
 .ind::before{content:"";position:absolute;z-index:1;left:50%;top:calc(var(--T) - var(--D)/2 - var(--B));width:var(--D);height:var(--D);translate:-50% 0;border:var(--B) solid var(--bg);border-radius:50%;background:radial-gradient(circle,#0000 18.5px,var(--gold) 19px 20px,#0000 20.5px),var(--bar)}
 .ind::after{content:"";position:absolute;left:50%;top:var(--T);width:83px;height:9px;translate:-50% 0;background:radial-gradient(circle at 0 12px,#0000 11.5px,var(--bg) 12px) left top/16px 9px no-repeat,radial-gradient(circle at 100% 12px,#0000 11.5px,var(--bg) 12px) right top/16px 9px no-repeat}
+@media(min-width:761px){nav .pill{flex:1 1 0;font-size:11.5px;transform:none}}
 @media(max-width:760px){
 nav .pill{flex:0 0 calc((100vw - 32px)/4.6);font-size:10.5px;transform:none}
 .ind{--D:58px;--B:7px}
@@ -505,52 +506,39 @@ setTimeout(()=>{const o=n.querySelector('[aria-current=page]');if(o)d.style.tran
 const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.width/2-(r.left+r.width/2));
 }
 const $=id=>document.getElementById(id);
-/* الشريط بيتحرك مع الماوس (أو السحب أو العجلة) بنفس نعومة أقسام السوق */
-(()=>{const n=$('nav');let pos=0,to=0,on=false,last=null,drag=null,moved=0,hold=0,vel=0,stamp=0;
-const rtl=()=>document.documentElement.dir==='rtl';
-const max=()=>n.scrollWidth-n.clientWidth;
-const clamp=v=>rtl()?Math.min(0,Math.max(-max(),v)):Math.max(0,Math.min(max(),v));
-const push=d=>{if(max()<=0)return;if(!on){pos=to=n.scrollLeft;on=true;}to=clamp(to+d);};
-const near=x=>n.querySelectorAll('.pill').forEach(p=>{let f=0;if(x!==null){const r=p.getBoundingClientRect();f=Math.max(0,1-Math.abs(x-r.left-r.width/2)/160);}p.style.setProperty('--near',f.toFixed(3));});
-/* امسك الدايرة وامشي بيها على الأقسام والصفحة بتتبدل معاك */
-let grab=null,wait=0,pushed=false;
+/* الدايرة بتمشي مع الماوس (من غير ضغط) أو مع الصباع، والصفحة بتتبدل معاها */
+(()=>{const n=$('nav');let s=null,wait=0,pushed=false,down=null,moved=false;
+const ind=()=>n.querySelector('.ind'),cur=()=>n.querySelector('[aria-current=page]');
 const show=id=>{if(location.hash.slice(1)===id)return;history[pushed?'replaceState':'pushState'](null,'',id?'#'+id:location.pathname);pushed=true;turn(()=>{render();window.scrollTo({top:0,behavior:'instant'});},false);};
-const carry=()=>{const d=n.querySelector('.ind'),pills=[...n.querySelectorAll('.pill')],box=n.getBoundingClientRect(),w=d.offsetWidth;
-const rects=pills.map(p=>p.getBoundingClientRect()),lo=Math.min(...rects.map(r=>r.left)),hi=Math.max(...rects.map(r=>r.right));
-const x=Math.max(lo+w/2,Math.min(hi-w/2,grab.x));
-d.style.transform=`translateX(${x-box.left+n.scrollLeft-w/2}px)`;
-let k=0;rects.forEach((r,i)=>{if(Math.abs(r.left+r.width/2-x)<Math.abs(rects[k].left+rects[k].width/2-x))k=i;});
-const p=pills[k];
-/* الأيقونة تفضل في نص الدايرة وهي ماشية */
-pills.forEach(q=>{q.querySelector('.ic').style.translate=q===p?`${(x-rects[k].left-rects[k].width/2).toFixed(1)}px -20px`:'';});
-if(p===grab.at)return;grab.at=p;
+const start=x=>{cancelAnimationFrame(gliding);const d=ind(),box=n.getBoundingClientRect(),r=d.getBoundingClientRect();
+s={x,at:cur(),pos:r.left+r.width/2-box.left};holding=true;pushed=false;n.classList.add('holding');d.style.transition='none';};
+const stop=go=>{if(!s)return;const p=s.at;s=null;holding=false;clearTimeout(wait);n.classList.remove('holding');ind().style.transition='';n.querySelectorAll('.ic').forEach(i=>i.style.translate='');
+if(go&&p){show(p.dataset.go);navSpot='';drawNav(p.dataset.go);}};
+function frame(){requestAnimationFrame(frame);const d=ind();if(!d)return;
+if(!s){const o=cur();if(o){const want=`translateX(${o.offsetLeft}px)`;if(d.style.transform!==want)d.style.transform=want;}return;}
+const box=n.getBoundingClientRect(),w=d.offsetWidth,edge=54;
+/* في الشاشة الصغيرة: قرب الطرف بيجيب باقي الأقسام */
+if(n.scrollWidth>n.clientWidth+1){const v=s.x<box.left+edge?s.x-box.left-edge:s.x>box.right-edge?s.x-box.right+edge:0;if(v)n.scrollLeft+=v*.14;}
+const pills=[...n.querySelectorAll('.pill')],rects=pills.map(p=>p.getBoundingClientRect());
+const lo=Math.min(...rects.map(r=>r.left)),hi=Math.max(...rects.map(r=>r.right));
+const aim=Math.max(lo+w/2,Math.min(hi-w/2,s.x))-box.left;
+s.pos+=(aim-s.pos)*.28;const x=box.left+s.pos;
+d.style.transform=`translateX(${s.pos+n.scrollLeft-w/2}px)`;
+let k=0;const mid=i=>rects[i].left+rects[i].width/2;rects.forEach((r,i)=>{if(Math.abs(mid(i)-x)<Math.abs(mid(k)-x))k=i;});
+const p=pills[k];pills.forEach((q,i)=>q.querySelector('.ic').style.translate=q===p?`${(x-mid(i)).toFixed(1)}px -20px`:'');
+if(p===s.at)return;s.at=p;
 pills.forEach(q=>q===p?q.setAttribute('aria-current','page'):q.removeAttribute('aria-current'));
-clearTimeout(wait);wait=setTimeout(()=>show(p.dataset.go),110);};
-const drop=()=>{if(!grab)return;const p=grab.at;grab=null;holding=false;n.classList.remove('holding');n.querySelector('.ind').style.transition='';n.querySelectorAll('.ic').forEach(i=>i.style.translate='');clearTimeout(wait);
-if(p&&moved>10){show(p.dataset.go);navSpot='';drawNav(p.dataset.go);}else{navSpot='';drawNav(route()?route().id:'');}};
-(function loop(){if(!grab){/* الدايرة دايما فوق القسم المختار بالظبط */
-const o=n.querySelector('[aria-current=page]'),d=o&&n.querySelector('.ind');if(d){const want=`translateX(${o.offsetLeft}px)`;if(d.style.transform!==want)d.style.transform=want;}}
-if(grab&&moved>10){const box=n.getBoundingClientRect(),edge=54;/* قرب الطرف الشريط بيجيب باقي الأقسام */
-const v=grab.x<box.left+edge?-(box.left+edge-grab.x):grab.x>box.right-edge?grab.x-(box.right-edge):0;
-if(v){n.scrollLeft+=v*.14;carry();}}
-if(on){pos+=(to-pos)*(drag!==null?.55:.14);n.scrollLeft=pos;if(Math.abs(to-pos)<.5){n.scrollLeft=to;on=false;}}requestAnimationFrame(loop);})();
-n.addEventListener('pointermove',e=>{const mouse=e.pointerType==='mouse';
-if(grab){moved+=Math.abs(e.clientX-grab.x);grab.x=e.clientX;if(moved>10){holding=true;n.classList.add('holding');n.querySelector('.ind').style.transition='none';carry();}return;}
-if(drag!==null){const dx=e.clientX-drag,t=e.timeStamp;drag=e.clientX;moved+=Math.abs(dx);push(-dx*(mouse?1:1.15));vel=vel*.4-dx/Math.max(8,t-stamp)*16*.6;stamp=t;}
-else if(!mouse)return;
-else if(last!==null&&performance.now()>hold)push(-(e.clientX-last)*.6);
-if(mouse){last=e.clientX;near(e.clientX);}});
-n.addEventListener('pointerleave',()=>{last=null;drag=null;near(null);});
-n.addEventListener('pointerdown',e=>{on=false;moved=0;vel=0;stamp=e.timeStamp;
-const c=n.querySelector('.ind').getBoundingClientRect();
-if(e.button<1&&Math.abs(e.clientX-c.left-c.width/2)<=Math.max(36,c.width/2)){cancelAnimationFrame(gliding);near(null);grab={x:e.clientX,at:n.querySelector('[aria-current=page]')};pushed=false;drag=null;return;}
-drag=e.clientX;});
-const letGo=e=>{if(grab){drop();return;}if(drag===null)return;drag=null;/* سحبة سريعة بتكمل وتهدى بالراحة */
-if(moved>8&&e.timeStamp-stamp<90)push(Math.max(-40,Math.min(40,vel))*9);};
-addEventListener('pointerup',letGo);addEventListener('pointercancel',letGo);
+clearTimeout(wait);wait=setTimeout(()=>show(p.dataset.go),130);}
+requestAnimationFrame(frame);
+n.addEventListener('pointermove',e=>{
+if(e.pointerType==='mouse'){if(e.clientY<n.getBoundingClientRect().top+14){stop(true);return;}if(!s)start(e.clientX);s.x=e.clientX;return;}
+if(down===null)return;if(!s&&Math.abs(e.clientX-down)>10){moved=true;start(e.clientX);}if(s)s.x=e.clientX;});
+n.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')stop(true);});
+n.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){down=e.clientX;moved=false;}});
+const lift=()=>{if(down===null)return;down=null;stop(true);};
+addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
 n.addEventListener('dragstart',e=>e.preventDefault());
-n.addEventListener('click',e=>{if(moved>10){e.stopPropagation();e.preventDefault();}else{on=false;hold=performance.now()+600;}moved=0;},true);
-n.addEventListener('wheel',e=>{if(max()<=0||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();push(e.deltaY*(rtl()?-1:1));},{passive:false});
+n.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;return;}stop(false);},true);
 })();
 const route=()=>location.hash==='#branches'?{id:'branches'}:S.find(s=>s.id===location.hash.slice(1));
 const grid=(x,name,sub=0,sid='')=>(!owner&&x.items&&x.items.length?showcase(x.items,name,sid):'')+(x.items||owner?`<div class="grid">${owner?`<button class="card addcard" data-new="${sub}">＋ أضف منتج</button>`:''}${(x.items||[]).map(product).join('')}</div>`:'')+(x.img&&x.img.length?`<div class="grid shelf">${x.img.map(i=>photo(i,name)).join('')}</div>`:'');
