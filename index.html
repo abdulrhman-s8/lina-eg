@@ -307,25 +307,25 @@ nav{gap:2px;padding:6px 10px 8px}nav .pill{min-width:60px;height:56px;padding:0 
 .turnbar b{font-weight:500;font-size:14px}
 .turnbar em{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:20px;animation:nudge 1.4s ease-in-out infinite}
 [dir=ltr] .turnbar em{--nx:5px}
-/* شريط الموبايل: ثابت تحت، والقسم الحالي بيطلع في دايرة */
-@media(max-width:760px){
+/* شريط الأقسام: ثابت تحت، والقسم الحالي بيطلع في دايرة */
 :root{--bar:#f7f1e8;--barink:#6f6468;--barhi:#1d1416}
 :root[data-theme=light]{--bar:#2a1d1f;--barink:#cdbdb6;--barhi:#fff6ea}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-nav{position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:none;margin:0;gap:0;padding:34px 16px env(safe-area-inset-bottom);pointer-events:none;overscroll-behavior-x:contain;
+nav{position:fixed;inset-inline:0;bottom:0;z-index:40;max-width:1180px;margin:0 auto;gap:0;padding:34px 16px env(safe-area-inset-bottom);pointer-events:none;overscroll-behavior-x:contain;
 background:radial-gradient(circle at 100% 100%,var(--bar) 21.5px,#0000 22px) 0 34px/22px 22px no-repeat,radial-gradient(circle at 0 100%,var(--bar) 21.5px,#0000 22px) 100% 34px/22px 22px no-repeat,linear-gradient(var(--bar),var(--bar)) 22px 34px/calc(100% - 44px) 22px no-repeat,linear-gradient(var(--bar),var(--bar)) 0 56px/100% 100% no-repeat}
-nav .pill{pointer-events:auto;flex:0 0 calc((100vw - 32px)/5);min-width:0;height:68px;padding:0 2px 7px;gap:4px;justify-content:flex-end;border-radius:0;color:var(--barink);font-size:10.5px;background:none;box-shadow:none}
-nav .pill:hover{color:var(--barink)}
+nav .pill{pointer-events:auto;flex:1 0 86px;min-width:0;cursor:pointer;height:68px;padding:0 2px 7px;gap:4px;justify-content:flex-end;border-radius:0;color:var(--barink);font-size:10.5px;background:none;box-shadow:none}
+nav .pill:hover{color:var(--barhi)}
 nav .pill[aria-current=page],nav .pill[aria-current=page]:hover{color:var(--barhi);font-weight:500}
 nav .pill{line-height:1.25;white-space:normal;text-align:center}
 nav .ic{flex:none;width:23px;height:23px;margin-bottom:auto;margin-top:13px;stroke:var(--barink);transition:translate .42s cubic-bezier(.65,0,.35,1),scale .42s var(--ease),stroke .3s}
-nav .pill:hover .ic{translate:0 0}
+nav .pill:hover .ic{translate:0 -3px}
 nav .pill[aria-current=page] .ic{translate:0 -20px;scale:1.22;stroke:var(--wine)}
 :root[data-theme=light] nav .pill[aria-current=page] .ic{stroke:#f0d18f}
 .ind{top:0;height:102px;background:none;box-shadow:none;border-radius:0;pointer-events:none}
 .ind::before{content:"";position:absolute;left:50%;top:-2px;box-sizing:content-box;width:58px;height:58px;translate:-50% 0;border:7px solid var(--bg);border-radius:50%;background:radial-gradient(circle,#0000 22px,var(--gold) 22.5px 23.5px,#0000 24px),var(--bar)}
 .ind::after{content:"";position:absolute;left:50%;top:34px;width:96px;height:15px;translate:-50% 0;background:radial-gradient(circle at 0 100%,#0000 14px,var(--bg) 14.5px) left/15px 15px no-repeat,radial-gradient(circle at 100% 100%,#0000 14px,var(--bg) 14.5px) right/15px 15px no-repeat}
-}
+@media(max-width:760px){nav .pill{flex:0 0 calc((100vw - 32px)/5)}}
+@media(min-width:761px){nav .pill{font-size:12px}}
 .swapwrap{display:flex;flex-direction:column;gap:8px}
 .swapcover{display:block;margin:12px auto 0}
 #social{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}
@@ -473,6 +473,8 @@ const d=n.querySelector('.ind');d.style.transform=`translateX(${on.offsetLeft}px
 const a=on.getBoundingClientRect(),r=n.getBoundingClientRect();glide(n,a.left+a.width/2-(r.left+r.width/2));
 }
 const $=id=>document.getElementById(id);
+/* عجلة الماوس بتحرك شريط الأقسام يمين وشمال لو مش كله ظاهر */
+$('nav').addEventListener('wheel',e=>{const n=e.currentTarget;if(n.scrollWidth<=n.clientWidth||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();n.scrollLeft+=e.deltaY*(document.documentElement.dir==='rtl'?-1:1);},{passive:false});
 const route=()=>location.hash==='#branches'?{id:'branches'}:S.find(s=>s.id===location.hash.slice(1));
 const grid=(x,name,sub=0,sid='')=>(!owner&&x.items&&x.items.length?showcase(x.items,name,sid):'')+(x.items||owner?`<div class="grid">${owner?`<button class="card addcard" data-new="${sub}">＋ أضف منتج</button>`:''}${(x.items||[]).map(product).join('')}</div>`:'')+(x.img&&x.img.length?`<div class="grid shelf">${x.img.map(i=>photo(i,name)).join('')}</div>`:'');
 const body=s=>(s.sub?s.sub.map((u,n)=>`<h2 class="sub">${u[lang]}</h2>${grid(u,u[lang],n,s.id)}`).join(''):'')+(s.sub?'':grid({items:s.items},s[lang],0,s.id))+(s.img.length?`<h2 class="sub">${T[lang].shelf}</h2><div class="grid">${s.img.map(i=>photo(i,s[lang])).join('')}</div>`:'');
