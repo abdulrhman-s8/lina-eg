@@ -410,13 +410,21 @@ main h1.title::after{content:"";display:block;width:min(260px,58vw);height:26px;
 #cartbtn{position:relative;z-index:46;display:grid;place-items:center;width:52px;height:52px;min-width:0;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;cursor:pointer}
 #cartbtn .bk{width:34px;height:34px;overflow:visible;transition:transform .5s var(--ease)}
 #cartbtn:hover .bk{transform:translateY(-2px)}
-/* السلة بتتملي على قد اللي فيها بموجة رايحة جاية، وعمرها ما بتتملي للآخر */
-svg.bk .level{transform:translateY(34px);transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
-svg.bk path.wave{fill:#f1eadc;fill-opacity:.82;stroke:#f1eadc;stroke-width:.9;animation:slosh 1.5s ease-in-out infinite alternate}
-:root[data-theme=light] svg.bk path.wave{fill:#a80f17;stroke:#a80f17}
-@media(hover:hover){#cartbtn:hover path.wave{animation-duration:.7s}}
-@keyframes slosh{from{transform:translateX(0)}to{transform:translateX(8px)}}
-@media(prefers-reduced-motion:reduce){svg.bk path.wave{animation:none}}
+/* كل ما تضيف قطعة تظهر في السلة حاجة صغيرة: ساعة، بوكس، فانوس، برفان. وعمرها ما تتملي للآخر */
+#cartbtn .bk{width:44px;height:44px}
+svg.bk .item{opacity:0;transform:translateY(-9px);transition:opacity .3s,transform .6s cubic-bezier(.34,1.7,.5,1)}
+svg.bk .item.in{opacity:1;transform:none}
+svg.bk .item .bob{animation:bob 1.6s ease-in-out infinite alternate}
+svg.bk g:nth-of-type(2)>.item .bob{animation-delay:-.4s}
+svg.bk g:nth-of-type(3)>.item .bob{animation-delay:-.9s}
+svg.bk g:nth-of-type(4)>.item .bob{animation-delay:-1.3s}
+svg.bk .item path.s{fill:#f1eadc;stroke:none}
+svg.bk .item path.r{fill:none;stroke:var(--logo);stroke-width:.85}
+svg.bk .item path.rf{fill:var(--logo);stroke:none}
+:root[data-theme=light] svg.bk .item path.s{fill:#6f6459}
+@media(hover:hover){#cartbtn:hover .item .bob{animation-duration:.6s}}
+@keyframes bob{from{transform:translateY(.4px)}to{transform:translateY(-.7px)}}
+@media(prefers-reduced-motion:reduce){svg.bk .item .bob{animation:none}}
 svg.bk path{fill:none;stroke:#f1eadc;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme=light] svg.bk path{stroke:#6f6459}
 svg.bk path.rim,:root[data-theme=light] svg.bk path.rim{stroke:var(--logo)}
@@ -664,12 +672,10 @@ const FACEBOOK='',INSTAGRAM='';
 const all={};
 const index=()=>{for(const k in all)delete all[k];S.forEach(s=>[s,...(s.sub||[])].forEach(x=>(x.items||[]).forEach(p=>all[p.id||p.img]=p)));};
 /* أزرار الهيدر بنفس خطوط السلة: خط دهبي رفيع وتحته انحناءة اللوجو */
-/* ارتفاع الملء: ١ قطعة واطي، وبيعلى مع كل قطعة، وأقصاه حوالي تلات أرباع السلة */
-const basketLevel=n=>{const g=$('cartbtn').querySelector('.level');if(!g)return;
-const h=n<=0?0:n<=4?[.2,.36,.5,.62][n-1]:.62+.1*(1-Math.pow(.8,n-4));
-g.style.transform=`translateY(${n>0?(28-13.5*h).toFixed(2):34}px)`;};
+/* على قد عدد القطع بتظهر المنتجات الصغيرة (أقصاها أربعة) بالترتيب: ساعة، بوكس، فانوس، برفان */
+const basketLevel=n=>{const it=$('cartbtn').querySelectorAll('.item');if(!it.length)return;[2,3,0,1].forEach((k,i)=>it[k].classList.toggle('in',i<n));};
 const HICON=(d,rim)=>`<svg class="bk" viewBox="0 0 32 32" aria-hidden="true">${d}<path class="rim" d="${rim}"/></svg>`;
-const BASKET='<svg class="bk" viewBox="0 0 32 32" aria-hidden="true"><clipPath id="bkin"><path d="M6 14.5l2.4 11.2c.3 1.4 1.3 2.3 2.8 2.3h9.6c1.5 0 2.5-.9 2.8-2.3L26 14.500q-10 3.500-20 0z"/></clipPath><g clip-path="url(#bkin)"><g class="level"><path class="wave" d="M-16 0q2-1.3 4 0t4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0V22H-16z"/></g></g><path d="M10.5 13C10.5 3.5 21.5 3.5 21.5 13"/><path d="M6 14.5l2.4 11.2c.3 1.4 1.3 2.3 2.8 2.3h9.6c1.5 0 2.5-.9 2.8-2.3L26 14.500"/><path class="rim" d="M3 12.5c7 3.6 19 3.6 26-.5"/></svg>';
+const BASKET='<svg class="bk" viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(13.6 20)"><g class="item"><g class="bob"><path class="s" d="M-2.2-7c.6-2 3.800-2 4.4 0zM-2.200-6.600h4.400L3-4.500 1.800-.8h-3.600L-3-4.500zM-1.6-.4h3.200V.6h-3.2z"/><path class="r" d="M0-10v1.500M0-6v4.600"/></g></g></g><g transform="translate(20.4 19.6)"><g class="item"><g class="bob"><path class="s" d="M-2.6-4.400h5.200V.4h-5.200zM-1-5.800h2v1.400h-2z"/><path class="rf" d="M-1.500-8h3v2.2h-3zM0-3.4a1.400 1.4 0 110 2.8 1.400 1.4 0 010-2.800z"/></g></g></g><g transform="translate(11.3 26.6)"><g class="item"><g class="bob"><path class="s" d="M-1.3-8h2.6v8h-2.6zM0-7a3 3 0 110 6 3 3 0 010-6z"/><path class="r" d="M0-4v-1.7M0-4h1.3"/></g></g></g><g transform="translate(19.6 26.6)"><g class="item"><g class="bob"><path class="s" d="M-3-4.3h6V0h-6zM-3.5-6h7v1.3h-7z"/><path class="r" d="M0-6v6M0-6c-1-2.4-3.6-1.4-1.6 0M0-6c1-2.400 3.6-1.4 1.600 0"/></g></g></g><path d="M10.5 13C10.5 3.5 21.5 3.5 21.5 13"/><path d="M6 14.5l2.4 11.2c.3 1.4 1.3 2.3 2.8 2.3h9.6c1.5 0 2.5-.9 2.8-2.3L26 14.500"/><path class="rim" d="M3 12.5c7 3.6 19 3.6 26-.5"/></svg>';
 /* المنتج بيصغر ويتحدف في السلة بهدوء */
 function toss(btn,shown){
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate)return;
