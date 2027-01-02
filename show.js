@@ -13,14 +13,14 @@ const cutOf=p=>{const c=CUTS[p.img];return c&&c[1]&&pic(p.img)===p.img?'img/cut/
 const tintOf=p=>(CUTS[p.img]||['#a32b33'])[0];
 const art=p=>{const c=cutOf(p);return `<button class="item${c?'':' framed'}" data-zoom="${pic(p.img)}"><img src="${c||pic(p.img)}" alt="${esc(p[lang])}" draggable="false"></button>`;};
 const info=p=>`<h3>${esc(p[lang])}</h3><p class="cost">${money(p.price)}${p.real?'':` <small>${T[lang].sample}</small>`}</p>`;
-const nextIn=(p,ar)=>`<img src="${cutOf(p)||pic(p.img)}" alt=""><span><small>${ar?'قلّب وشوف اللي بعده':'Next up'}</small><b>${esc(p[lang])}</b></span><em>${ar?'←':'→'}</em>`;
+const nextIn=(p,ar)=>`<img src="${cutOf(p)||pic(p.img)}" alt=""><span><b>${esc(p[lang])}</b></span><em>${ar?'←':'→'}</em>`;
 function showcase(items,label,sid){
 const n=SHOWS.push({items,i:0})-1,p=items[0],ar=lang==='ar',many=items.length>1;
 return `<div class="show" data-show="${n}" style="--c:${tintOf(p)}" tabindex="0" aria-roledescription="carousel" aria-label="${label}">
 <div class="stage">
 <span class="logo">${MARK}</span><span class="tag">${label}</span>
 <div class="words">${many?`<div class="steps"><button class="prev" data-step="-1" aria-label="${ar?'المنتج اللي قبله':'Previous product'}">${ar?'→':'←'}</button><button class="next" data-step="1">${nextIn(items[1],ar)}</button></div>`:''}<div class="info" aria-live="polite">${info(p)}</div><p class="say">${(showText[sid]||['',''])[ar?0:1]}</p><button class="get" data-add="${p.id||p.img}">${T[lang].add}</button></div>
-<div class="spot">${art(p)}${many?`<span class="hint" aria-hidden="true"><i>👆</i>${ar?'اسحب علشان تقلّب':'Swipe to browse'}</span>`:''}</div>
+<div class="spot">${art(p)}</div>
 <div class="foot"><button data-soc aria-label="${ar?'صفحاتنا':'Our pages'}"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></button><button data-soc aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7.5c0-.6.4-1 1-1h2z"/></svg></button><button data-soc aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></button>${many?`<span class="count">${ar?`1 من ${items.length}`:`1 of ${items.length}`}</span>`:''}</div>
 </div></div>`;
 }
@@ -54,3 +54,17 @@ const st=e.target.closest('[data-step]');if(st){el.classList.add('used');showSte
 if(e.target.closest('[data-soc]')){document.getElementById('social').scrollIntoView({behavior:'smooth',block:'center'});return;}
 },true);
 document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.show');if(!el||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();el.classList.add('used');showStep(el,(e.key==='ArrowRight'?1:-1)*(document.documentElement.dir==='rtl'?-1:1));});
+/* إرشاد السحب: يظهر مرة واحدة بس أول ما الزائر يوصل لعرض المنتجات أو الهدايا، وبعدها ما يظهرش تاني */
+const HAND='<svg viewBox="0 0 150 62" aria-hidden="true"><path class="arc" d="M14 40Q75 66 136 40"/><path class="arc" d="M22 35l-9 5 5 9M128 35l9 5-5 9"/><g class="hand"><path transform="translate(63 4) scale(1.7)" d="M9 12V4.500a1.500 1.500 0 013 0V10m0-.5a1.500 1.500 0 013 0v1.500m0-.5a1.500 1.500 0 013 0V16c0 4-2.500 6-6 6s-4.500-1.500-6-4l-2-3.500c-.8-1.400 1.200-2.600 2.300-1.300L9 15"/></g></svg>';
+const endCoach=()=>document.querySelectorAll('.coach').forEach(c=>{c.classList.add('bye');setTimeout(()=>c.remove(),500);});
+const coach=setInterval(()=>{let done=false;try{done=!!localStorage.getItem('lina-coached');}catch(e){}if(done){clearInterval(coach);return;}
+if(document.hidden||document.querySelector('dialog[open]'))return;
+const el=[...document.querySelectorAll('.show .spot,.royal .ideas')].find(x=>{const r=x.getBoundingClientRect(),seen=Math.min(r.bottom,innerHeight-100)-Math.max(r.top,0);return r.height&&seen>Math.min(r.height*.5,190);});if(!el)return;
+if(el.matches('.spot')&&SHOWS[el.closest('.show').dataset.show].items.length<2)return;
+clearInterval(coach);try{localStorage.setItem('lina-coached','1');}catch(e){}
+el.insertAdjacentHTML('beforeend',`<div class="coach" aria-hidden="true">${HAND}<span>${lang==='ar'?'اسحب علشان تقلّب':'Swipe to browse'}</span></div>`);
+/* في نص الجزء الباين من الشاشة، فوق الشريط اللي تحت */
+const c=el.querySelector('.coach'),r=el.getBoundingClientRect(),mid=(Math.max(r.top,0)+Math.min(r.bottom,innerHeight-100))/2-r.top;
+c.style.top=Math.max(62,Math.min(mid,r.height-62))+'px';
+setTimeout(endCoach,4200);},500);
+addEventListener('pointerup',()=>{if(document.querySelector('.coach'))endCoach();});

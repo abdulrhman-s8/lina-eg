@@ -85,8 +85,15 @@ main.enter{transition:none;opacity:0;transform:translateY(30px)}
 .next em{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:20px;animation:nudge 1.8s ease-in-out infinite}
 [dir=ltr] .next em{--nx:5px}
 @keyframes nudge{50%{translate:var(--nx,-5px) 0}}
-.hint{position:absolute;z-index:3;bottom:0;left:50%;translate:-50% 0;display:flex;align-items:center;gap:10px;white-space:nowrap;line-height:1.5;padding:6px 20px;border-radius:99px;background:#fff;color:#16121a;font-size:15px;font-weight:500;box-shadow:0 10px 24px #0006;pointer-events:none}
-.hint i{font-style:normal;font-size:22px;animation:swipe 1.8s ease-in-out infinite}
+.coach{position:absolute;z-index:6;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 22px 10px;border-radius:28px;background:rgba(20,14,16,.46);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f1eadc;font-size:13px;white-space:nowrap;line-height:1.7;pointer-events:none;animation:coach-in .5s var(--ease) both;transition:opacity .45s,translate .45s}
+.coach svg{width:150px;height:62px;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.coach svg path{fill:none;stroke:#f1eadc;stroke-width:.9}
+.coach svg path.arc{stroke:var(--logo);stroke-width:1.5}
+.coach .hand{animation:sweep 1.9s ease-in-out infinite alternate}
+.coach.bye{opacity:0;translate:-50% -42%}
+@keyframes coach-in{from{opacity:0;translate:-50% -40%}}
+@keyframes sweep{from{transform:translate(-44px,-2px) rotate(-14deg);transform-origin:75px 60px}50%{transform:translate(0,7px)}to{transform:translate(44px,-2px) rotate(14deg);transform-origin:75px 60px}}
+.royal .ideas{position:relative}
 @keyframes swipe{50%{translate:0 -4px}}
 .spot{position:relative;padding-bottom:58px;min-width:0}
 .words{min-width:0}
@@ -497,7 +504,7 @@ svg.bk path.rim,:root[data-theme=light] svg.bk path.rim{stroke:var(--logo)}
 <script src="arc.js?v=8"></script>
 <script src="data.js?v=3"></script>
 <script src="cuts.js?v=3"></script>
-<script src="show.js?v=4"></script>
+<script src="show.js?v=5"></script>
 <script src="owner.js?v=3"></script>
 <script>document.write('<script src="store.js?'+Date.now()+'"><\/script>')</script>
 <script>
@@ -530,7 +537,7 @@ const branches=()=>`<div class="branches">${B.map((b,i)=>`<div class="branch"><s
 function giftHTML(){
 const i=lang==='ar'?0:1,c=G[picked][2];
 return `<div class="royal" style="--c:${c}"><div class="hall"><span class="crest">${MARK}</span><h2>${T[lang].who}</h2><i class="orn" aria-hidden="true">✦</i><p class="wish">${G[picked][4][i]}</p><div class="chips">${G.map((g,n)=>`<button class="chip" style="--c:${g[2]}" data-pick="${n}" aria-pressed="${n===picked}">${g[i]}</button>`).join('')}</div>
-<div class="ideas deps">${G[picked][3].map(id=>S.find(x=>x.id===id)).map(x=>`<button class="card" style="--c:${c}" data-go="${x.id}"><img src="${cover(x)}" alt="" loading="lazy"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div><p class="swipeme" aria-hidden="true"><i>👆</i>${i?'Swipe right or left':'اسحب يمين أو شمال علشان تنقل'}</p><div class="turnbar"><button class="prev" data-turn="-1" aria-label="${i?'Previous':'اللي قبله'}">${i?'←':'→'}</button><button class="go" data-turn="1">${turnLabel()}</button></div></div></div>`;
+<div class="ideas deps">${G[picked][3].map(id=>S.find(x=>x.id===id)).map(x=>`<button class="card" style="--c:${c}" data-go="${x.id}"><img src="${cover(x)}" alt="" loading="lazy"><strong>${icon(x.id)}${x[lang]}</strong></button>`).join('')}</div><div class="turnbar"><button class="prev" data-turn="-1" aria-label="${i?'Previous':'اللي قبله'}">${i?'←':'→'}</button><button class="go" data-turn="1">${turnLabel()}</button></div></div></div>`;
 }
 const turnLabel=()=>{const ar=lang==='ar';return `<span><small>${ar?'حرّك وشوف':'Next'}</small><b>${G[(picked+1)%G.length][ar?0:1]}</b></span><em>${ar?'←':'→'}</em>`;};
 /* السحب بالإيد: الكروت بتلف مع الصباع وبعدين تنقل للي بعده */
